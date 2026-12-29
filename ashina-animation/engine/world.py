@@ -70,14 +70,14 @@ class World:
                         f = np.stack([q(I, J), q(I, J2), q(I2, J2), q(I, J), q(I2, J2), q(I2, J)], -1).ravel().astype('u4'); idx.append(f); lod.append((off, len(f))); off += len(f)
                     c = np.array([(i+.5)*T*CELL-EXT/2, 0, (j+.5)*T*CELL-EXT/2]); hh = s.H[i*T:i*T+T+1, j*T:j*T+T+1]; c[1] = (hh.min()+hh.max())/2; s.tiles.append((c, np.hypot(T*CELL*0.71, (hh.max()-hh.min())/2), lod))
             s._ib = ctx.buffer(np.concatenate(idx).tobytes())
-        s._vaos = ctx.vertex_array(p, [(ctx.buffer(np.concatenate([np.stack([X, Y, Z], -1).reshape(-1, 3), s.nrm.reshape(-1, 3)], 1).astype('f4').tobytes()), '3f 3f', 'in_pos', 'in_nrm'), (ctx.buffer(dd.tobytes()), '4f1', 'in_data')], s._ib)
+        s._vaos = ctx.vertex_array(p, [(ctx.buffer(np.concatenate([np.stack([X, Y, Z], -1).reshape(-1, 3), s.nrm.reshape(-1, 3)], 1).astype('f4').tobytes()), '3f 3f', 'in_pos', 'in_nrm'), (ctx.buffer(dd.tobytes()), '4f1', 'in_data')], s._ib); s.pz = R.prog('terrain_z', S.TERRAIN_Z_VS, S.SH_FS); s._vz = ctx.vertex_array(s.pz, [(ctx.buffer(np.stack([X, Y, Z], -1).reshape(-1, 3).astype('f4').tobytes()), '3f', 'in_pos')], s._ib)
         # ближняя сетка
         u = np.linspace(-1, 1, near_n); w = np.sign(u)*np.abs(u)**2.3*near_r; X, Z = np.meshgrid(w+focus[0], w+focus[1], indexing='ij'); Y = s.h(X, Z); s.near = (focus, near_r)
         hx = np.gradient(Y, w+focus[0], axis=0); hz = np.gradient(Y, w+focus[1], axis=1); n = np.stack([-hx, np.ones_like(hx), -hz], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
         dat = s.near_data(X, Z, Y, n); Yb = Y+0.6*sstep(near_r*0.5, near_r*0.8, np.hypot(X-focus[0], Z-focus[1]))
         vb = np.concatenate([np.stack([X, Yb, Z], -1), n, dat], -1).astype('f4').reshape(-1, 10); M = near_n
         I, J = np.meshgrid(np.arange(M-1), np.arange(M-1), indexing='ij'); q = lambda a, b: a*M+b; ib = np.stack([q(I, J), q(I, J+1), q(I+1, J+1), q(I, J), q(I+1, J+1), q(I+1, J)], -1).ravel().astype('u4')
-        s.vnear = ctx.vertex_array(p, [(ctx.buffer(vb.tobytes()), '3f 3f 4f', 'in_pos', 'in_nrm', 'in_data')], ctx.buffer(ib.tobytes()))
+        bv, bi = ctx.buffer(vb.tobytes()), ctx.buffer(ib.tobytes()); s.vnear = ctx.vertex_array(p, [(bv, '3f 3f 4f', 'in_pos', 'in_nrm', 'in_data')], bi); s.vnz = ctx.vertex_array(s.pz, [(bv, '3f 28x', 'in_pos')], bi)
     def near_data(s, X, Z, Y, n):
         rk, sn, dr = s.attrs(X, Z, Y, n); sh = map_coordinates(s.sh, [(X+EXT/2)/CELL, (Z+EXT/2)/CELL], order=1, mode='nearest'); d = np.stack([rk, sn, dr, sh], -1)
         if s.data_fn: d = s.data_fn(X, Z, Y, n, d)
@@ -85,12 +85,16 @@ class World:
     def draw(s, R):
         p = R.use(R.progs['terrain']); e = np.asarray(R.cam['eye'], float); M = R.VP
         planes = [M[3]+M[0], M[3]-M[0], M[3]+M[1], M[3]-M[1], M[3]+M[2]]
+        vis = []
         for c, r, lod in s.tiles:
             c4 = np.append(c, 1)
             if any(pl@c4 < -r*np.linalg.norm(pl[:3]) for pl in planes): continue
             d = max(np.linalg.norm(c-e)-r, 0); k = 0 if d < 5200 else 1 if d < 10500 else 2 if d < 18000 else 3
-            s._vaos.render(mgl.TRIANGLES, vertices=lod[k][1], first=lod[k][0])
-        s.vnear.render(mgl.TRIANGLES)
+            vis.append(lod[k])
+        # предпроход глубины: дорогой шейдер земли считается ровно один раз на видимый пиксель
+        R.setu(s.pz, uVP=R.U['uVP'], uM=np.eye(4)); f = R.fMain; f.color_mask = ((False,)*4,)*2; [s._vz.render(mgl.TRIANGLES, vertices=n, first=a) for a, n in vis]; s.vnz.render(mgl.TRIANGLES); f.color_mask = ((True,)*4,)*2; R.ctx.depth_func = '<='
+        for a, n in vis: s._vaos.render(mgl.TRIANGLES, vertices=n, first=a)
+        s.vnear.render(mgl.TRIANGLES); R.ctx.depth_func = '<'
 
 class Grass:
     """Поле инстансированных травинок с волнами ветра. Плотность падает с расстоянием, ширина растёт."""
