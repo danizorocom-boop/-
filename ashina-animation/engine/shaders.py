@@ -173,13 +173,19 @@ vec3 celLight(vec3 alb, vec3 wp, vec3 n, float ao, float soft){
   return c*uTint;
 }
 """
+def swap(src, *pairs):
+    """Подстановка в текст шейдера. Каждая строка обязана найтись ровно один раз: молчаливый промах = испорченный кадр."""
+    for a, b in pairs:
+        if src.count(a) != 1: raise ValueError(f'шейдер: «{a}» найдено {src.count(a)} раз, нужно 1')
+        src = src.replace(a, b)
+    return src
 CHAR_FS = COMMON+CEL+"""
 in vec3 wp; in vec3 nn; in vec4 col; in vec3 rp; in vec3 rn; flat in float mat_; layout(location=0) out vec4 o; layout(location=1) out vec4 oa;
 //FACE//
 void main(){
-  vec3 n=normalize(nn); if(!gl_FrontFacing) n=-n; vec3 alb=col.rgb; float m=floor(col.w+0.5); float ao=1.0; vec3 emi=vec3(0.0); vec3 nln=vec3(0.0);
+  vec3 n=normalize(nn); if(!gl_FrontFacing) n=-n; vec3 alb=col.rgb; float m=floor(col.w+0.5); float ao=1.0; vec3 emi=vec3(0.0); vec3 nln=vec3(0.0); // nln: нормаль для контура, если она отличается от освещаемой
   //SURF//
-  vec3 c=celLight(alb,wp,n,ao,0.02)+emi; o=vec4(fog(c,wp),1.0); oa=vec4(dot(nln,nln)>0.0?normalize(nln):n,uId+m);
+  vec3 c=celLight(alb,wp,n,ao,0.02)+emi; o=vec4(fog(c,wp),1.0); oa=vec4(n,uId+m);
 }"""
 TUFT_VS = COMMON+SKIN+"""
 in vec2 in_v; in vec3 i_pos; in vec3 i_nrm; in vec3 i_dir; in vec4 i_par; in vec3 i_col; in vec4 i_bi; in vec4 i_bw; // par len,width,rand,lift

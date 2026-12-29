@@ -26,7 +26,7 @@ class S301(Way):
     def look(s, t): p = s.L(s.v*t, 0); return {**s.LOOK, 'dof': (6.4, 7., 5, 1.6)}
 class S302(Way):
     """Лиственничный лес. Столбы света. Мальчик держится за шерсть."""
-    id = '302'; dur = 6.; v = .85; LOOK = {**FOREST, 'sun': (-.62, .50, -.52), 'amb_sky': (.36, .44, .40), 'amb_gnd': (.20, .22, .14), 'rim': (1.7, 1.3, .7), 'exp': 1.12, 'con': .34}
+    id = '302'; dur = 6.; v = .85; LOOK = {**FOREST, 'sun': (-.62, .50, -.52), 'amb_sky': (.36, .44, .40), 'amb_gnd': (.20, .22, .14), 'rim': (1.7, 1.3, .7), 'exp': 1.04, 'con': .36, 'sat': .84, 'grass_a': (.135, .165, .085), 'grass_b': (.27, .25, .13), 'tip': (.46, .42, .22)}
     def setup(s):
         r = np.random.default_rng(12); s.terrain(s.LOOK['sun'], (OX+2, OZ), data_fn=lambda x, z, y, n, d: np.concatenate([d[..., :2], np.maximum(d[..., 2:3], .52*sstep(1.6, .5, np.abs(z-OZ))[..., None]), d[..., 3:]], -1)); s.sky = clouds(s.R, 5, .3, 'cumulus', s.LOOK['sun']); s.add_grass((OX+2, OZ+1), n=90000, r0=7, rmax=48, h=(.10, .30), width=.007); s.walkers([(-9, 0), (0, 0), (9, 0), (20, 0)], dz=.44)
         T = [(x, z) for x, z in zip(r.uniform(-46, 52, 420), r.uniform(-70, 3.4, 420)) if abs(z) > 1.7]; K = []

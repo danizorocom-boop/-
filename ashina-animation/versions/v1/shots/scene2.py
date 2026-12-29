@@ -79,7 +79,7 @@ class S206(Ruin):
         if rc > 0: P2 = s.boy(t, reach=lerp(rest, cheek+[.02, -.075, .05], rc))
         op = smooth(5.0, 6.0, t); P2.neck[0] -= .22*smooth(5.4, 6.8, t); P2.head[1] += .30*smooth(5.6, 6.8, t); s.act(s.b, hsolve(s.b.j, P2), eye=(op*.95*(0 if abs(t-7.5) < .07 else 1), .35*op, .7*op, 1.2), brow=(-.2, .35*op, .9), mouth=(-.15+.5*smooth(8, 9.5, t), .10, .8)); c = s.cam(t); s.ashfall(t, c['eye'], c['target'], 350)
         nz = ap(B[5], (0, .985, .90)); s.part(Particles.smoke(t, tuple(nz), 6, 1.6, .10, .10, (.015, .13), (.10, 0, .02), (.80, .82, .86), .22*low, seed=6))
-    def cam(s, t): y = s.h(BX, BZ); return cam_path(t, s.dur, ((-.30, y+.62, 14.35), (-.62, y+.50, 11.2)), ((-.28, y+.44, 13.35), (-.42, y+.34, 11.3)), (36, 33), hand=.006)
+    def cam(s, t): y = s.h(BX, BZ); return cam_path(t, s.dur, ((-.25, y+.62, 14.35), (-.50, y+.50, 11.2)), ((.02, y+.47, 13.12), (.10, y+.405, 11.3)), (36, 32), e=ease, hand=.006)
     def shadow(s, t): return (-.6, .5, 11.3), 2.3
     def look(s, t): w = smooth(5, 9, t); return {**s.LOOK, 'sat': lerp(.78, .98, w), 'sun_col': tuple(lerp(np.array(COLD['sun_col']), np.array((1.15, .92, .70)), w))}
 from engine.human import BONES as HB
