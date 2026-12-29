@@ -86,11 +86,11 @@ from engine.human import BONES as HB
 BIX = {b: i for i, b in enumerate(HB)}
 class S207(Ruin):
     """Она остаётся. Первый снег."""
-    id = '207'; dur = 8.; LOOK = {**COLD, 'sun': (.40, .28, -.78), 'sun_col': (1.10, .92, .74), 'glow': (.45, .36, .24), 'haze_sun': (.90, .84, .76), 'mist': (.016, .18, .5, .8), 'sat': .92}
+    id = '207'; dur = 8.; LOOK = {**COLD, 'sun': (.40, .28, -.78), 'sun_col': (1.65, 1.18, .78), 'glow': (.62, .44, .26), 'haze_sun': (1.02, .86, .68), 'mist': (.013, .18, .5, .8), 'sat': 1.0}
     def setup(s): s.ruins(60000); s.wf = get(s.R, 'wolf')
     def update(s, t):
         s.actors = []; up = smooth(.8, 2.6, t); P = lie_wolf((BX-.10, BZ-.52), np.pi/2, s.h, t, .42, (.62-.75*up*(1-smooth(5.2, 7.2, t)), .30-.25*up), side=-1, br=.30); P.ear = [.1+.3*max(0, np.sin(t*1.3))**8, .1]; s.act(s.wf, qsolve(WOLF, P), blink=.3+.7*smooth(6.3, 7.2, t)); P2 = lie_child(s.b.j, s.b.k, (BX+.02, BZ-.10), 0., s.h(BX, BZ), t, .36, 1.1); s.act(s.b, hsolve(s.b.j, P2), eye=(0, 0, 0, 1.2), mouth=(.2, 0, .8)); c = s.cam(t); s.part(Particles.snow(t, c['eye'], norm(np.subtract(c['target'], c['eye'])), 1500, 13., (.9, .2), .013, (.92, .94, .98), 9, .75, .9*smooth(.5, 3.5, t)))
-    def cam(s, t): y = s.h(BX, BZ); return cam_path(t, s.dur, ((1.0, y+.95, 14.4), (.45, y+.42, 11)), ((3.4, y+3.3, 21.5), (.2, y+1.2, 9)), (34, 38), e=ease)
+    def cam(s, t): y = s.h(BX, BZ); return cam_path(t, s.dur, ((.95, y+.80, 13.75), (.48, y+.38, 11)), ((2.5, y+1.75, 17.3), (.30, y+.78, 10.2)), (34, 36), e=ease)
     def look(s, t): return {**s.LOOK, 'snow_add': .30*smooth(2, 8, t)}
     def shadow(s, t): return (.3, .5, 10.5), 6
 SHOTS = [S201, S202, S203, S204, S205, S206, S207]

@@ -86,7 +86,7 @@ class S105(Camp):
             if k not in s.cache: s.cache[k] = Walker(HORSE, Path([(x, z-10), (x*.96, z+16)]), s.h)
             d = max(0, 10.2*ease(clamp((t+.2-u*.5)/4.2))); P = s.cache[k].pose(d, t, settle=smooth(3.9, 4.6, t-u*.5)); P.nk1[0] += .12*np.sin(t*2+i*2)*.5; P.hd[1] = .15*np.sin(t*1.3+i); B = qsolve(HORSE, P); s.act(hz, B); m = get(s.R, 'raider', 1); s.act(m, ride(m, B, P)[0])
         s.part(Particles.dust(t, lambda q: [(x+3*np.sin(q*3+x), s.h(x, z-4)+.4, z-4) for x, z, u in s.rd[::2]], 3.6, 5, (1.2, 5.0), (.46, .34, .27), .30, rise=2.6))
-    def cam(s, t): y = s.h(0, -8); return cam_path(t, s.dur, ((2, s.h(2, -34)+1.0, -34), (0, s.cy+2.6, s.cz)), ((2, s.h(2, -39)+1.1, -39), (0, s.cy+2.9, s.cz)), (31, 27), e=soft, hand=.04)
+    def cam(s, t): y = s.h(0, -8); return cam_path(t, s.dur, ((2, s.h(2, -34)+1.0, -34), (0, s.cy+2.6, s.cz)), ((2, s.h(2, -39)+1.1, -39), (0, s.cy+2.4, s.cz)), (25.5, 21.5), e=soft, hand=.04)
 class S106(Camp):
     """Копыта. Низкая камера летит рядом, пыль закрывает мир."""
     id = '106'; dur = 5.; LOOK = {**THREAT, 'sun': (-.55, .10, -.83), 'haze_d': .0016, 'dof': (5.2, 2.6, 6, 2.)}; V = 11.5

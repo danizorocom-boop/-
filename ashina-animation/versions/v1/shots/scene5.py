@@ -125,14 +125,14 @@ class S506(Shot):
         s.part(Particles.smoke(t, (-20, s.h(0, -60)+.5, -66), 16, 12., .35, 60., (4., 12.), (1.6, 0, .4), (.95, .62, .40), .10, seed=2))
     def sim(s, t, dt):
         for k, (c, p) in enumerate(zip(s.ban, s.bp)): c.step(np.linspace((p[0], p[1]+4.4, p[2]), (p[0], p[1]+4.4-c.h, p[2]), 10), (5.6+np.sin(t+k), .1, 1.4), dt, t+k*2.3, iters=9)
-    def cam(s, t): y = s.h(0, -30); return cam_path(t, s.dur, ((-9, s.h(-9, -30)+1.0, -30), (-4.5, s.h(0, -66)+3.0, -66)), ((3.5, s.h(3.5, -26)+2.2, -26), (1.0, s.h(0, -66)+4.0, -66)), (33, 30), e=soft, hand=.02)
+    def cam(s, t): y = s.h(0, -30); return cam_path(t, s.dur, ((-9, s.h(-9, -30)+1.0, -30), (-4.5, s.h(0, -66)+3.0, -66)), ((3.5, s.h(3.5, -26)+2.2, -26), (1.0, s.h(0, -66)+3.7, -66)), (30, 26), e=soft, hand=.02)
 class Peak(Shot):
     LOOK = {**EPIC, 'sun': (.46, .13, -.88), 'sun_col': (2.1, 1.30, .72), 'snow_col': (.74, .80, .94), 'cloud_sh': 0., 'amb_sky': (.34, .40, .58)}
     def top(s):
         W0 = Shot._world = Shot._world or World(); W0.mod = []; s.px, s.pz = W0.summit(); s.y0 = float(W0.glob([s.px], [s.pz])[0])+3.
-        def m(x, z, y): r = np.hypot((x-s.px)/1.3, z-s.pz); y = lerp(y, s.y0-np.abs(r)*.16-.010*r*r+.30*fbm(x/2.4, z/2.4, 4, seed=7), sstep(26, 7, r)); return y
-        s.terrain(s.LOOK['sun'], (s.px, s.pz), 1100., mods=[m], data_fn=lambda x, z, y, n, d: np.concatenate([d[..., :1]*np.where(np.hypot(x-s.px, z-s.pz) < 24, .5, 1.)[..., None], np.maximum(d[..., 1:2], .85*(np.hypot(x-s.px, z-s.pz) < 30)[..., None]), d[..., 2:]], -1)); s.sky = clouds(s.R, 21, .5, 'cumulus', s.LOOK['sun']); r = np.random.default_rng(7); s.wf = get(s.R, 'wolf')
-        s.prop(rock(9, (.21, .20, .23)), [(s.px-.15, s.y0-.62, s.pz-.05, .5, 1.75, .92)]+[(s.px+x, s.h(s.px+x, s.pz+z)-.12, s.pz+z, a, q) for x, z, a, q in zip(r.normal(0, 5, 26), r.normal(1, 4, 26), r.random(26)*6, .15+.8*r.random(26)**2) if np.hypot(x, z) > 2.4], snow=.62); s.top_y = s.y0+.02
+        def m(x, z, y): r = np.hypot((x-s.px)/1.3, z-s.pz); y = lerp(y, s.y0-np.abs(r)*.16-.010*r*r+.30*fbm(x/2.4, z/2.4, 4, seed=7)+sstep(4.5, 13, r)*(3.6*fbm(x/11, z/11, 4, seed=31, mode='ridged')-1.9+1.1*fbm(x/3.1, z/3.1, 4, seed=32)), sstep(34, 7, r)); return y
+        s.terrain(s.LOOK['sun'], (s.px, s.pz), 1100., mods=[m], data_fn=lambda x, z, y, n, d: np.concatenate([np.maximum(d[..., :1]*np.where(np.hypot(x-s.px, z-s.pz) < 6, .4, 1.)[..., None], (sstep(.86, .66, n[..., 1])*(np.hypot(x-s.px, z-s.pz) < 60))[..., None]), np.maximum(d[..., 1:2], (.85*sstep(.62, .84, n[..., 1])*(np.hypot(x-s.px, z-s.pz) < 45))[..., None]), d[..., 2:]], -1)); s.sky = clouds(s.R, 21, .5, 'cumulus', s.LOOK['sun']); r = np.random.default_rng(7); s.wf = get(s.R, 'wolf')
+        s.prop(rock(9, (.21, .20, .23)), [(s.px-.15, s.y0-.62, s.pz-.05, .5, 1.75, .92)]+[(s.px+x, s.h(s.px+x, s.pz+z)-.12, s.pz+z, a, q) for x, z, a, q in zip(r.normal(0, 5, 26), r.normal(1, 4, 26), r.random(26)*6, .15+.8*r.random(26)**2) if np.hypot(x, z) > 2.4]+[(s.px+x, s.h(s.px+x, s.pz+z)-.35*q, s.pz+z, a, q) for x, z, a, q in zip(r.normal(0, 17, 70), r.normal(5, 17, 70), r.random(70)*6, .6+2.6*r.random(70)**2) if np.hypot(x, z) > 8.5], snow=.62); s.top_y = s.y0+.02
     def wolf(s, t, howl, x=0., z=0., yaw=0., tail=0.):
         """Стойка на вершине и вой: голова запрокидывается, горло открывается, рёбра работают."""
         g = lambda f: s.top_y; P = Pose((s.px+x, s.top_y, s.pz+z), yaw); fw = lambda a, b: P.pos+ry(yaw)@v3(a, 0, b); k = howl
