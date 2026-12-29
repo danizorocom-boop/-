@@ -11,11 +11,11 @@ def pelt(col=FUR, seed=0):
         for i in range(40): p, q = 1+k*40+i, 1+k*40+(i+1) % 40; f += [[p, q, q+40], [p, q+40, p+40]]
     V = np.array(V); m.add(V, f, np.array(col)*(1+.5*fbm(V[:, 0]*7, V[:, 2]*7, 3, seed=seed))[:, None]); return m
 class Cave(Shot):
-    LOOK = {**CAVE, 'sun': (.10, .13, .98)}; FIRE = (0., 0.); outside = False
+    LOOK = {**CAVE, 'sun': (.10, .13, .98)}; FIRE = (0., 0.); outside = False; BACK = (58, 26)
     def den(s, fire=True, grass=False):
         W0 = Shot._world = Shot._world or World(); W0.mod = []; s.y0 = float(W0.glob([CX], [CZ])[0])
         def m(x, z, y):
-            dz = z-CZ; r = np.hypot((x-CX)/1.15, np.where(dz < 0, dz*.9, np.maximum(0, dz-30)*.9)); y = lerp(y, s.y0-.5+.43*sstep(9., 13.6, dz)-.040*np.maximum(0, dz-14)+.22*fbm(x/5, z/5, 3, seed=4)*sstep(15, 20, dz), sstep(34, 15, r)); back = sstep(-6, -34, z-CZ+.16*np.abs(x-CX))+.0; side_ = sstep(9, 30, np.abs(x-CX))*sstep(20, 2, z-CZ); return y+(58*back+26*side_*(1-back))*(1+.35*fbm(x/14, z/14, 4, seed=77))*sstep(170, 90, np.hypot(x-CX, z-CZ))
+            dz = z-CZ; r = np.hypot((x-CX)/1.15, np.where(dz < 0, dz*.9, np.maximum(0, dz-30)*.9)); y = lerp(y, s.y0-.5+.43*sstep(9., 13.6, dz)-.040*np.maximum(0, dz-14)+.22*fbm(x/5, z/5, 3, seed=4)*sstep(15, 20, dz), sstep(34, 15, r)); back = sstep(-6, -34, z-CZ+.16*np.abs(x-CX))+.0; side_ = sstep(9, 30, np.abs(x-CX))*sstep(20, 2, z-CZ); return y+(s.BACK[0]*back+s.BACK[1]*side_*(1-back))*(1+.35*fbm(x/14, z/14, 4, seed=77))*sstep(170, 90, np.hypot(x-CX, z-CZ))
         s.terrain(s.LOOK['sun'], (CX, CZ+4), 900., mods=[m]); Y = s.y0; s.cv = s.prop(cave(), [(CX, Y, CZ, 0, 1.)], var=0., name='prop'); fx, fz = s.FIRE; s.f = v3(CX+fx, Y+.02, CZ+fz); s.floor = lambda x, z: Y+.10*float(fbm(np.array([(x-CX)/1.6]), np.array([(z-CZ)/1.6]), 4, seed=14)[0])+.8*float(sstep(7.6, 10.5, np.hypot(x-CX, (z-CZ)*.86)))*(z-CZ < 7)
         if fire: s.prop(firewood(), [(*s.f, 0, 1.25)], var=.1)
         r = np.random.default_rng(3); s.prop(rock(4, (.27, .235, .215)), [(CX+x, Y-.05, CZ+z, a, q) for x, z, a, q in zip(9.2*np.cos(np.arange(40)*2.4)*(.72+.2*r.random(40)), 10*np.sin(np.arange(40)*2.4)*(.72+.2*r.random(40)), r.random(40)*6, .10+.55*r.random(40)**2) if not (abs(x) < 3 and z > 0)])
@@ -29,9 +29,9 @@ class S401(Cave):
     id = '401'; dur = 8.; LOOK = {**NIGHT, 'sun': (-.50, .50, .72), 'snow_add': .22, 'haze_d': .0016, 'exp': 1.1, 'sat': .92}
     def setup(s):
         s.den(); s.sky = clouds(s.R, 14, .30, 'streak', s.LOOK['sun']); r = np.random.default_rng(8); K = []
-        for x, z, q in [(-7.4, 11.4, 4.6), (7.2, 11.0, 4.4), (-4.9, 13.0, 1.9), (5.0, 12.8, 1.7), (0.2, 10.2, 0), (-11, 9, 5.5), (11.5, 8.6, 5.6), (-15, 13, 3.), (15, 14, 2.6)]:
-            if q: K.append((CX+x, s.y0-.6, CZ+z, r.random()*6, q, q*1.25))
-        s.prop(rock(6, (.25, .24, .26)), K, snow=.55); s.prop(rock(12, (.25, .24, .26)), [(CX-.3, s.y0+6.3, CZ+11.2, .3, 6.2, 3.4), (CX-6.5, s.y0+7.4, CZ+8.8, 1.3, 5.2, 5.), (CX+6.2, s.y0+7.6, CZ+8.2, 2.3, 5.4, 5.)], snow=.55); s.prop(rock(3, (.25, .24, .26)), [(CX+x, s.h(CX+x, CZ+z)-.05, CZ+z, a, q) for x, z, a, q in zip(r.uniform(-16, 16, 70), r.uniform(13.5, 36, 70), r.random(70)*6, .06+.7*r.random(70)**3) if abs(x) > 1.8], snow=.5)
+        for x, z, q in [(-5.3, 13.9, 1.25), (5.5, 13.7, 1.1), (-7.6, 14.6, 1.9), (8.2, 14.8, 2.1), (-12, 17, 1.6), (12.5, 18, 1.4)]: K.append((CX+x, s.y0-.35, CZ+z, r.random()*6, q, q*1.05))
+        m, ld = cliff(col=(.25, .24, .26)); s.prop(m, [(CX, s.y0, CZ+11.9, 0, 1.)], snow=.55, var=0.); s.ledge = v3(CX+ld[0], s.y0+ld[1], CZ+11.9+ld[2])
+        s.prop(rock(6, (.25, .24, .26)), K, snow=.55); s.prop(rock(3, (.25, .24, .26)), [(CX+x, s.h(CX+x, CZ+z)-.05, CZ+z, a, q) for x, z, a, q in zip(r.uniform(-16, 16, 70), r.uniform(13.5, 36, 70), r.random(70)*6, .06+.7*r.random(70)**3) if abs(x) > 1.8], snow=.5)
         s.g = lambda x, z: lerp(max(s.h(x, z), s.floor(x, z)), s.h(x, z), float(sstep(12.9, 14.6, z-CZ))); s.wf = get(s.R, 'wolf'); s.m = get(s.R, 'man'); p = [(.9, 31), (.5, 24), (.1, 17), (0, 8), (0, 2)]; s.w = Walker(WOLF, Path([(CX+a-.55, CZ+b) for a, b in p]), s.g); s.hw = HWalker(s.m.j, Path([(CX+a+.35, CZ+b) for a, b in p]), s.g); s.prop(larch(3, dead=True), [(CX+x, s.h(CX+x, CZ+z)-.1, CZ+z, a, q) for x, z, a, q in ((-10, 21, 1, .9), (12, 24, 2, .8), (-14, 29, 3, 1.1), (15.5, 31, 4, 1.))], snow=.6, sway=.002)
     def update(s, t):
         s.actors = []; d = 5.2+1.0*t; P = s.w.pose(d, t); P.hd[1] += .3*smooth(3, 4, t)*(1-smooth(5, 6, t)); s.act(s.wf, qsolve(WOLF, P)); s.act(s.m, hsolve(s.m.j, s.hw.pose(d+.2, t))); c = s.cam(t); s.part(Particles.snow(t, c['eye'], norm(np.subtract(c['target'], c['eye'])), 900, 13., (.6, .2), .012, (.60, .70, .95), 9, .6, .8)); s.fire(t, 1.4)

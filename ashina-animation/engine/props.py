@@ -113,6 +113,15 @@ def cave(seed=4):
     # внешний тоннель входа
     rng = np.random.default_rng(3)
     x = np.linspace(-1, 1, 70); X, Z = np.meshgrid(x*13, x*14, indexing='ij'); Y = .10*fbm(X/1.6, Z/1.6, 4, seed=14)+.8*sstep(7.6, 10.5, np.hypot(X, Z*.86))*(Z < 7); q = np.arange(4900).reshape(70, 70); f = np.stack([q[:-1, :-1], q[:-1, 1:], q[1:, 1:], q[:-1, :-1], q[1:, 1:], q[1:, :-1]], -1).reshape(-1, 3); m.add(np.stack([X, Y, Z], -1).reshape(-1, 3), f, np.array([.27, .23, .20])*(1+.3*fbm(X.ravel()*.7, Z.ravel()*.7, 3, seed=2))[:, None]); return m
+def cliff(H=6.4, seed=5, hw=3.25, hh=3.95, ledge=-1.5, col=(.27, .245, .24)):
+    """Скальная стена с проёмом входа и уступом сверху. Единая поверхность: ничего не висит в воздухе. → (сетка, точка уступа)."""
+    u = np.linspace(-27, 27, 330); s = np.concatenate([np.linspace(0, H+3, 120), np.linspace(H+3.2, H+20, 46)]); th = np.pi/2*(1-sstep(H-.6, H+1.5, s))+.10; ds = np.diff(s, prepend=0); y0 = -1.+np.cumsum(np.sin(th)*ds); z0 = -np.cumsum(np.cos(th)*ds); U, S_ = np.meshgrid(u, s, indexing='ij'); Y = np.broadcast_to(y0, U.shape).copy(); Z = np.broadcast_to(z0, U.shape).copy(); T = np.broadcast_to(th, U.shape)
+    top = sstep(H-.2, H+1.2, S_); led = np.exp(-(((U-ledge)/1.7)**2)**2)*sstep(H-1.4, H+.2, S_)*(S_ < H+5); D = .95*fbm(U/5.5+seed, S_/6.5, 4, seed=seed)+.55*fbm(U/1.9, S_/4.2, 4, seed=seed+1, mode='ridged')-.35*np.abs(fbm(U/2.6+S_/9, S_/3.1, 3, seed=seed+2)); D = D*(1-.75*top)*(1-led)+.55*led
+    rise = 2.6*sstep(3.5, 13, np.abs(U-ledge))*(.7+.6*fbm(U/6, S_*0+.3, 3, seed=seed+3)); Y = Y+np.cos(T)*D+rise*sstep(1.5, H, S_); Z = Z+np.sin(T)*D+np.minimum(.020*U**2, 9)
+    g = (np.abs(U)/hw)**2.4+(np.maximum(Y, 0)/hh)**2.4; g = g-.20*fbm(U*.9, Y*.9, 3, seed=seed+6); Z -= 1.9*sstep(1.75, .95, g)*(Y < hh+2)
+    V = np.stack([U, Y, Z], -1).reshape(-1, 3); n, k = U.shape; q = np.arange(n*k).reshape(n, k); f = np.stack([q[:-1, :-1], q[1:, :-1], q[1:, 1:], q[:-1, :-1], q[1:, 1:], q[:-1, 1:]], -1).reshape(-1, 3); V, f = clip_mesh(V, f, (g-1).ravel()); c = np.array(col)*(1+.30*fbm(V[:, 0]*.5, V[:, 1]*1.7+V[:, 0]*.12, 4, seed=seed+9))[:, None]; m = MeshB(); m.add(V, f, c)
+    if np.cross(V[f[:, 1]]-V[f[:, 0]], V[f[:, 2]]-V[f[:, 0]])[:, 1:].sum(1).mean() < 0: m.f[-1] = m.f[-1][:, ::-1]; m.n[-1] = -m.n[-1]
+    i, j = np.argmin(abs(u-ledge)), np.argmin(abs(s-(H+1.75))); return m, (float(U[i, j]), float(Y[i, j]), float(Z[i, j]))
 def firewood():
     m = MeshB(); rng = np.random.default_rng(2)
     for i in range(9): a = i/9*6.28; m.tube([(np.cos(a)*.42, .03, np.sin(a)*.42), (np.cos(a+.3)*.05, .26, np.sin(a+.3)*.05)], (.05, .038), (.15, .10, .075), 7)

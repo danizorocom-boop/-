@@ -4,3 +4,5 @@ __pycache__/
 renders/shots/
 renders/tmp/
 *.pt
+renders/audio/*/*.wav
+renders/*.part.mp4

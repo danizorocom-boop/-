@@ -9,16 +9,16 @@ def banner(s, w=1.9, h=1.25, col=BLUE, nx=26, ny=15): c = Cloth(s.R, nx, ny, w, 
 def sash(s, L=1.35): c = Cloth(s.R, 20, 4, L, .13, (.56, .055, .040), None, taper=.2, mass=.7); s.cloths.append(c); return c
 class S501(S401):
     """Рассвет. Десять братьев выходят из горы. Волчица смотрит сверху."""
-    id = '501'; dur = 6.5; LOOK = {**EPIC, 'sun': (.42, .20, .88), 'sun_col': (1.95, 1.22, .68), 'snow_add': .16, 'exp': .95, 'haze_d': .0004}; SL = [(0, 0), (-1.15, .7), (1.2, .8), (-2.2, 1.7), (2.3, 1.9), (-.55, 2.1), (.75, 2.5), (-1.6, 3.3), (1.75, 3.6), (.1, 4.2)]
+    id = '501'; dur = 6.5; LOOK = {**EPIC, 'sun': (.42, .20, .88), 'sun_col': (1.95, 1.22, .68), 'snow_add': .16, 'exp': .95, 'haze_d': .0004}; BACK = (9, 15); SL = [(0, 0), (-1.15, .7), (1.2, .8), (-2.2, 1.7), (2.3, 1.9), (-.55, 2.1), (.75, 2.5), (-1.6, 3.3), (1.75, 3.6), (.1, 4.2)]
     def setup(s):
         S401.setup(s); s.sky = clouds(s.R, 33, .5, 'cumulus', s.LOOK['sun']); O = [9, 0, 7, 3, 4, 2, 5, 1, 6, 8]; s.S = []; p = lambda x, z: [(CX+x*.55, CZ+4-z), (CX+x*.8, CZ+12-z), (CX+x*1.35, CZ+19-z), (CX+x*1.75, CZ+27-z)]
         for i, (x, z) in zip(O, s.SL): h = get(s.R, f'son{i}'); s.S.append((i, h, HWalker(h.j, Path(p(x, z)), s.g, stride=1.40+.05*np.sin(i*3))))
-        s.top = (CX-1.4, s.y0+9.05, CZ+12.6)
+        s.top = tuple(s.ledge)
     def update(s, t):
         s.actors = []
         for n, (i, h, w) in enumerate(s.S): H = w.pose(8.3+1.32*t, t+n*.37, arms=.9); H.head = [-.06+.03*np.sin(t+i), .10*np.sin(t*.6+i*2), 0]; s.act(h, hsolve(h.j, H), eye=(0. if abs((t+n*.61) % 3.3-1.4) < .06 else EYES[i], .1*np.sin(i), .1, .95), brow=BROWS[i], mouth=(.08, 0, 1.))
         P = Pose(s.top, .32); P.feet = {f: dict(p=P.pos+ry(P.yaw)@v3((.092 if f[1] == 'L' else -.092), 0, .335 if f[0] == 'F' else -.465), yaw=P.yaw) for f in ('FL', 'FR', 'HL', 'HR')}; P.nk1[0] = .18; P.hd[0] = .10; P.hd[1] = .15*np.sin(t*.8); P.breath = .02*np.sin(t*2.); s.act(s.wf, qsolve(WOLF, P)); c = s.cam(t); s.part(Particles.snow(t, c['eye'], norm(np.subtract(c['target'], c['eye'])), 300, 12., (.5, .2), .010, (1.3, 1.05, .8), 9, .4, .7)); s.fire(t, .8)
-    def cam(s, t): return cam_path(t, s.dur, ((CX+1.5, s.y0+.75, CZ+24.6), (CX-.2, s.y0+2.3, CZ+10)), ((CX+2.0, s.y0+1.0, CZ+30.5), (CX-.4, s.y0+4.3, CZ+11)), (36, 40), e=soft, hand=.02)
+    def cam(s, t): return cam_path(t, s.dur, ((CX+1.3, s.y0+.95, CZ+22.6), (CX-.1, s.y0+1.75, CZ+10)), ((CX+1.9, s.y0+1.15, CZ+29.0), (CX-.35, s.y0+3.95, CZ+11)), (34, 38), e=soft, hand=.02)
     def shadow(s, t): return (CX, s.y0+4, CZ+15), 13
     def look(s, t): return {**s.LOOK, 'pl': s.light(t, .8, 10.)}
 class S502(Shot):

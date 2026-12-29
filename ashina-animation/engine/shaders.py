@@ -242,7 +242,7 @@ void main(){ float r=length(uv); if(r>1.0) discard; float sd=lin(texelFetch(uDep
 QUAD_VS = """#version 330
 in vec2 in_v; out vec2 uv; void main(){uv=in_v*0.5+0.5; gl_Position=vec4(in_v,0.0,1.0);}"""
 POST1_FS = """#version 330
-in vec2 uv; out vec4 o; uniform sampler2D uC; uniform sampler2D uA; uniform sampler2D uD; uniform vec2 uRes; uniform float uKuw; uniform float uLine; uniform vec2 uNF; uniform sampler2D uK1; uniform sampler2D uK2;
+in vec2 uv; out vec4 o; uniform sampler2D uC; uniform sampler2D uA; uniform sampler2D uD; uniform vec2 uRes; uniform float uKuw; uniform float uLine; uniform vec2 uNF; uniform sampler2D uK1; uniform sampler2D uK2; uniform float uFg;
 float lin(float d){ float z=d*2.0-1.0; return 2.0*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x)); }
 vec3 kuw(ivec2 p,int R){ ivec2 mx=ivec2(uRes)-1; vec3 best=vec3(0.0); float bv=1e9;
   for(int q=0;q<4;q++){ ivec2 k=clamp(p-ivec2((q&1)==0?R:0,(q&2)==0?R:0),ivec2(0),mx); vec3 m=texelFetch(uK1,k,0).rgb; vec3 vv=abs(texelFetch(uK2,k,0).rgb-m*m); float v=dot(vv,vec3(1.0)); if(v<bv){bv=v;best=m;} }
@@ -254,7 +254,7 @@ void main(){ ivec2 p=ivec2(gl_FragCoord.xy); vec4 c=texelFetch(uC,p,0); vec4 a=t
     float idm=a.w; for(int i=0;i<4;i++){ ivec2 k=clamp(p+of[i],ivec2(0),mx); vec4 b=texelFetch(uA,k,0); float z=lin(texelFetch(uD,k,0).r);
       if(max(a.w,b.w)<0.5) continue; if(abs(a.w-b.w)>0.5){ float nearer=(z<zc)?b.w:a.w; if(nearer>0.5) e=max(e,1.0);} 
       else { if(abs(z-zc)>0.06*max(1.0,zc*0.10)) e=max(e,0.8); e=max(e,0.75*smoothstep(0.75,0.25,dot(a.xyz,b.xyz))); } }
-    e*=clamp(uLine*14.0/zc,0.0,1.0); r=mix(r,r*r*0.35+r*0.10,e*0.85); }
+    e*=clamp(uLine*14.0/zc,0.0,1.0)*exp(-uFg*zc); r=mix(r,r*r*0.35+r*0.10,e*0.85); }
   o=vec4(r,lin(texelFetch(uD,p,0).r)); }"""
 KBOX_FS = """#version 330
 layout(location=0) out vec4 o; layout(location=1) out vec4 o2; uniform sampler2D uC; uniform sampler2D uC2; uniform int uR; uniform int uV; // разделяемое окно (R+1)² для фильтра Кувахары: средние и средние квадраты

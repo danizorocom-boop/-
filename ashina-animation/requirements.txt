@@ -1,0 +1,11 @@
+numpy
+scipy
+numba
+scikit-image
+moderngl
+Pillow
+PyYAML
+soundfile
+mido
+# система: ffmpeg, fluidsynth, шрифты Noto, Mesa EGL (или видеокарта), /usr/share/sounds/sf3/MuseScore_General.sf3
+# необязательно, для запасного голоса Silero: torch

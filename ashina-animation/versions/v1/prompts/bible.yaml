@@ -1,0 +1,35 @@
+# Continuity bible for external image/video generators. Every shot prompt pulls its character text from here verbatim, so appearance never drifts.
+style: >-
+  Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a
+  soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.
+negative: >-
+  text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin,
+  plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood
+characters:
+  wolf: >-
+    THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs,
+    dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot
+  boy5: >-
+    THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots
+  boy10: >-
+    THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots
+  youth: >-
+    THE YOUTH, about 16: the same face grown longer, shoulder-length ash-brown hair, brown felt caftan, the same RED CLOTH SASH, lean strong build
+  man: >-
+    THE MAN, about 25: the same face matured, long dark ash-brown hair swept back, short beard and moustache, dark brown caftan with ochre trim, grey wolf-coloured fur collar, the same worn RED CLOTH SASH, broad shoulders
+  sons: >-
+    TEN BROTHERS, young men aged 18-25, each clearly different: (1) the eldest, tallest and broadest, full beard, brown caftan, fur collar; (2) slim, topknot, moustache, pale grey caftan; (3) braids, green caftan with gold trim;
+    (4) short and stocky, cropped hair, rust-red caftan; (5) tall and thin, wild hair, grey caftan, fur collar; (6) braids and headband, ochre caftan; (7) the shortest, fur hat, dark brown caftan; (8) topknot, heavy beard, slate caftan;
+    (9) slender, long hair, clean-shaven, cream caftan; (10) ASHINA
+  ashina: >-
+    ASHINA, the youngest of the ten: calm level gaze, long dark ash-brown hair swept back like his father's, slight moustache, deep BLUE caftan with gold trim, grey fur collar, his father's RED CLOTH SASH
+  raiders: >-
+    UNKNOWN RAIDERS: black felt caftans, tall pointed black felt caps, no emblems, faces unreadable in backlight
+  riders: >-
+    RIDERS OF THE NEW CLAN: blue or tan felt caftans with ochre trim, fur hats, red sashes, composite bows and quivers, long braids, upright confident posture
+  folk: >-
+    PEOPLE OF THE SETTLEMENT: a white-bearded elder with a fur hat and brown caftan; a woman in a dark red dress with a headband; a woman in a grey-green dress and felt hat; a girl in a rust tunic with braids; a small boy with a topknot
+  horses: >-
+    STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour
+  horse_toy: >-
+    THE WOODEN HORSE: a palm-sized toy carved from pale wood, rough knife cuts, a stub of a tail, one chipped ear

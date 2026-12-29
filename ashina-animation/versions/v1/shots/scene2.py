@@ -38,13 +38,14 @@ class S202(Ruin):
 class S203(Ruin):
     """Из тумана выходит волчица."""
     id = '203'; dur = 9.; LOOK = {**COLD, 'sun': (.20, .30, -.93), 'mist': (.052, .10, .6, .75), 'mist_col': (.60, .64, .70), 'haze_sun': (.86, .86, .84), 'haze_d': .0035, 'glow': (.35, .33, .28), 'dof': (9., 5.5, 8, 1.8)}
-    def setup(s): s.ruins(60000); s.wf = get(s.R, 'wolf'); s.w = Walker(WOLF, Path([(3.3, -17), (2.6, -9), (.9, -2), (.35, 4), (-.35, 9)]), s.h, s_end=20.72)
+    def setup(s): s.ruins(60000); s.wf = get(s.R, 'wolf'); s.w = Walker(WOLF, Path([(3.3, -17), (2.6, -9), (.9, -2), (.35, 4), (.12, 10)]), s.h, s_end=24.95)
     def update(s, t):
-        s.actors = []; T = 9.6; q = clamp((t-5.4)/1.6); d = 14.4+1.02*min(t, 5.4)+1.632*(q-q*q/2); stop = smooth(6.4, 7.1, t); P = s.w.pose(d, t, settle=stop)
-        P.nk1[0] += .26-.10*stop; P.nk2[0] += .10; P.hd[0] += -.24+.05*stop; P.hd[1] += .10*np.sin(t*.8)*(1-stop); P.ear = [.05+.25*max(0, np.sin(t*1.7))**6, .10]; s.act(s.wf, qsolve(WOLF, P), blink=.18 if abs(t-7.9) > .09 else 1.); s.act(s.b, hsolve(s.b.j, s.boy(t)), eye=(0, 0, 0, 1.2)); c = s.cam(t); s.ashfall(t, c['eye'], c['target'], 500)
+        s.actors = []; T = 9.6; q = clamp((t-5.4)/1.6); d = 18.63+1.02*min(t, 5.4)+1.632*(q-q*q/2); stop = smooth(6.4, 7.1, t); P = s.w.pose(d, t, settle=stop)
+        P.nk1[0] += .26-.10*stop; P.nk2[0] += .10; P.hd[0] += -.24+.05*stop; P.hd[1] += .10*np.sin(t*.8)*(1-stop); P.ear = [.05+.25*max(0, np.sin(t*1.7))**6, .10]; dy = np.arctan2(BX-.25-P.pos[0], BZ+.6-P.pos[2])-P.yaw; dy = (dy+np.pi) % (2*np.pi)-np.pi; low = smooth(7.3, 8.8, t); P.nk1[1] += dy*.3; P.nk2[1] += dy*.3; P.hd[1] += dy*.4; P.nk1[0] += .16*low; P.nk2[0] += .10*low; P.hd[0] += .10*low; s.act(s.wf, qsolve(WOLF, P), blink=.18 if abs(t-7.9) > .09 else 1.); s.act(s.b, hsolve(s.b.j, s.boy(t)), eye=(0, 0, 0, 1.2)); c = s.cam(t); s.ashfall(t, c['eye'], c['target'], 500)
         s.part(Particles.smoke(t, (-7, s.h(0, 0)+.1, -3), 12, 15., .10, 12., (3., 7.), (.7, 0, .3), (.66, .69, .74), .22, seed=3))
     def cam(s, t): y = s.h(BX, 14); return cam_path(t, s.dur, ((-.2, y+.40, 14.5), (.70, y+.72, 2)), ((-.05, y+.42, 14.1), (.45, y+.70, 2)), (28, 24), e=soft, hand=.012)
-    def shadow(s, t): return (.5, .5, 6), 9
+    def look(s, t): u = smooth(.4, 6.2, t); return {**s.LOOK, 'mist': (lerp(.215, .060, u), .10, .6, .75), 'dof': (lerp(11., 6.6, u), 4.2, 8, 1.8)}      # туман расступается
+    def shadow(s, t): return (.2, .5, 7.5), 8
 class S204(Ruin):
     """Лапы ступают в пепел: вес, контакт, след."""
     id = '204'; dur = 4.; LOOK = {**COLD, 'sun': (.35, .40, -.75), 'dof': (1.75, .5, 11, 2.2), 'mist': (.02, .3, 0, .5)}

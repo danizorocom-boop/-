@@ -1,0 +1,438 @@
+'001':
+  subject: A mountain range before dawn, the last stars fading above it; space is left in the sky for one line of titling added in editing
+  who: []
+  env: Black ridge line of the Altai foothills, thin mist lying between the lower hills, no people, no fire
+  light: Pre-dawn, almost no light; a faint copper line behind the ridge, deep indigo sky, stars dimming
+  angle: Wide, high vantage, lens about 35 mm, horizon in the lower third
+  move: Barely perceptible rise and drift forward, no shake
+  action: None; only mist and stars change
+  anim: Stars fade one by one; mist flows slowly left to right; no loop visible
+  comp: Two thirds of the frame is empty sky; the ridge is a single calm dark shape
+  mood: Silence before a story is told
+  link: Dissolves into the aerial view of the same valley at sunrise (101)
+'101':
+  subject: Ancient steppe settlement in a river valley at sunrise
+  who: [folk, horses]
+  env: Endless green-gold steppe between folded hills, about twenty round felt dwellings, thin smoke columns, grazing horses, a slow river, snow mountains far behind
+  light: Low golden sunrise from behind the mountains, long shadows, warm haze in the distance, cool blue in the hollows
+  angle: Extreme wide aerial establishing shot, 30 mm, starting high above the valley
+  move: One continuous glide forward and down, from the clouds' height to just above the roofs
+  action: Tiny figures move between dwellings; herds drift; smoke leans with the wind
+  anim: Wind crosses the grass as broad visible waves; cloud shadows slide over the hills; parallax between ridge layers
+  comp: River and smoke lead the eye to the camp in the lower centre; mountains hold the top third
+  mood: Vast, peaceful, mythic; a world that does not know it is about to end
+  link: Begins as a dissolve from 001; ends low enough to cut to grass level
+'102':
+  subject: Grass level view across the pasture towards the camp
+  who: [horses]
+  env: Tall seeding grass in the foreground, three horses grazing in the middle distance, felt dwellings and smoke behind them, mountains beyond
+  light: Backlit by the rising sun, grass tips glowing, soft lens bloom
+  angle: Very low wide shot from inside the grass, 40 mm
+  move: Slow sideways slide at grass height
+  action: One horse lifts its head, chews, flicks its tail and lowers its head again
+  anim: Individual blades bend and recover with delay; horses shift real weight from leg to leg; manes follow the wind
+  comp: Out-of-focus grass frames the lower half; horses on the right third, camp on the left
+  mood: Warm morning, the ordinary life of the camp
+  link: Same sun direction as 101; the smoke columns match
+'103':
+  subject: Daily life by the cooking fire; an elder, two women and running children
+  who: [folk]
+  env: Trodden ground between dwellings, an iron cauldron on a tripod, folded felts, a wooden chest, drying hides
+  light: Morning side light, a warm flicker from the fire on faces
+  angle: Medium wide group shot at sitting eye level, 38 mm
+  move: Gentle arc from left to right around the fire
+  action: The elder stirs the cauldron, a woman kneads felt, another turns to call the children, two children run past behind them
+  anim: Separate timing for every person; steam and smoke rise naturally; cloth follows the bodies; running feet plant firmly
+  comp: The fire is the centre, figures form an open circle, depth in three planes
+  mood: Domestic warmth, unhurried
+  link: The children run out of frame towards the place where the boy plays (104)
+'104':
+  subject: A small boy playing alone with a carved wooden horse; he notices that the wind has stopped
+  who: [boy5, horse_toy]
+  env: Edge of the camp, short grass, blurred dwellings far behind
+  light: Soft morning sun from the side; a cloud slowly dims it towards the end
+  angle: Close-up at the child's eye level, 55 mm, very shallow depth of field
+  move: Almost static, very slow push in
+  action: He gallops the toy over his knee, then stops, lifts his head and looks past the camera
+  anim: Hair and grass move in the wind, then become completely still halfway through; the breath holds; the eyes move first, then the head
+  comp: Face on the upper third, toy in the lower foreground, empty space in the direction of his look
+  mood: Tenderness that turns into unease without any visible reason
+  link: His look motivates the cut to the ridge (105)
+'105':
+  subject: A line of unknown riders appears on the crest of a hill
+  who: [raiders, horses]
+  env: Bare dark hill crest, dry grass, dust haze behind the riders
+  light: Sick orange sun low behind the line, everything in silhouette
+  angle: Long-lens low shot from the foot of the hill, 65 mm
+  move: Very slow pull back
+  action: The horsemen walk up from behind the crest one after another and stop; horses toss their heads; one lance dips
+  anim: Each horse has its own rhythm; riders sway with the walk; dust passes between the silhouettes
+  comp: A thin black row of figures between dark earth and burning sky; negative space above
+  mood: Cold menace, no music needed
+  link: Answer to the boy's look in 104; the same sun returns in 106
+'106':
+  subject: The charge; galloping horses and riders fill the frame
+  who: [raiders, horses]
+  env: Open grassland, dust, a far mountain on the horizon
+  light: Same low orange sun, black silhouettes with thin bright edges
+  angle: Very low tracking shot at hoof height, 32 mm
+  move: The camera races alongside at the horses' speed with small impacts
+  action: A leading rider passes close to the lens, others follow in depth; dust gradually swallows the image
+  anim: True gallop footfall with a suspension phase; hooves hit and leave the ground cleanly, no sliding; tails and caps react to speed
+  comp: Diagonals of legs and necks, one dominant dark silhouette, others stepped back in depth
+  mood: Unstoppable force
+  link: Movement left to right continues from the line in 105; ends in dust for the cut to fire (107)
+'107':
+  subject: The settlement burns at dusk; a small child stands with his back to us in front of the fire
+  who: [boy5, raiders]
+  env: Felt dwellings reduced to burning wooden lattices, smoke, embers in the air, distant riders passing behind the smoke
+  light: Fire is the only strong light, orange against blue-grey smoke
+  angle: Medium wide from behind the child, 32 mm, low
+  move: Slow push in towards the child
+  action: The child does not move; dark riders cross far away behind the smoke; a burning frame collapses
+  anim: Flame shapes are alive and irregular; embers rise in spirals; the tunic edge trembles in the heat; violence stays off screen
+  comp: The tiny dark figure in the exact centre between two walls of fire
+  mood: Loss seen through a child's stillness, not through cruelty
+  link: Red sash clearly visible, the same as in 104
+'108':
+  subject: The carved wooden horse lying in warm ash; the last ember goes out
+  who: [horse_toy]
+  env: Grey ash, charred lattice pieces, no people
+  light: Cold overcast light; a tiny orange glow next to the toy that dies within the shot
+  angle: Extreme close-up at ground level, 60 mm macro
+  move: Slow drift backwards and slightly up
+  action: A thread of smoke rises, the ember fades, ash flakes settle on the toy
+  anim: Only small, slow movements; one flake lands on the horse's neck
+  comp: Toy on the left third, soft empty grey on the right
+  mood: Silence after the disaster
+  link: Dissolves into the wide view of the same ashes at dawn (201)
+'201':
+  subject: The morning after; one very small figure lies among the ruins
+  who: [boy5]
+  env: Burned camp in cold mist, black lattice ribs, trampled ground, a few weak embers, hills lost in grey
+  light: Blue-grey overcast dawn, no shadows
+  angle: High wide shot descending to a low medium wide, 35 mm
+  move: Crane down and forward towards the figure
+  action: The boy lies curled on his side, only his breathing is visible
+  anim: Mist creeps along the ground; ash drifts; a torn piece of felt stirs
+  comp: Ruin shapes make a ring; the eye finds the red sash last
+  mood: Emptiness, scale of loss
+  link: Dissolve from the ash of 108
+'202':
+  subject: The boy's face in the ashes, barely breathing
+  who: [boy5]
+  env: Dark ash and dry grass under his cheek, blurred ruins
+  light: Flat cold light with a faint sky reflection on the skin
+  angle: Close-up from ground level, 60 mm
+  move: Slow lateral drift
+  action: His eyelids tremble but do not open; a weak cloud of breath; fingers rest near the face
+  anim: Tiny breathing rhythm in the shoulder; ash on the lashes trembles
+  comp: The face lies diagonally, filling half of the frame
+  mood: Fragile life
+  link: Same position and costume as in 201
+'203':
+  subject: A very large she-wolf walks out of the mist towards the camera
+  who: [wolf]
+  env: Burned camp in thick mist, dark poles on both sides form a corridor
+  light: White backlight inside the mist, the wolf begins as a silhouette and gains detail as she comes closer
+  angle: Low frontal shot at the height of the lying child, 80 mm
+  move: Almost locked, a slow tightening of the frame
+  action: She walks slowly, stops, lowers her head, tests the air, walks on
+  anim: True four-beat lateral-sequence wolf walk; shoulder blades roll under the coat; paws fully take weight without sliding; the ruff and tail follow late
+  comp: Centred figure in a tunnel of mist, dark verticals frame her
+  mood: Awe and danger; we do not know her intention
+  link: Matches the narrator's line about the steppe sending a wolf
+'204':
+  subject: The she-wolf's paws stepping through ash
+  who: [wolf]
+  env: Grey ash, small charred splinters, thin ground mist
+  light: Cold soft backlight, paws rimmed with pale light
+  angle: Extreme close-up at ground level, 55 mm
+  move: Tracks sideways exactly with her pace
+  action: Two or three steps pass through the frame
+  anim: Toes spread under weight, wrists flex, ash puffs at contact and falls back, a print stays behind each paw
+  comp: Legs as strong verticals, empty ground in front of them
+  mood: Weight and silence
+  link: Same direction and tempo as 203
+'205':
+  subject: The she-wolf's amber eye
+  who: [wolf]
+  env: Only fur and eye, background fully blurred
+  light: Soft overcast sky mirrored in the eye
+  angle: Macro close-up, 90 mm
+  move: Very slow push in
+  action: The pupil narrows slightly, one slow blink
+  anim: Fur around the eye shifts with a breath; the reflection of the horizon is stable
+  comp: Eye off centre on the upper third, fur strokes lead towards it
+  mood: Intelligence that is not human
+  link: From danger to attention; leads to the meeting in 206
+'206':
+  subject: The she-wolf lowers her head to the boy; he opens his eyes
+  who: [wolf, boy5]
+  env: Ash and frost-touched grass, ruins dissolved in mist
+  light: Cold ambient with the first warm trace of sun behind them
+  angle: Medium close two-shot at ground level, 45 mm
+  move: Slow push in and down
+  action: She sniffs his hair, breath steams; his eyes open; he does not cry out; they look at each other
+  anim: Restrained and slow; ears turn forward; his gaze travels from her paws to her eyes; no sudden movement
+  comp: Her large head above, his small face below, a diagonal of looks between them
+  mood: The decisive silence of the film, trust begins
+  link: Scale relation (his head is half the length of hers) is kept in all later shots
+'207':
+  subject: The she-wolf lies down around the boy to keep him warm as the first snow falls
+  who: [wolf, boy5]
+  env: Ruins in clearing mist, open steppe behind, first snowflakes
+  light: Weak warm sun through mist, soft gold on her back
+  angle: Medium shot opening into a wide shot, 45 to 38 mm
+  move: Slow pull back and up
+  action: She folds her legs, lies down, her tail covers him; he grips the fur of her neck
+  anim: Correct lying-down sequence of a wolf; the boy's hand closes gradually; flakes land on fur and stay
+  comp: Two figures become one small shape in a large white space
+  mood: Protection, the first warmth after loss
+  link: Snow bridges to the next autumn by a dissolve (301)
+'301':
+  subject: The she-wolf leads the boy through an autumn valley; he walks in her tracks
+  who: [wolf, boy10]
+  env: Golden grass, larches with orange needles, pale rocks, steep mountains with blue shadows
+  light: Clear autumn afternoon, warm key, cool shadows
+  angle: Medium wide side view, 45 mm, turning to a wide view from behind
+  move: Tracks alongside at walking speed, then arcs behind them to reveal the mountains
+  action: The wolf walks ahead with a steady stride, looks back once to check on him; he hurries two steps to catch up
+  anim: Two independent gaits with correct weight; grass parts around legs; larch needles drift
+  comp: Wolf on the right third, boy a body length behind; mountain mass opens on the arc
+  mood: Freedom, growing trust
+  link: The boy is older; the red sash is the same
+'302':
+  subject: The boy and the she-wolf pass through an old larch forest
+  who: [wolf, boy10]
+  env: Tall trunks, moss, ferns, fallen branches, floating dust and insects
+  light: Shafts of sun through the crowns, green ambient
+  angle: Medium side shot through foreground trunks, 45 mm
+  move: Slow tracking with foreground trunks crossing the frame
+  action: He walks with one hand buried in the fur of her neck; she listens, one ear turns
+  anim: Hand moves with her shoulder, not over it; light patches slide over both bodies
+  comp: Layers of dark trunks in front, bright mist behind; the pair in the gap between
+  mood: Quiet, sheltered, almost sacred
+  link: From autumn gold to deeper forest; next cut is a violent change to snow
+'303':
+  subject: A blizzard on a mountain pass; the she-wolf shields the boy with her body
+  who: [wolf, boy10]
+  env: Snow ridge, rocks barely visible, driving snow
+  light: White-blue storm light, no sun
+  angle: Medium side shot, 42 mm, slightly low
+  move: Handheld feel pushed by the wind, slowly closing in
+  action: They struggle uphill; she steps to the windward side, he bends against her flank
+  anim: Slow heavy steps sinking in snow; fur and sash torn by the wind in the same direction; gusts arrive in waves
+  comp: Diagonal of the slope against the diagonal of the snow; figures small but central
+  mood: Hardship and loyalty
+  link: Wind direction right to left; snow remains on her back
+'304':
+  subject: Night under a rock; the boy sleeps against the she-wolf under a sky full of stars
+  who: [wolf, boy10]
+  env: A sheltering boulder, frosted grass, the open sky of the high steppe
+  light: Moonlight from the left, stars, a cold blue key with soft grey fill
+  angle: Medium close, 45 mm, opening to a wide view of the sky
+  move: Pulls back and tilts up to the stars
+  action: He breathes evenly; she raises her head, listens to the dark and lays it down again
+  anim: Two different breathing rhythms that slowly become one
+  comp: The pair low in the frame, two thirds of stars above
+  mood: Safety inside a very large night
+  link: Dissolves into the passage of years (305)
+'305':
+  subject: Years pass in one continuous walk; boy, youth and grown man walk beside the same she-wolf
+  who: [wolf, boy10, youth, man]
+  env: One path through the steppe edge that changes from spring green to dry summer, golden autumn and winter snow
+  light: Each season has its own light - fresh, hard, amber, blue-white
+  angle: Side-on medium wide, 42 mm, constant distance
+  move: Unbroken lateral tracking at walking pace
+  action: Every time a dark tree trunk crosses the foreground the season and his age change; the stride never stops
+  anim: Match on the walking phase - the same foot lands before and after each wipe; the wolf's size and coat stay constant
+  comp: Figures stay in the same place in the frame, the world changes around them
+  mood: Time as a river; quiet pride
+  link: Three trunk wipes at about 3.6 s, 7.8 s and 11.9 s; for a generator split into four clips joined on the trunks
+'401':
+  subject: The man and the she-wolf reach a cave high in the mountains; warm light comes from inside
+  who: [wolf, man]
+  env: Rocky terrace with patches of snow, a tall dark cliff, a cave mouth, star sky
+  light: Blue night outside, a warm orange glow from inside the rock
+  angle: Wide shot from behind the figures, 38 mm
+  move: Slow push in following them
+  action: They walk up the terrace and enter the light; their shadows stretch back towards us
+  anim: Tired but steady gait; the light on their edges grows as they approach
+  comp: A small bright opening in a huge dark wall, figures between us and the light
+  mood: Mystery, arrival
+  link: Dissolve from the snow of 305
+'402':
+  subject: Ten newborn sons asleep in one fur nest by the fire, sheltered by the she-wolf's body
+  who: [wolf]
+  extra: Ten sleeping infants under one large shared fur blanket, only small calm faces and dark hair visible, slightly different faces
+  env: Cave floor with furs and stones, a small fire, rough warm rock walls
+  light: Low firelight from one side, deep brown shadows
+  angle: Medium close, slightly from above, 42 mm
+  move: Slow glide along the nest
+  action: The she-wolf lies curled around them, lowers her muzzle to the nearest child; one infant moves in sleep
+  anim: Extremely calm; fire flicker is soft; breathing lifts the fur blanket
+  comp: Her body makes a protective half circle, the row of heads follows its curve
+  mood: Myth told with respect and tenderness, never comic, no anatomical detail
+  link: The fire stays the only light through scene four
+'403':
+  subject: Shadows on a cave wall tell how the ten children grow into men
+  who: []
+  extra: Only shadows - a she-wolf, running children, then youths with sticks and bows, then ten standing men
+  env: A rough cave wall lit by fire, faint ochre drawings of animals
+  light: A flickering fire below the frame throws large soft-edged shadows
+  angle: Wide frontal view of the wall, 36 mm
+  move: Slow drift sideways with a slight push in
+  action: Children run out of the wolf's shadow; a flare of the fire turns them into youths; another flare into men
+  anim: Shadows keep natural perspective growth; the change of age happens inside each flare, about 2.7 s and 5.3 s
+  comp: The wall as a stage; the wolf's shadow remains on the left as the anchor
+  mood: Fairy-tale theatre, wonder
+  link: The last ten shadows match the ten men of the next shot
+'404':
+  subject: Ten grown brothers stand around the fire in the cave as the sun rises in its mouth
+  who: [sons]
+  env: Large cave with a high opening to the mountains, a fire in the middle, smoke in the light
+  light: Firelight on faces from below, a new orange sun behind them through the entrance
+  angle: Wide low shot from the depth of the cave, 32 mm
+  move: Slow push in
+  action: They stand quietly; heads turn one after another towards the light
+  anim: Each man has his own timing, breathing and stance; hair and furs move slightly in the draught
+  comp: Ten distinct silhouettes in a shallow arc, the sun in the gap between the middle two
+  mood: Strength without aggression
+  link: Order of the brothers from left to right stays the same in 405
+'405':
+  subject: Portraits of the ten brothers in one move, ending on Ashina
+  who: [sons, ashina]
+  env: Cave interior thrown out of focus, sunrise colours in the background
+  light: Warm fire from the left, cold morning from the right
+  angle: Close-up at eye level, 70 mm, very shallow focus
+  move: One lateral track along the faces, slowing down and stopping at the last one
+  action: Nine men look past the camera; the tenth turns his head slowly and looks straight into it
+  anim: Blinks, breaths and small shifts differ for every face; no face changes identity while in frame
+  comp: One face at a time, neighbours blurred on the edges; Ashina alone in the centre
+  mood: Character and destiny
+  link: The name is spoken on the final close-up
+'501':
+  subject: The ten brothers walk out of the mountain at dawn; the she-wolf watches from above
+  who: [sons, ashina, wolf]
+  env: Snowy stone terrace in front of the cave, a dark cliff, peaks behind
+  light: Low golden sun straight into their faces
+  angle: Low wide shot in front of the group, 35 mm
+  move: Moves back in front of them and rises to reveal the wolf on the rock
+  action: Ashina walks first, the others spread behind him; high above the she-wolf stands still
+  anim: Ten different gaits; feet plant on uneven stone; caftans swing with the stride
+  comp: A wedge of figures with Ashina at the point, the wolf at the apex of the frame
+  mood: Emergence, beginning of a people
+  link: Same costumes and order as in 405
+'502':
+  subject: One camp fire in a dark valley becomes hundreds; night turns into dawn
+  who: []
+  extra: Tiny people, herds and round felt dwellings seen from far away
+  env: Broad river valley between mountains, growing settlement
+  light: From blue night with a single orange point to golden sunrise over smoke
+  angle: Aerial shot, 38 to 28 mm
+  move: Rises and pulls back continuously
+  action: Fires light up in waves around the first one; dwellings and herds appear with them
+  anim: Growth spreads organically in clusters along the river, not in a grid; smoke columns lean together
+  comp: Spiral of lights around the first fire; the river as a bright line
+  mood: Time and hope on a large scale
+  link: Fires here are answered by the forge fire in 503
+'503':
+  subject: A smith and his helper forge a glowing blade
+  who: [sons]
+  extra: The smith is brother 1 (tall, broad, full beard, rolled sleeves), the helper works the bellows
+  env: Open forge under a felt awning, stone anvil, leather bellows, tools, night valley behind
+  light: Glowing iron and sparks against blue night, light bursts on every strike
+  angle: Low medium close, 36 mm, near the anvil
+  move: Slow arc from the anvil up to the smith's face
+  action: Four hammer strikes in a steady rhythm; between them the bellows breathe
+  anim: Full-body swing starting from the legs; the hammer is heavy and rebounds; sparks burst exactly on contact at 0.70, 1.95, 3.20 and 4.45 s
+  comp: White-hot iron in the lower centre, the face above it lit from below
+  mood: Pride of craft
+  link: The rhythm of the hammer passes into the hooves of 504
+'504':
+  subject: Riders of the new clan gallop across the steppe
+  who: [riders, horses]
+  env: Sunlit grassland, dust, snow mountains
+  light: Bright golden morning, front side light, open shadows
+  angle: Low tracking shot, 34 mm, three-quarter front
+  move: Travels ahead of the riders at their speed, slowly rising
+  action: About ten riders in loose formation, one stands in the stirrups and looks around
+  anim: True gallop with clean hoof contact; riders absorb the movement in knees and hips; manes stream
+  comp: Leading rider on the left third, others stepped into depth to the right
+  mood: Power that no longer frightens; a contrast to the charge in 106
+  link: Mirrors 106 in composition, opposite in light
+'505':
+  subject: The red sash of the boy is tied to a pole under a golden wolf's head
+  who: [ashina]
+  extra: A tall wooden standard pole, a gilded wolf-head finial, a long blue and gold cloth banner; the old red sash tied below it
+  env: Hilltop in the wind, the clan camp far below, mountains
+  light: Low sun behind the pole, glints on the gilded head
+  angle: Close-up of the hands, 46 mm, becoming a low wide shot
+  move: Tilts and rises along the pole while pulling back
+  action: Ashina's hands tighten the knot; the banner is raised and opens in the wind
+  anim: Cloth has weight, folds travel along it; the sash flutters faster than the heavy banner
+  comp: Vertical pole divides the frame; the wolf head ends in the upper third against the sky
+  mood: Memory becomes a symbol
+  link: The same red sash as in every shot since 104
+'506':
+  subject: The clan on the crest of a hill at sunrise; banners and riders in silhouette
+  who: [riders, horses, ashina]
+  env: Long hill crest, tall grass, open sky
+  light: Sun disc directly behind the crest, god rays, dark figures with bright edges
+  angle: Low long shot, 40 mm
+  move: Slow rise with a drift to the right
+  action: Riders and people on foot stand together; banners stream; one horse paws the ground
+  anim: Every banner has its own wave; small natural shifts in the crowd
+  comp: The same composition as the raiders' line in 105, now warm and full of people
+  mood: Triumph with restraint
+  link: Visual answer to 105
+'507':
+  subject: The old she-wolf on the summit lifts her head and howls
+  who: [wolf]
+  extra: The same she-wolf years later, a little more silver on the muzzle, still strong
+  env: Snowy rocky summit, a sea of ridges below, wind
+  light: First sun from behind, bright rim on the fur, breath visible
+  angle: Medium close, 45 mm, slightly low
+  move: Almost static, a gentle arc
+  action: She looks over the land, closes her eyes, raises her head and howls
+  anim: Chest fills first, then the neck extends, ears fold back, the jaw opens slightly; the howl begins at 6.6 s; breath steams with it
+  comp: Head in the right half, open sky on the left for the voice
+  mood: Farewell and presence
+  link: The howl continues without interruption over the cut to 508
+'508':
+  subject: The she-wolf becomes a tiny figure on a summit above the endless steppe
+  who: [wolf]
+  env: Snow peak, countless ridges, clouds below, the steppe up to the horizon
+  light: Golden sunrise fading into darkness at the end
+  angle: From medium close to extreme wide, 45 to 28 mm
+  move: One uninterrupted accelerating flight backwards and upwards
+  action: She finishes the howl and stands still, looking at the world
+  anim: Smooth exponential pull back, no speed jumps; strong parallax between ridges
+  comp: She stays exactly on the central axis until she is a dot
+  mood: Majesty and loneliness; the end of a legend
+  link: Fades to black from about 9.6 s
+'601':
+  subject: Title shot; the silhouette of the she-wolf on the night summit, wide starry sky for the film title added in editing
+  who: [wolf]
+  env: Dark summit, stars, a faint band of light on the horizon
+  light: Moonless blue night with a thin rim on her back
+  angle: Wide low shot, 40 mm
+  move: Very slow retreat
+  action: She stands still; only the fur and tail move in the wind
+  anim: Minimal; stars twinkle; no change of pose
+  comp: Small silhouette at the bottom, two thirds of clean sky for the title
+  mood: Echo after the last note
+  link: Title "ASHINA / THE BIRTH OF A LEGEND" is typeset in the edit, never generated
+'602':
+  subject: Closing card background; almost black night sky above a barely visible ridge
+  who: []
+  env: Dark ridge line, very faint stars
+  light: Near black, slight blue
+  angle: Static wide shot, 40 mm
+  move: None
+  action: None
+  anim: Subtle star shimmer only
+  comp: Empty centre for the typeset note about the legend and its sources
+  mood: Quiet and honest
+  link: Text is typeset in the edit

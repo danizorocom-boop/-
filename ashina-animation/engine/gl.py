@@ -87,7 +87,7 @@ class Renderer:
         kr = int(L['kuw']*s.h/1080) if L['kuw'] else 0; s.tC.use(0)
         if kr > 0: s.fsq('kbox', S.KBOX_FS, s.fK[0], uC=0, uC2=1, uR=kr, uV=0); s.tK[0].use(0); s.tK[1].use(1); s.fsq('kbox', S.KBOX_FS, s.fK[1], uC=0, uC2=1, uR=kr, uV=1)
         s.tC.use(0); s.tA.use(1); s.tD.use(2); s.tK[2].use(5); s.tK[3].use(6)
-        s.fsq('post1', S.POST1_FS, s.fP, uC=0, uA=1, uD=2, uK1=5, uK2=6, uRes=(s.w, s.h), uKuw=L['kuw']*s.h/1080 if L['kuw'] else 0, uLine=L['line'], uNF=(s.near, s.far))
+        s.fsq('post1', S.POST1_FS, s.fP, uC=0, uA=1, uD=2, uK1=5, uK2=6, uRes=(s.w, s.h), uKuw=L['kuw']*s.h/1080 if L['kuw'] else 0, uLine=L['line'], uFg=float(L['mist'][0]*np.exp(-L['mist'][1]*(float(np.asarray(s.cam['eye'])[1])-L['mist'][2]))) if L['mist'][0] else 0., uNF=(s.near, s.far))
         s.tP.use(0); s.fsq('bright', S.BRIGHT_FS, s.fB[0], uC=0, uPx=(4/s.w, 4/s.h), uFar=s.far*0.2)
         rays = 0.0; sp = s.VP@np.append(np.asarray(s.cam['eye'])+s.sun*1000, 1); s.tB[0].use(0)
         if max(L['rays']) > 0 and sp[3] > 0:

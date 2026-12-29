@@ -1,0 +1,915 @@
+{
+ "001": {
+  "scene": 0,
+  "fields": {
+   "Subject": "A mountain range before dawn, the last stars fading above it; space is left in the sky for one line of titling added in editing",
+   "Character appearance": "No characters in this shot.",
+   "Environment": "Black ridge line of the Altai foothills, thin mist lying between the lower hills, no people, no fire",
+   "Lighting": "Pre-dawn, almost no light; a faint copper line behind the ridge, deep indigo sky, stars dimming",
+   "Camera angle": "Wide, high vantage, lens about 35 mm, horizon in the lower third",
+   "Camera movement": "Barely perceptible rise and drift forward, no shake",
+   "Character movement": "None; only mist and stars change",
+   "Animation direction": "Stars fade one by one; mist flows slowly left to right; no loop visible",
+   "Cinematic composition": "Two thirds of the frame is empty sky; the ridge is a single calm dark shape",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Silence before a story is told",
+   "Duration": "5.5 seconds (132 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: A mountain range before dawn, the last stars fading above it; space is left in the sky for one line of titling added in editing. Character appearance: No characters in this shot. Environment: Black ridge line of the Altai foothills, thin mist lying between the lower hills, no people, no fire. Lighting: Pre-dawn, almost no light; a faint copper line behind the ridge, deep indigo sky, stars dimming. Camera angle: Wide, high vantage, lens about 35 mm, horizon in the lower third. Camera movement: Barely perceptible rise and drift forward, no shake. Character movement: None; only mist and stars change. Animation direction: Stars fade one by one; mist flows slowly left to right; no loop visible. Cinematic composition: Two thirds of the frame is empty sky; the ridge is a single calm dark shape. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Silence before a story is told.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 5.5,
+  "continuity": "Dissolves into the aerial view of the same valley at sunrise (101)",
+  "characters": []
+ },
+ "101": {
+  "scene": 1,
+  "fields": {
+   "Subject": "Ancient steppe settlement in a river valley at sunrise",
+   "Character appearance": "PEOPLE OF THE SETTLEMENT: a white-bearded elder with a fur hat and brown caftan; a woman in a dark red dress with a headband; a woman in a grey-green dress and felt hat; a girl in a rust tunic with braids; a small boy with a topknot. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour.",
+   "Environment": "Endless green-gold steppe between folded hills, about twenty round felt dwellings, thin smoke columns, grazing horses, a slow river, snow mountains far behind",
+   "Lighting": "Low golden sunrise from behind the mountains, long shadows, warm haze in the distance, cool blue in the hollows",
+   "Camera angle": "Extreme wide aerial establishing shot, 30 mm, starting high above the valley",
+   "Camera movement": "One continuous glide forward and down, from the clouds' height to just above the roofs",
+   "Character movement": "Tiny figures move between dwellings; herds drift; smoke leans with the wind",
+   "Animation direction": "Wind crosses the grass as broad visible waves; cloud shadows slide over the hills; parallax between ridge layers",
+   "Cinematic composition": "River and smoke lead the eye to the camp in the lower centre; mountains hold the top third",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Vast, peaceful, mythic; a world that does not know it is about to end",
+   "Duration": "12 seconds (288 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Ancient steppe settlement in a river valley at sunrise. Character appearance: PEOPLE OF THE SETTLEMENT: a white-bearded elder with a fur hat and brown caftan; a woman in a dark red dress with a headband; a woman in a grey-green dress and felt hat; a girl in a rust tunic with braids; a small boy with a topknot. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour. Environment: Endless green-gold steppe between folded hills, about twenty round felt dwellings, thin smoke columns, grazing horses, a slow river, snow mountains far behind. Lighting: Low golden sunrise from behind the mountains, long shadows, warm haze in the distance, cool blue in the hollows. Camera angle: Extreme wide aerial establishing shot, 30 mm, starting high above the valley. Camera movement: One continuous glide forward and down, from the clouds' height to just above the roofs. Character movement: Tiny figures move between dwellings; herds drift; smoke leans with the wind. Animation direction: Wind crosses the grass as broad visible waves; cloud shadows slide over the hills; parallax between ridge layers. Cinematic composition: River and smoke lead the eye to the camp in the lower centre; mountains hold the top third. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Vast, peaceful, mythic; a world that does not know it is about to end.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 12.0,
+  "continuity": "Begins as a dissolve from 001; ends low enough to cut to grass level",
+  "characters": [
+   "folk",
+   "horses"
+  ]
+ },
+ "102": {
+  "scene": 1,
+  "fields": {
+   "Subject": "Grass level view across the pasture towards the camp",
+   "Character appearance": "STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour.",
+   "Environment": "Tall seeding grass in the foreground, three horses grazing in the middle distance, felt dwellings and smoke behind them, mountains beyond",
+   "Lighting": "Backlit by the rising sun, grass tips glowing, soft lens bloom",
+   "Camera angle": "Very low wide shot from inside the grass, 40 mm",
+   "Camera movement": "Slow sideways slide at grass height",
+   "Character movement": "One horse lifts its head, chews, flicks its tail and lowers its head again",
+   "Animation direction": "Individual blades bend and recover with delay; horses shift real weight from leg to leg; manes follow the wind",
+   "Cinematic composition": "Out-of-focus grass frames the lower half; horses on the right third, camp on the left",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Warm morning, the ordinary life of the camp",
+   "Duration": "7 seconds (168 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Grass level view across the pasture towards the camp. Character appearance: STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour. Environment: Tall seeding grass in the foreground, three horses grazing in the middle distance, felt dwellings and smoke behind them, mountains beyond. Lighting: Backlit by the rising sun, grass tips glowing, soft lens bloom. Camera angle: Very low wide shot from inside the grass, 40 mm. Camera movement: Slow sideways slide at grass height. Character movement: One horse lifts its head, chews, flicks its tail and lowers its head again. Animation direction: Individual blades bend and recover with delay; horses shift real weight from leg to leg; manes follow the wind. Cinematic composition: Out-of-focus grass frames the lower half; horses on the right third, camp on the left. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Warm morning, the ordinary life of the camp.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 7.0,
+  "continuity": "Same sun direction as 101; the smoke columns match",
+  "characters": [
+   "horses"
+  ]
+ },
+ "103": {
+  "scene": 1,
+  "fields": {
+   "Subject": "Daily life by the cooking fire; an elder, two women and running children",
+   "Character appearance": "PEOPLE OF THE SETTLEMENT: a white-bearded elder with a fur hat and brown caftan; a woman in a dark red dress with a headband; a woman in a grey-green dress and felt hat; a girl in a rust tunic with braids; a small boy with a topknot.",
+   "Environment": "Trodden ground between dwellings, an iron cauldron on a tripod, folded felts, a wooden chest, drying hides",
+   "Lighting": "Morning side light, a warm flicker from the fire on faces",
+   "Camera angle": "Medium wide group shot at sitting eye level, 38 mm",
+   "Camera movement": "Gentle arc from left to right around the fire",
+   "Character movement": "The elder stirs the cauldron, a woman kneads felt, another turns to call the children, two children run past behind them",
+   "Animation direction": "Separate timing for every person; steam and smoke rise naturally; cloth follows the bodies; running feet plant firmly",
+   "Cinematic composition": "The fire is the centre, figures form an open circle, depth in three planes",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Domestic warmth, unhurried",
+   "Duration": "7 seconds (168 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Daily life by the cooking fire; an elder, two women and running children. Character appearance: PEOPLE OF THE SETTLEMENT: a white-bearded elder with a fur hat and brown caftan; a woman in a dark red dress with a headband; a woman in a grey-green dress and felt hat; a girl in a rust tunic with braids; a small boy with a topknot. Environment: Trodden ground between dwellings, an iron cauldron on a tripod, folded felts, a wooden chest, drying hides. Lighting: Morning side light, a warm flicker from the fire on faces. Camera angle: Medium wide group shot at sitting eye level, 38 mm. Camera movement: Gentle arc from left to right around the fire. Character movement: The elder stirs the cauldron, a woman kneads felt, another turns to call the children, two children run past behind them. Animation direction: Separate timing for every person; steam and smoke rise naturally; cloth follows the bodies; running feet plant firmly. Cinematic composition: The fire is the centre, figures form an open circle, depth in three planes. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Domestic warmth, unhurried.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 7.0,
+  "continuity": "The children run out of frame towards the place where the boy plays (104)",
+  "characters": [
+   "folk"
+  ]
+ },
+ "104": {
+  "scene": 1,
+  "fields": {
+   "Subject": "A small boy playing alone with a carved wooden horse; he notices that the wind has stopped",
+   "Character appearance": "THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots. THE WOODEN HORSE: a palm-sized toy carved from pale wood, rough knife cuts, a stub of a tail, one chipped ear.",
+   "Environment": "Edge of the camp, short grass, blurred dwellings far behind",
+   "Lighting": "Soft morning sun from the side; a cloud slowly dims it towards the end",
+   "Camera angle": "Close-up at the child's eye level, 55 mm, very shallow depth of field",
+   "Camera movement": "Almost static, very slow push in",
+   "Character movement": "He gallops the toy over his knee, then stops, lifts his head and looks past the camera",
+   "Animation direction": "Hair and grass move in the wind, then become completely still halfway through; the breath holds; the eyes move first, then the head",
+   "Cinematic composition": "Face on the upper third, toy in the lower foreground, empty space in the direction of his look",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Tenderness that turns into unease without any visible reason",
+   "Duration": "6 seconds (144 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: A small boy playing alone with a carved wooden horse; he notices that the wind has stopped. Character appearance: THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots. THE WOODEN HORSE: a palm-sized toy carved from pale wood, rough knife cuts, a stub of a tail, one chipped ear. Environment: Edge of the camp, short grass, blurred dwellings far behind. Lighting: Soft morning sun from the side; a cloud slowly dims it towards the end. Camera angle: Close-up at the child's eye level, 55 mm, very shallow depth of field. Camera movement: Almost static, very slow push in. Character movement: He gallops the toy over his knee, then stops, lifts his head and looks past the camera. Animation direction: Hair and grass move in the wind, then become completely still halfway through; the breath holds; the eyes move first, then the head. Cinematic composition: Face on the upper third, toy in the lower foreground, empty space in the direction of his look. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Tenderness that turns into unease without any visible reason.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 6.0,
+  "continuity": "His look motivates the cut to the ridge (105)",
+  "characters": [
+   "boy5",
+   "horse_toy"
+  ]
+ },
+ "105": {
+  "scene": 1,
+  "fields": {
+   "Subject": "A line of unknown riders appears on the crest of a hill",
+   "Character appearance": "UNKNOWN RAIDERS: black felt caftans, tall pointed black felt caps, no emblems, faces unreadable in backlight. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour.",
+   "Environment": "Bare dark hill crest, dry grass, dust haze behind the riders",
+   "Lighting": "Sick orange sun low behind the line, everything in silhouette",
+   "Camera angle": "Long-lens low shot from the foot of the hill, 65 mm",
+   "Camera movement": "Very slow pull back",
+   "Character movement": "The horsemen walk up from behind the crest one after another and stop; horses toss their heads; one lance dips",
+   "Animation direction": "Each horse has its own rhythm; riders sway with the walk; dust passes between the silhouettes",
+   "Cinematic composition": "A thin black row of figures between dark earth and burning sky; negative space above",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Cold menace, no music needed",
+   "Duration": "6 seconds (144 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: A line of unknown riders appears on the crest of a hill. Character appearance: UNKNOWN RAIDERS: black felt caftans, tall pointed black felt caps, no emblems, faces unreadable in backlight. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour. Environment: Bare dark hill crest, dry grass, dust haze behind the riders. Lighting: Sick orange sun low behind the line, everything in silhouette. Camera angle: Long-lens low shot from the foot of the hill, 65 mm. Camera movement: Very slow pull back. Character movement: The horsemen walk up from behind the crest one after another and stop; horses toss their heads; one lance dips. Animation direction: Each horse has its own rhythm; riders sway with the walk; dust passes between the silhouettes. Cinematic composition: A thin black row of figures between dark earth and burning sky; negative space above. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Cold menace, no music needed.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 6.0,
+  "continuity": "Answer to the boy's look in 104; the same sun returns in 106",
+  "characters": [
+   "raiders",
+   "horses"
+  ]
+ },
+ "106": {
+  "scene": 1,
+  "fields": {
+   "Subject": "The charge; galloping horses and riders fill the frame",
+   "Character appearance": "UNKNOWN RAIDERS: black felt caftans, tall pointed black felt caps, no emblems, faces unreadable in backlight. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour.",
+   "Environment": "Open grassland, dust, a far mountain on the horizon",
+   "Lighting": "Same low orange sun, black silhouettes with thin bright edges",
+   "Camera angle": "Very low tracking shot at hoof height, 32 mm",
+   "Camera movement": "The camera races alongside at the horses' speed with small impacts",
+   "Character movement": "A leading rider passes close to the lens, others follow in depth; dust gradually swallows the image",
+   "Animation direction": "True gallop footfall with a suspension phase; hooves hit and leave the ground cleanly, no sliding; tails and caps react to speed",
+   "Cinematic composition": "Diagonals of legs and necks, one dominant dark silhouette, others stepped back in depth",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Unstoppable force",
+   "Duration": "5 seconds (120 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The charge; galloping horses and riders fill the frame. Character appearance: UNKNOWN RAIDERS: black felt caftans, tall pointed black felt caps, no emblems, faces unreadable in backlight. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour. Environment: Open grassland, dust, a far mountain on the horizon. Lighting: Same low orange sun, black silhouettes with thin bright edges. Camera angle: Very low tracking shot at hoof height, 32 mm. Camera movement: The camera races alongside at the horses' speed with small impacts. Character movement: A leading rider passes close to the lens, others follow in depth; dust gradually swallows the image. Animation direction: True gallop footfall with a suspension phase; hooves hit and leave the ground cleanly, no sliding; tails and caps react to speed. Cinematic composition: Diagonals of legs and necks, one dominant dark silhouette, others stepped back in depth. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Unstoppable force.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 5.0,
+  "continuity": "Movement left to right continues from the line in 105; ends in dust for the cut to fire (107)",
+  "characters": [
+   "raiders",
+   "horses"
+  ]
+ },
+ "107": {
+  "scene": 1,
+  "fields": {
+   "Subject": "The settlement burns at dusk; a small child stands with his back to us in front of the fire",
+   "Character appearance": "THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots. UNKNOWN RAIDERS: black felt caftans, tall pointed black felt caps, no emblems, faces unreadable in backlight.",
+   "Environment": "Felt dwellings reduced to burning wooden lattices, smoke, embers in the air, distant riders passing behind the smoke",
+   "Lighting": "Fire is the only strong light, orange against blue-grey smoke",
+   "Camera angle": "Medium wide from behind the child, 32 mm, low",
+   "Camera movement": "Slow push in towards the child",
+   "Character movement": "The child does not move; dark riders cross far away behind the smoke; a burning frame collapses",
+   "Animation direction": "Flame shapes are alive and irregular; embers rise in spirals; the tunic edge trembles in the heat; violence stays off screen",
+   "Cinematic composition": "The tiny dark figure in the exact centre between two walls of fire",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Loss seen through a child's stillness, not through cruelty",
+   "Duration": "7 seconds (168 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The settlement burns at dusk; a small child stands with his back to us in front of the fire. Character appearance: THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots. UNKNOWN RAIDERS: black felt caftans, tall pointed black felt caps, no emblems, faces unreadable in backlight. Environment: Felt dwellings reduced to burning wooden lattices, smoke, embers in the air, distant riders passing behind the smoke. Lighting: Fire is the only strong light, orange against blue-grey smoke. Camera angle: Medium wide from behind the child, 32 mm, low. Camera movement: Slow push in towards the child. Character movement: The child does not move; dark riders cross far away behind the smoke; a burning frame collapses. Animation direction: Flame shapes are alive and irregular; embers rise in spirals; the tunic edge trembles in the heat; violence stays off screen. Cinematic composition: The tiny dark figure in the exact centre between two walls of fire. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Loss seen through a child's stillness, not through cruelty.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 7.0,
+  "continuity": "Red sash clearly visible, the same as in 104",
+  "characters": [
+   "boy5",
+   "raiders"
+  ]
+ },
+ "108": {
+  "scene": 1,
+  "fields": {
+   "Subject": "The carved wooden horse lying in warm ash; the last ember goes out",
+   "Character appearance": "THE WOODEN HORSE: a palm-sized toy carved from pale wood, rough knife cuts, a stub of a tail, one chipped ear.",
+   "Environment": "Grey ash, charred lattice pieces, no people",
+   "Lighting": "Cold overcast light; a tiny orange glow next to the toy that dies within the shot",
+   "Camera angle": "Extreme close-up at ground level, 60 mm macro",
+   "Camera movement": "Slow drift backwards and slightly up",
+   "Character movement": "A thread of smoke rises, the ember fades, ash flakes settle on the toy",
+   "Animation direction": "Only small, slow movements; one flake lands on the horse's neck",
+   "Cinematic composition": "Toy on the left third, soft empty grey on the right",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Silence after the disaster",
+   "Duration": "7 seconds (168 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The carved wooden horse lying in warm ash; the last ember goes out. Character appearance: THE WOODEN HORSE: a palm-sized toy carved from pale wood, rough knife cuts, a stub of a tail, one chipped ear. Environment: Grey ash, charred lattice pieces, no people. Lighting: Cold overcast light; a tiny orange glow next to the toy that dies within the shot. Camera angle: Extreme close-up at ground level, 60 mm macro. Camera movement: Slow drift backwards and slightly up. Character movement: A thread of smoke rises, the ember fades, ash flakes settle on the toy. Animation direction: Only small, slow movements; one flake lands on the horse's neck. Cinematic composition: Toy on the left third, soft empty grey on the right. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Silence after the disaster.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 7.0,
+  "continuity": "Dissolves into the wide view of the same ashes at dawn (201)",
+  "characters": [
+   "horse_toy"
+  ]
+ },
+ "201": {
+  "scene": 2,
+  "fields": {
+   "Subject": "The morning after; one very small figure lies among the ruins",
+   "Character appearance": "THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots.",
+   "Environment": "Burned camp in cold mist, black lattice ribs, trampled ground, a few weak embers, hills lost in grey",
+   "Lighting": "Blue-grey overcast dawn, no shadows",
+   "Camera angle": "High wide shot descending to a low medium wide, 35 mm",
+   "Camera movement": "Crane down and forward towards the figure",
+   "Character movement": "The boy lies curled on his side, only his breathing is visible",
+   "Animation direction": "Mist creeps along the ground; ash drifts; a torn piece of felt stirs",
+   "Cinematic composition": "Ruin shapes make a ring; the eye finds the red sash last",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Emptiness, scale of loss",
+   "Duration": "9 seconds (216 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The morning after; one very small figure lies among the ruins. Character appearance: THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots. Environment: Burned camp in cold mist, black lattice ribs, trampled ground, a few weak embers, hills lost in grey. Lighting: Blue-grey overcast dawn, no shadows. Camera angle: High wide shot descending to a low medium wide, 35 mm. Camera movement: Crane down and forward towards the figure. Character movement: The boy lies curled on his side, only his breathing is visible. Animation direction: Mist creeps along the ground; ash drifts; a torn piece of felt stirs. Cinematic composition: Ruin shapes make a ring; the eye finds the red sash last. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Emptiness, scale of loss.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 9.0,
+  "continuity": "Dissolve from the ash of 108",
+  "characters": [
+   "boy5"
+  ]
+ },
+ "202": {
+  "scene": 2,
+  "fields": {
+   "Subject": "The boy's face in the ashes, barely breathing",
+   "Character appearance": "THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots.",
+   "Environment": "Dark ash and dry grass under his cheek, blurred ruins",
+   "Lighting": "Flat cold light with a faint sky reflection on the skin",
+   "Camera angle": "Close-up from ground level, 60 mm",
+   "Camera movement": "Slow lateral drift",
+   "Character movement": "His eyelids tremble but do not open; a weak cloud of breath; fingers rest near the face",
+   "Animation direction": "Tiny breathing rhythm in the shoulder; ash on the lashes trembles",
+   "Cinematic composition": "The face lies diagonally, filling half of the frame",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Fragile life",
+   "Duration": "5 seconds (120 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The boy's face in the ashes, barely breathing. Character appearance: THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots. Environment: Dark ash and dry grass under his cheek, blurred ruins. Lighting: Flat cold light with a faint sky reflection on the skin. Camera angle: Close-up from ground level, 60 mm. Camera movement: Slow lateral drift. Character movement: His eyelids tremble but do not open; a weak cloud of breath; fingers rest near the face. Animation direction: Tiny breathing rhythm in the shoulder; ash on the lashes trembles. Cinematic composition: The face lies diagonally, filling half of the frame. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Fragile life.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 5.0,
+  "continuity": "Same position and costume as in 201",
+  "characters": [
+   "boy5"
+  ]
+ },
+ "203": {
+  "scene": 2,
+  "fields": {
+   "Subject": "A very large she-wolf walks out of the mist towards the camera",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot.",
+   "Environment": "Burned camp in thick mist, dark poles on both sides form a corridor",
+   "Lighting": "White backlight inside the mist, the wolf begins as a silhouette and gains detail as she comes closer",
+   "Camera angle": "Low frontal shot at the height of the lying child, 80 mm",
+   "Camera movement": "Almost locked, a slow tightening of the frame",
+   "Character movement": "She walks slowly, stops, lowers her head, tests the air, walks on",
+   "Animation direction": "True four-beat lateral-sequence wolf walk; shoulder blades roll under the coat; paws fully take weight without sliding; the ruff and tail follow late",
+   "Cinematic composition": "Centred figure in a tunnel of mist, dark verticals frame her",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Awe and danger; we do not know her intention",
+   "Duration": "9 seconds (216 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: A very large she-wolf walks out of the mist towards the camera. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. Environment: Burned camp in thick mist, dark poles on both sides form a corridor. Lighting: White backlight inside the mist, the wolf begins as a silhouette and gains detail as she comes closer. Camera angle: Low frontal shot at the height of the lying child, 80 mm. Camera movement: Almost locked, a slow tightening of the frame. Character movement: She walks slowly, stops, lowers her head, tests the air, walks on. Animation direction: True four-beat lateral-sequence wolf walk; shoulder blades roll under the coat; paws fully take weight without sliding; the ruff and tail follow late. Cinematic composition: Centred figure in a tunnel of mist, dark verticals frame her. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Awe and danger; we do not know her intention.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 9.0,
+  "continuity": "Matches the narrator's line about the steppe sending a wolf",
+  "characters": [
+   "wolf"
+  ]
+ },
+ "204": {
+  "scene": 2,
+  "fields": {
+   "Subject": "The she-wolf's paws stepping through ash",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot.",
+   "Environment": "Grey ash, small charred splinters, thin ground mist",
+   "Lighting": "Cold soft backlight, paws rimmed with pale light",
+   "Camera angle": "Extreme close-up at ground level, 55 mm",
+   "Camera movement": "Tracks sideways exactly with her pace",
+   "Character movement": "Two or three steps pass through the frame",
+   "Animation direction": "Toes spread under weight, wrists flex, ash puffs at contact and falls back, a print stays behind each paw",
+   "Cinematic composition": "Legs as strong verticals, empty ground in front of them",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Weight and silence",
+   "Duration": "4 seconds (96 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The she-wolf's paws stepping through ash. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. Environment: Grey ash, small charred splinters, thin ground mist. Lighting: Cold soft backlight, paws rimmed with pale light. Camera angle: Extreme close-up at ground level, 55 mm. Camera movement: Tracks sideways exactly with her pace. Character movement: Two or three steps pass through the frame. Animation direction: Toes spread under weight, wrists flex, ash puffs at contact and falls back, a print stays behind each paw. Cinematic composition: Legs as strong verticals, empty ground in front of them. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Weight and silence.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 4.0,
+  "continuity": "Same direction and tempo as 203",
+  "characters": [
+   "wolf"
+  ]
+ },
+ "205": {
+  "scene": 2,
+  "fields": {
+   "Subject": "The she-wolf's amber eye",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot.",
+   "Environment": "Only fur and eye, background fully blurred",
+   "Lighting": "Soft overcast sky mirrored in the eye",
+   "Camera angle": "Macro close-up, 90 mm",
+   "Camera movement": "Very slow push in",
+   "Character movement": "The pupil narrows slightly, one slow blink",
+   "Animation direction": "Fur around the eye shifts with a breath; the reflection of the horizon is stable",
+   "Cinematic composition": "Eye off centre on the upper third, fur strokes lead towards it",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Intelligence that is not human",
+   "Duration": "4.5 seconds (108 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The she-wolf's amber eye. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. Environment: Only fur and eye, background fully blurred. Lighting: Soft overcast sky mirrored in the eye. Camera angle: Macro close-up, 90 mm. Camera movement: Very slow push in. Character movement: The pupil narrows slightly, one slow blink. Animation direction: Fur around the eye shifts with a breath; the reflection of the horizon is stable. Cinematic composition: Eye off centre on the upper third, fur strokes lead towards it. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Intelligence that is not human.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 4.5,
+  "continuity": "From danger to attention; leads to the meeting in 206",
+  "characters": [
+   "wolf"
+  ]
+ },
+ "206": {
+  "scene": 2,
+  "fields": {
+   "Subject": "The she-wolf lowers her head to the boy; he opens his eyes",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots.",
+   "Environment": "Ash and frost-touched grass, ruins dissolved in mist",
+   "Lighting": "Cold ambient with the first warm trace of sun behind them",
+   "Camera angle": "Medium close two-shot at ground level, 45 mm",
+   "Camera movement": "Slow push in and down",
+   "Character movement": "She sniffs his hair, breath steams; his eyes open; he does not cry out; they look at each other",
+   "Animation direction": "Restrained and slow; ears turn forward; his gaze travels from her paws to her eyes; no sudden movement",
+   "Cinematic composition": "Her large head above, his small face below, a diagonal of looks between them",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "The decisive silence of the film, trust begins",
+   "Duration": "10 seconds (240 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The she-wolf lowers her head to the boy; he opens his eyes. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots. Environment: Ash and frost-touched grass, ruins dissolved in mist. Lighting: Cold ambient with the first warm trace of sun behind them. Camera angle: Medium close two-shot at ground level, 45 mm. Camera movement: Slow push in and down. Character movement: She sniffs his hair, breath steams; his eyes open; he does not cry out; they look at each other. Animation direction: Restrained and slow; ears turn forward; his gaze travels from her paws to her eyes; no sudden movement. Cinematic composition: Her large head above, his small face below, a diagonal of looks between them. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: The decisive silence of the film, trust begins.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 10.0,
+  "continuity": "Scale relation (his head is half the length of hers) is kept in all later shots",
+  "characters": [
+   "wolf",
+   "boy5"
+  ]
+ },
+ "207": {
+  "scene": 2,
+  "fields": {
+   "Subject": "The she-wolf lies down around the boy to keep him warm as the first snow falls",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots.",
+   "Environment": "Ruins in clearing mist, open steppe behind, first snowflakes",
+   "Lighting": "Weak warm sun through mist, soft gold on her back",
+   "Camera angle": "Medium shot opening into a wide shot, 45 to 38 mm",
+   "Camera movement": "Slow pull back and up",
+   "Character movement": "She folds her legs, lies down, her tail covers him; he grips the fur of her neck",
+   "Animation direction": "Correct lying-down sequence of a wolf; the boy's hand closes gradually; flakes land on fur and stay",
+   "Cinematic composition": "Two figures become one small shape in a large white space",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Protection, the first warmth after loss",
+   "Duration": "8 seconds (192 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The she-wolf lies down around the boy to keep him warm as the first snow falls. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 5 years old: small, thin, round face, messy short ash-brown hair with a fringe, dark brown eyes, pale undyed felt tunic to the thigh with a brown hem, a RED CLOTH SASH, brown leggings, soft leather boots. Environment: Ruins in clearing mist, open steppe behind, first snowflakes. Lighting: Weak warm sun through mist, soft gold on her back. Camera angle: Medium shot opening into a wide shot, 45 to 38 mm. Camera movement: Slow pull back and up. Character movement: She folds her legs, lies down, her tail covers him; he grips the fur of her neck. Animation direction: Correct lying-down sequence of a wolf; the boy's hand closes gradually; flakes land on fur and stay. Cinematic composition: Two figures become one small shape in a large white space. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Protection, the first warmth after loss.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 8.0,
+  "continuity": "Snow bridges to the next autumn by a dissolve (301)",
+  "characters": [
+   "wolf",
+   "boy5"
+  ]
+ },
+ "301": {
+  "scene": 3,
+  "fields": {
+   "Subject": "The she-wolf leads the boy through an autumn valley; he walks in her tracks",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots.",
+   "Environment": "Golden grass, larches with orange needles, pale rocks, steep mountains with blue shadows",
+   "Lighting": "Clear autumn afternoon, warm key, cool shadows",
+   "Camera angle": "Medium wide side view, 45 mm, turning to a wide view from behind",
+   "Camera movement": "Tracks alongside at walking speed, then arcs behind them to reveal the mountains",
+   "Character movement": "The wolf walks ahead with a steady stride, looks back once to check on him; he hurries two steps to catch up",
+   "Animation direction": "Two independent gaits with correct weight; grass parts around legs; larch needles drift",
+   "Cinematic composition": "Wolf on the right third, boy a body length behind; mountain mass opens on the arc",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Freedom, growing trust",
+   "Duration": "9 seconds (216 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The she-wolf leads the boy through an autumn valley; he walks in her tracks. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots. Environment: Golden grass, larches with orange needles, pale rocks, steep mountains with blue shadows. Lighting: Clear autumn afternoon, warm key, cool shadows. Camera angle: Medium wide side view, 45 mm, turning to a wide view from behind. Camera movement: Tracks alongside at walking speed, then arcs behind them to reveal the mountains. Character movement: The wolf walks ahead with a steady stride, looks back once to check on him; he hurries two steps to catch up. Animation direction: Two independent gaits with correct weight; grass parts around legs; larch needles drift. Cinematic composition: Wolf on the right third, boy a body length behind; mountain mass opens on the arc. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Freedom, growing trust.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 9.0,
+  "continuity": "The boy is older; the red sash is the same",
+  "characters": [
+   "wolf",
+   "boy10"
+  ]
+ },
+ "302": {
+  "scene": 3,
+  "fields": {
+   "Subject": "The boy and the she-wolf pass through an old larch forest",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots.",
+   "Environment": "Tall trunks, moss, ferns, fallen branches, floating dust and insects",
+   "Lighting": "Shafts of sun through the crowns, green ambient",
+   "Camera angle": "Medium side shot through foreground trunks, 45 mm",
+   "Camera movement": "Slow tracking with foreground trunks crossing the frame",
+   "Character movement": "He walks with one hand buried in the fur of her neck; she listens, one ear turns",
+   "Animation direction": "Hand moves with her shoulder, not over it; light patches slide over both bodies",
+   "Cinematic composition": "Layers of dark trunks in front, bright mist behind; the pair in the gap between",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Quiet, sheltered, almost sacred",
+   "Duration": "6 seconds (144 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The boy and the she-wolf pass through an old larch forest. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots. Environment: Tall trunks, moss, ferns, fallen branches, floating dust and insects. Lighting: Shafts of sun through the crowns, green ambient. Camera angle: Medium side shot through foreground trunks, 45 mm. Camera movement: Slow tracking with foreground trunks crossing the frame. Character movement: He walks with one hand buried in the fur of her neck; she listens, one ear turns. Animation direction: Hand moves with her shoulder, not over it; light patches slide over both bodies. Cinematic composition: Layers of dark trunks in front, bright mist behind; the pair in the gap between. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Quiet, sheltered, almost sacred.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 6.0,
+  "continuity": "From autumn gold to deeper forest; next cut is a violent change to snow",
+  "characters": [
+   "wolf",
+   "boy10"
+  ]
+ },
+ "303": {
+  "scene": 3,
+  "fields": {
+   "Subject": "A blizzard on a mountain pass; the she-wolf shields the boy with her body",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots.",
+   "Environment": "Snow ridge, rocks barely visible, driving snow",
+   "Lighting": "White-blue storm light, no sun",
+   "Camera angle": "Medium side shot, 42 mm, slightly low",
+   "Camera movement": "Handheld feel pushed by the wind, slowly closing in",
+   "Character movement": "They struggle uphill; she steps to the windward side, he bends against her flank",
+   "Animation direction": "Slow heavy steps sinking in snow; fur and sash torn by the wind in the same direction; gusts arrive in waves",
+   "Cinematic composition": "Diagonal of the slope against the diagonal of the snow; figures small but central",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Hardship and loyalty",
+   "Duration": "8 seconds (192 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: A blizzard on a mountain pass; the she-wolf shields the boy with her body. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots. Environment: Snow ridge, rocks barely visible, driving snow. Lighting: White-blue storm light, no sun. Camera angle: Medium side shot, 42 mm, slightly low. Camera movement: Handheld feel pushed by the wind, slowly closing in. Character movement: They struggle uphill; she steps to the windward side, he bends against her flank. Animation direction: Slow heavy steps sinking in snow; fur and sash torn by the wind in the same direction; gusts arrive in waves. Cinematic composition: Diagonal of the slope against the diagonal of the snow; figures small but central. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Hardship and loyalty.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 8.0,
+  "continuity": "Wind direction right to left; snow remains on her back",
+  "characters": [
+   "wolf",
+   "boy10"
+  ]
+ },
+ "304": {
+  "scene": 3,
+  "fields": {
+   "Subject": "Night under a rock; the boy sleeps against the she-wolf under a sky full of stars",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots.",
+   "Environment": "A sheltering boulder, frosted grass, the open sky of the high steppe",
+   "Lighting": "Moonlight from the left, stars, a cold blue key with soft grey fill",
+   "Camera angle": "Medium close, 45 mm, opening to a wide view of the sky",
+   "Camera movement": "Pulls back and tilts up to the stars",
+   "Character movement": "He breathes evenly; she raises her head, listens to the dark and lays it down again",
+   "Animation direction": "Two different breathing rhythms that slowly become one",
+   "Cinematic composition": "The pair low in the frame, two thirds of stars above",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Safety inside a very large night",
+   "Duration": "6 seconds (144 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Night under a rock; the boy sleeps against the she-wolf under a sky full of stars. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots. Environment: A sheltering boulder, frosted grass, the open sky of the high steppe. Lighting: Moonlight from the left, stars, a cold blue key with soft grey fill. Camera angle: Medium close, 45 mm, opening to a wide view of the sky. Camera movement: Pulls back and tilts up to the stars. Character movement: He breathes evenly; she raises her head, listens to the dark and lays it down again. Animation direction: Two different breathing rhythms that slowly become one. Cinematic composition: The pair low in the frame, two thirds of stars above. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Safety inside a very large night.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 6.0,
+  "continuity": "Dissolves into the passage of years (305)",
+  "characters": [
+   "wolf",
+   "boy10"
+  ]
+ },
+ "305": {
+  "scene": 3,
+  "fields": {
+   "Subject": "Years pass in one continuous walk; boy, youth and grown man walk beside the same she-wolf",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots. THE YOUTH, about 16: the same face grown longer, shoulder-length ash-brown hair, brown felt caftan, the same RED CLOTH SASH, lean strong build. THE MAN, about 25: the same face matured, long dark ash-brown hair swept back, short beard and moustache, dark brown caftan with ochre trim, grey wolf-coloured fur collar, the same worn RED CLOTH SASH, broad shoulders.",
+   "Environment": "One path through the steppe edge that changes from spring green to dry summer, golden autumn and winter snow",
+   "Lighting": "Each season has its own light - fresh, hard, amber, blue-white",
+   "Camera angle": "Side-on medium wide, 42 mm, constant distance",
+   "Camera movement": "Unbroken lateral tracking at walking pace",
+   "Character movement": "Every time a dark tree trunk crosses the foreground the season and his age change; the stride never stops",
+   "Animation direction": "Match on the walking phase - the same foot lands before and after each wipe; the wolf's size and coat stay constant",
+   "Cinematic composition": "Figures stay in the same place in the frame, the world changes around them",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Time as a river; quiet pride",
+   "Duration": "16 seconds (384 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Years pass in one continuous walk; boy, youth and grown man walk beside the same she-wolf. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE BOY, about 10 years old: the same face and dark eyes, wild ash-brown hair, light sand-coloured felt tunic slightly patched, the same RED CLOTH SASH, brown leggings, soft leather boots. THE YOUTH, about 16: the same face grown longer, shoulder-length ash-brown hair, brown felt caftan, the same RED CLOTH SASH, lean strong build. THE MAN, about 25: the same face matured, long dark ash-brown hair swept back, short beard and moustache, dark brown caftan with ochre trim, grey wolf-coloured fur collar, the same worn RED CLOTH SASH, broad shoulders. Environment: One path through the steppe edge that changes from spring green to dry summer, golden autumn and winter snow. Lighting: Each season has its own light - fresh, hard, amber, blue-white. Camera angle: Side-on medium wide, 42 mm, constant distance. Camera movement: Unbroken lateral tracking at walking pace. Character movement: Every time a dark tree trunk crosses the foreground the season and his age change; the stride never stops. Animation direction: Match on the walking phase - the same foot lands before and after each wipe; the wolf's size and coat stay constant. Cinematic composition: Figures stay in the same place in the frame, the world changes around them. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Time as a river; quiet pride.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 16.0,
+  "continuity": "Three trunk wipes at about 3.6 s, 7.8 s and 11.9 s; for a generator split into four clips joined on the trunks",
+  "characters": [
+   "wolf",
+   "boy10",
+   "youth",
+   "man"
+  ]
+ },
+ "401": {
+  "scene": 4,
+  "fields": {
+   "Subject": "The man and the she-wolf reach a cave high in the mountains; warm light comes from inside",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE MAN, about 25: the same face matured, long dark ash-brown hair swept back, short beard and moustache, dark brown caftan with ochre trim, grey wolf-coloured fur collar, the same worn RED CLOTH SASH, broad shoulders.",
+   "Environment": "Rocky terrace with patches of snow, a tall dark cliff, a cave mouth, star sky",
+   "Lighting": "Blue night outside, a warm orange glow from inside the rock",
+   "Camera angle": "Wide shot from behind the figures, 38 mm",
+   "Camera movement": "Slow push in following them",
+   "Character movement": "They walk up the terrace and enter the light; their shadows stretch back towards us",
+   "Animation direction": "Tired but steady gait; the light on their edges grows as they approach",
+   "Cinematic composition": "A small bright opening in a huge dark wall, figures between us and the light",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Mystery, arrival",
+   "Duration": "8 seconds (192 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The man and the she-wolf reach a cave high in the mountains; warm light comes from inside. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. THE MAN, about 25: the same face matured, long dark ash-brown hair swept back, short beard and moustache, dark brown caftan with ochre trim, grey wolf-coloured fur collar, the same worn RED CLOTH SASH, broad shoulders. Environment: Rocky terrace with patches of snow, a tall dark cliff, a cave mouth, star sky. Lighting: Blue night outside, a warm orange glow from inside the rock. Camera angle: Wide shot from behind the figures, 38 mm. Camera movement: Slow push in following them. Character movement: They walk up the terrace and enter the light; their shadows stretch back towards us. Animation direction: Tired but steady gait; the light on their edges grows as they approach. Cinematic composition: A small bright opening in a huge dark wall, figures between us and the light. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Mystery, arrival.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 8.0,
+  "continuity": "Dissolve from the snow of 305",
+  "characters": [
+   "wolf",
+   "man"
+  ]
+ },
+ "402": {
+  "scene": 4,
+  "fields": {
+   "Subject": "Ten newborn sons asleep in one fur nest by the fire, sheltered by the she-wolf's body",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. Ten sleeping infants under one large shared fur blanket, only small calm faces and dark hair visible, slightly different faces.",
+   "Environment": "Cave floor with furs and stones, a small fire, rough warm rock walls",
+   "Lighting": "Low firelight from one side, deep brown shadows",
+   "Camera angle": "Medium close, slightly from above, 42 mm",
+   "Camera movement": "Slow glide along the nest",
+   "Character movement": "The she-wolf lies curled around them, lowers her muzzle to the nearest child; one infant moves in sleep",
+   "Animation direction": "Extremely calm; fire flicker is soft; breathing lifts the fur blanket",
+   "Cinematic composition": "Her body makes a protective half circle, the row of heads follows its curve",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Myth told with respect and tenderness, never comic, no anatomical detail",
+   "Duration": "8.5 seconds (204 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Ten newborn sons asleep in one fur nest by the fire, sheltered by the she-wolf's body. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. Ten sleeping infants under one large shared fur blanket, only small calm faces and dark hair visible, slightly different faces. Environment: Cave floor with furs and stones, a small fire, rough warm rock walls. Lighting: Low firelight from one side, deep brown shadows. Camera angle: Medium close, slightly from above, 42 mm. Camera movement: Slow glide along the nest. Character movement: The she-wolf lies curled around them, lowers her muzzle to the nearest child; one infant moves in sleep. Animation direction: Extremely calm; fire flicker is soft; breathing lifts the fur blanket. Cinematic composition: Her body makes a protective half circle, the row of heads follows its curve. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Myth told with respect and tenderness, never comic, no anatomical detail.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 8.5,
+  "continuity": "The fire stays the only light through scene four",
+  "characters": [
+   "wolf"
+  ]
+ },
+ "403": {
+  "scene": 4,
+  "fields": {
+   "Subject": "Shadows on a cave wall tell how the ten children grow into men",
+   "Character appearance": "Only shadows - a she-wolf, running children, then youths with sticks and bows, then ten standing men.",
+   "Environment": "A rough cave wall lit by fire, faint ochre drawings of animals",
+   "Lighting": "A flickering fire below the frame throws large soft-edged shadows",
+   "Camera angle": "Wide frontal view of the wall, 36 mm",
+   "Camera movement": "Slow drift sideways with a slight push in",
+   "Character movement": "Children run out of the wolf's shadow; a flare of the fire turns them into youths; another flare into men",
+   "Animation direction": "Shadows keep natural perspective growth; the change of age happens inside each flare, about 2.7 s and 5.3 s",
+   "Cinematic composition": "The wall as a stage; the wolf's shadow remains on the left as the anchor",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Fairy-tale theatre, wonder",
+   "Duration": "8 seconds (192 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Shadows on a cave wall tell how the ten children grow into men. Character appearance: Only shadows - a she-wolf, running children, then youths with sticks and bows, then ten standing men. Environment: A rough cave wall lit by fire, faint ochre drawings of animals. Lighting: A flickering fire below the frame throws large soft-edged shadows. Camera angle: Wide frontal view of the wall, 36 mm. Camera movement: Slow drift sideways with a slight push in. Character movement: Children run out of the wolf's shadow; a flare of the fire turns them into youths; another flare into men. Animation direction: Shadows keep natural perspective growth; the change of age happens inside each flare, about 2.7 s and 5.3 s. Cinematic composition: The wall as a stage; the wolf's shadow remains on the left as the anchor. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Fairy-tale theatre, wonder.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 8.0,
+  "continuity": "The last ten shadows match the ten men of the next shot",
+  "characters": []
+ },
+ "404": {
+  "scene": 4,
+  "fields": {
+   "Subject": "Ten grown brothers stand around the fire in the cave as the sun rises in its mouth",
+   "Character appearance": "TEN BROTHERS, young men aged 18-25, each clearly different: (1) the eldest, tallest and broadest, full beard, brown caftan, fur collar; (2) slim, topknot, moustache, pale grey caftan; (3) braids, green caftan with gold trim; (4) short and stocky, cropped hair, rust-red caftan; (5) tall and thin, wild hair, grey caftan, fur collar; (6) braids and headband, ochre caftan; (7) the shortest, fur hat, dark brown caftan; (8) topknot, heavy beard, slate caftan; (9) slender, long hair, clean-shaven, cream caftan; (10) ASHINA.",
+   "Environment": "Large cave with a high opening to the mountains, a fire in the middle, smoke in the light",
+   "Lighting": "Firelight on faces from below, a new orange sun behind them through the entrance",
+   "Camera angle": "Wide low shot from the depth of the cave, 32 mm",
+   "Camera movement": "Slow push in",
+   "Character movement": "They stand quietly; heads turn one after another towards the light",
+   "Animation direction": "Each man has his own timing, breathing and stance; hair and furs move slightly in the draught",
+   "Cinematic composition": "Ten distinct silhouettes in a shallow arc, the sun in the gap between the middle two",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Strength without aggression",
+   "Duration": "7.5 seconds (180 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Ten grown brothers stand around the fire in the cave as the sun rises in its mouth. Character appearance: TEN BROTHERS, young men aged 18-25, each clearly different: (1) the eldest, tallest and broadest, full beard, brown caftan, fur collar; (2) slim, topknot, moustache, pale grey caftan; (3) braids, green caftan with gold trim; (4) short and stocky, cropped hair, rust-red caftan; (5) tall and thin, wild hair, grey caftan, fur collar; (6) braids and headband, ochre caftan; (7) the shortest, fur hat, dark brown caftan; (8) topknot, heavy beard, slate caftan; (9) slender, long hair, clean-shaven, cream caftan; (10) ASHINA. Environment: Large cave with a high opening to the mountains, a fire in the middle, smoke in the light. Lighting: Firelight on faces from below, a new orange sun behind them through the entrance. Camera angle: Wide low shot from the depth of the cave, 32 mm. Camera movement: Slow push in. Character movement: They stand quietly; heads turn one after another towards the light. Animation direction: Each man has his own timing, breathing and stance; hair and furs move slightly in the draught. Cinematic composition: Ten distinct silhouettes in a shallow arc, the sun in the gap between the middle two. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Strength without aggression.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 7.5,
+  "continuity": "Order of the brothers from left to right stays the same in 405",
+  "characters": [
+   "sons"
+  ]
+ },
+ "405": {
+  "scene": 4,
+  "fields": {
+   "Subject": "Portraits of the ten brothers in one move, ending on Ashina",
+   "Character appearance": "TEN BROTHERS, young men aged 18-25, each clearly different: (1) the eldest, tallest and broadest, full beard, brown caftan, fur collar; (2) slim, topknot, moustache, pale grey caftan; (3) braids, green caftan with gold trim; (4) short and stocky, cropped hair, rust-red caftan; (5) tall and thin, wild hair, grey caftan, fur collar; (6) braids and headband, ochre caftan; (7) the shortest, fur hat, dark brown caftan; (8) topknot, heavy beard, slate caftan; (9) slender, long hair, clean-shaven, cream caftan; (10) ASHINA. ASHINA, the youngest of the ten: calm level gaze, long dark ash-brown hair swept back like his father's, slight moustache, deep BLUE caftan with gold trim, grey fur collar, his father's RED CLOTH SASH.",
+   "Environment": "Cave interior thrown out of focus, sunrise colours in the background",
+   "Lighting": "Warm fire from the left, cold morning from the right",
+   "Camera angle": "Close-up at eye level, 70 mm, very shallow focus",
+   "Camera movement": "One lateral track along the faces, slowing down and stopping at the last one",
+   "Character movement": "Nine men look past the camera; the tenth turns his head slowly and looks straight into it",
+   "Animation direction": "Blinks, breaths and small shifts differ for every face; no face changes identity while in frame",
+   "Cinematic composition": "One face at a time, neighbours blurred on the edges; Ashina alone in the centre",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Character and destiny",
+   "Duration": "10 seconds (240 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Portraits of the ten brothers in one move, ending on Ashina. Character appearance: TEN BROTHERS, young men aged 18-25, each clearly different: (1) the eldest, tallest and broadest, full beard, brown caftan, fur collar; (2) slim, topknot, moustache, pale grey caftan; (3) braids, green caftan with gold trim; (4) short and stocky, cropped hair, rust-red caftan; (5) tall and thin, wild hair, grey caftan, fur collar; (6) braids and headband, ochre caftan; (7) the shortest, fur hat, dark brown caftan; (8) topknot, heavy beard, slate caftan; (9) slender, long hair, clean-shaven, cream caftan; (10) ASHINA. ASHINA, the youngest of the ten: calm level gaze, long dark ash-brown hair swept back like his father's, slight moustache, deep BLUE caftan with gold trim, grey fur collar, his father's RED CLOTH SASH. Environment: Cave interior thrown out of focus, sunrise colours in the background. Lighting: Warm fire from the left, cold morning from the right. Camera angle: Close-up at eye level, 70 mm, very shallow focus. Camera movement: One lateral track along the faces, slowing down and stopping at the last one. Character movement: Nine men look past the camera; the tenth turns his head slowly and looks straight into it. Animation direction: Blinks, breaths and small shifts differ for every face; no face changes identity while in frame. Cinematic composition: One face at a time, neighbours blurred on the edges; Ashina alone in the centre. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Character and destiny.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 10.0,
+  "continuity": "The name is spoken on the final close-up",
+  "characters": [
+   "sons",
+   "ashina"
+  ]
+ },
+ "501": {
+  "scene": 5,
+  "fields": {
+   "Subject": "The ten brothers walk out of the mountain at dawn; the she-wolf watches from above",
+   "Character appearance": "TEN BROTHERS, young men aged 18-25, each clearly different: (1) the eldest, tallest and broadest, full beard, brown caftan, fur collar; (2) slim, topknot, moustache, pale grey caftan; (3) braids, green caftan with gold trim; (4) short and stocky, cropped hair, rust-red caftan; (5) tall and thin, wild hair, grey caftan, fur collar; (6) braids and headband, ochre caftan; (7) the shortest, fur hat, dark brown caftan; (8) topknot, heavy beard, slate caftan; (9) slender, long hair, clean-shaven, cream caftan; (10) ASHINA. ASHINA, the youngest of the ten: calm level gaze, long dark ash-brown hair swept back like his father's, slight moustache, deep BLUE caftan with gold trim, grey fur collar, his father's RED CLOTH SASH. THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot.",
+   "Environment": "Snowy stone terrace in front of the cave, a dark cliff, peaks behind",
+   "Lighting": "Low golden sun straight into their faces",
+   "Camera angle": "Low wide shot in front of the group, 35 mm",
+   "Camera movement": "Moves back in front of them and rises to reveal the wolf on the rock",
+   "Character movement": "Ashina walks first, the others spread behind him; high above the she-wolf stands still",
+   "Animation direction": "Ten different gaits; feet plant on uneven stone; caftans swing with the stride",
+   "Cinematic composition": "A wedge of figures with Ashina at the point, the wolf at the apex of the frame",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Emergence, beginning of a people",
+   "Duration": "6.5 seconds (156 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The ten brothers walk out of the mountain at dawn; the she-wolf watches from above. Character appearance: TEN BROTHERS, young men aged 18-25, each clearly different: (1) the eldest, tallest and broadest, full beard, brown caftan, fur collar; (2) slim, topknot, moustache, pale grey caftan; (3) braids, green caftan with gold trim; (4) short and stocky, cropped hair, rust-red caftan; (5) tall and thin, wild hair, grey caftan, fur collar; (6) braids and headband, ochre caftan; (7) the shortest, fur hat, dark brown caftan; (8) topknot, heavy beard, slate caftan; (9) slender, long hair, clean-shaven, cream caftan; (10) ASHINA. ASHINA, the youngest of the ten: calm level gaze, long dark ash-brown hair swept back like his father's, slight moustache, deep BLUE caftan with gold trim, grey fur collar, his father's RED CLOTH SASH. THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. Environment: Snowy stone terrace in front of the cave, a dark cliff, peaks behind. Lighting: Low golden sun straight into their faces. Camera angle: Low wide shot in front of the group, 35 mm. Camera movement: Moves back in front of them and rises to reveal the wolf on the rock. Character movement: Ashina walks first, the others spread behind him; high above the she-wolf stands still. Animation direction: Ten different gaits; feet plant on uneven stone; caftans swing with the stride. Cinematic composition: A wedge of figures with Ashina at the point, the wolf at the apex of the frame. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Emergence, beginning of a people.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 6.5,
+  "continuity": "Same costumes and order as in 405",
+  "characters": [
+   "sons",
+   "ashina",
+   "wolf"
+  ]
+ },
+ "502": {
+  "scene": 5,
+  "fields": {
+   "Subject": "One camp fire in a dark valley becomes hundreds; night turns into dawn",
+   "Character appearance": "Tiny people, herds and round felt dwellings seen from far away.",
+   "Environment": "Broad river valley between mountains, growing settlement",
+   "Lighting": "From blue night with a single orange point to golden sunrise over smoke",
+   "Camera angle": "Aerial shot, 38 to 28 mm",
+   "Camera movement": "Rises and pulls back continuously",
+   "Character movement": "Fires light up in waves around the first one; dwellings and herds appear with them",
+   "Animation direction": "Growth spreads organically in clusters along the river, not in a grid; smoke columns lean together",
+   "Cinematic composition": "Spiral of lights around the first fire; the river as a bright line",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Time and hope on a large scale",
+   "Duration": "7.5 seconds (180 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: One camp fire in a dark valley becomes hundreds; night turns into dawn. Character appearance: Tiny people, herds and round felt dwellings seen from far away. Environment: Broad river valley between mountains, growing settlement. Lighting: From blue night with a single orange point to golden sunrise over smoke. Camera angle: Aerial shot, 38 to 28 mm. Camera movement: Rises and pulls back continuously. Character movement: Fires light up in waves around the first one; dwellings and herds appear with them. Animation direction: Growth spreads organically in clusters along the river, not in a grid; smoke columns lean together. Cinematic composition: Spiral of lights around the first fire; the river as a bright line. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Time and hope on a large scale.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 7.5,
+  "continuity": "Fires here are answered by the forge fire in 503",
+  "characters": []
+ },
+ "503": {
+  "scene": 5,
+  "fields": {
+   "Subject": "A smith and his helper forge a glowing blade",
+   "Character appearance": "TEN BROTHERS, young men aged 18-25, each clearly different: (1) the eldest, tallest and broadest, full beard, brown caftan, fur collar; (2) slim, topknot, moustache, pale grey caftan; (3) braids, green caftan with gold trim; (4) short and stocky, cropped hair, rust-red caftan; (5) tall and thin, wild hair, grey caftan, fur collar; (6) braids and headband, ochre caftan; (7) the shortest, fur hat, dark brown caftan; (8) topknot, heavy beard, slate caftan; (9) slender, long hair, clean-shaven, cream caftan; (10) ASHINA. The smith is brother 1 (tall, broad, full beard, rolled sleeves), the helper works the bellows.",
+   "Environment": "Open forge under a felt awning, stone anvil, leather bellows, tools, night valley behind",
+   "Lighting": "Glowing iron and sparks against blue night, light bursts on every strike",
+   "Camera angle": "Low medium close, 36 mm, near the anvil",
+   "Camera movement": "Slow arc from the anvil up to the smith's face",
+   "Character movement": "Four hammer strikes in a steady rhythm; between them the bellows breathe",
+   "Animation direction": "Full-body swing starting from the legs; the hammer is heavy and rebounds; sparks burst exactly on contact at 0.70, 1.95, 3.20 and 4.45 s",
+   "Cinematic composition": "White-hot iron in the lower centre, the face above it lit from below",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Pride of craft",
+   "Duration": "6 seconds (144 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: A smith and his helper forge a glowing blade. Character appearance: TEN BROTHERS, young men aged 18-25, each clearly different: (1) the eldest, tallest and broadest, full beard, brown caftan, fur collar; (2) slim, topknot, moustache, pale grey caftan; (3) braids, green caftan with gold trim; (4) short and stocky, cropped hair, rust-red caftan; (5) tall and thin, wild hair, grey caftan, fur collar; (6) braids and headband, ochre caftan; (7) the shortest, fur hat, dark brown caftan; (8) topknot, heavy beard, slate caftan; (9) slender, long hair, clean-shaven, cream caftan; (10) ASHINA. The smith is brother 1 (tall, broad, full beard, rolled sleeves), the helper works the bellows. Environment: Open forge under a felt awning, stone anvil, leather bellows, tools, night valley behind. Lighting: Glowing iron and sparks against blue night, light bursts on every strike. Camera angle: Low medium close, 36 mm, near the anvil. Camera movement: Slow arc from the anvil up to the smith's face. Character movement: Four hammer strikes in a steady rhythm; between them the bellows breathe. Animation direction: Full-body swing starting from the legs; the hammer is heavy and rebounds; sparks burst exactly on contact at 0.70, 1.95, 3.20 and 4.45 s. Cinematic composition: White-hot iron in the lower centre, the face above it lit from below. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Pride of craft.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 6.0,
+  "continuity": "The rhythm of the hammer passes into the hooves of 504",
+  "characters": [
+   "sons"
+  ]
+ },
+ "504": {
+  "scene": 5,
+  "fields": {
+   "Subject": "Riders of the new clan gallop across the steppe",
+   "Character appearance": "RIDERS OF THE NEW CLAN: blue or tan felt caftans with ochre trim, fur hats, red sashes, composite bows and quivers, long braids, upright confident posture. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour.",
+   "Environment": "Sunlit grassland, dust, snow mountains",
+   "Lighting": "Bright golden morning, front side light, open shadows",
+   "Camera angle": "Low tracking shot, 34 mm, three-quarter front",
+   "Camera movement": "Travels ahead of the riders at their speed, slowly rising",
+   "Character movement": "About ten riders in loose formation, one stands in the stirrups and looks around",
+   "Animation direction": "True gallop with clean hoof contact; riders absorb the movement in knees and hips; manes stream",
+   "Cinematic composition": "Leading rider on the left third, others stepped into depth to the right",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Power that no longer frightens; a contrast to the charge in 106",
+   "Duration": "6 seconds (144 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Riders of the new clan gallop across the steppe. Character appearance: RIDERS OF THE NEW CLAN: blue or tan felt caftans with ochre trim, fur hats, red sashes, composite bows and quivers, long braids, upright confident posture. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour. Environment: Sunlit grassland, dust, snow mountains. Lighting: Bright golden morning, front side light, open shadows. Camera angle: Low tracking shot, 34 mm, three-quarter front. Camera movement: Travels ahead of the riders at their speed, slowly rising. Character movement: About ten riders in loose formation, one stands in the stirrups and looks around. Animation direction: True gallop with clean hoof contact; riders absorb the movement in knees and hips; manes stream. Cinematic composition: Leading rider on the left third, others stepped into depth to the right. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Power that no longer frightens; a contrast to the charge in 106.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 6.0,
+  "continuity": "Mirrors 106 in composition, opposite in light",
+  "characters": [
+   "riders",
+   "horses"
+  ]
+ },
+ "505": {
+  "scene": 5,
+  "fields": {
+   "Subject": "The red sash of the boy is tied to a pole under a golden wolf's head",
+   "Character appearance": "ASHINA, the youngest of the ten: calm level gaze, long dark ash-brown hair swept back like his father's, slight moustache, deep BLUE caftan with gold trim, grey fur collar, his father's RED CLOTH SASH. A tall wooden standard pole, a gilded wolf-head finial, a long blue and gold cloth banner; the old red sash tied below it.",
+   "Environment": "Hilltop in the wind, the clan camp far below, mountains",
+   "Lighting": "Low sun behind the pole, glints on the gilded head",
+   "Camera angle": "Close-up of the hands, 46 mm, becoming a low wide shot",
+   "Camera movement": "Tilts and rises along the pole while pulling back",
+   "Character movement": "Ashina's hands tighten the knot; the banner is raised and opens in the wind",
+   "Animation direction": "Cloth has weight, folds travel along it; the sash flutters faster than the heavy banner",
+   "Cinematic composition": "Vertical pole divides the frame; the wolf head ends in the upper third against the sky",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Memory becomes a symbol",
+   "Duration": "9 seconds (216 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The red sash of the boy is tied to a pole under a golden wolf's head. Character appearance: ASHINA, the youngest of the ten: calm level gaze, long dark ash-brown hair swept back like his father's, slight moustache, deep BLUE caftan with gold trim, grey fur collar, his father's RED CLOTH SASH. A tall wooden standard pole, a gilded wolf-head finial, a long blue and gold cloth banner; the old red sash tied below it. Environment: Hilltop in the wind, the clan camp far below, mountains. Lighting: Low sun behind the pole, glints on the gilded head. Camera angle: Close-up of the hands, 46 mm, becoming a low wide shot. Camera movement: Tilts and rises along the pole while pulling back. Character movement: Ashina's hands tighten the knot; the banner is raised and opens in the wind. Animation direction: Cloth has weight, folds travel along it; the sash flutters faster than the heavy banner. Cinematic composition: Vertical pole divides the frame; the wolf head ends in the upper third against the sky. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Memory becomes a symbol.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 9.0,
+  "continuity": "The same red sash as in every shot since 104",
+  "characters": [
+   "ashina"
+  ]
+ },
+ "506": {
+  "scene": 5,
+  "fields": {
+   "Subject": "The clan on the crest of a hill at sunrise; banners and riders in silhouette",
+   "Character appearance": "RIDERS OF THE NEW CLAN: blue or tan felt caftans with ochre trim, fur hats, red sashes, composite bows and quivers, long braids, upright confident posture. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour. ASHINA, the youngest of the ten: calm level gaze, long dark ash-brown hair swept back like his father's, slight moustache, deep BLUE caftan with gold trim, grey fur collar, his father's RED CLOTH SASH.",
+   "Environment": "Long hill crest, tall grass, open sky",
+   "Lighting": "Sun disc directly behind the crest, god rays, dark figures with bright edges",
+   "Camera angle": "Low long shot, 40 mm",
+   "Camera movement": "Slow rise with a drift to the right",
+   "Character movement": "Riders and people on foot stand together; banners stream; one horse paws the ground",
+   "Animation direction": "Every banner has its own wave; small natural shifts in the crowd",
+   "Cinematic composition": "The same composition as the raiders' line in 105, now warm and full of people",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Triumph with restraint",
+   "Duration": "6 seconds (144 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The clan on the crest of a hill at sunrise; banners and riders in silhouette. Character appearance: RIDERS OF THE NEW CLAN: blue or tan felt caftans with ochre trim, fur hats, red sashes, composite bows and quivers, long braids, upright confident posture. STEPPE HORSES: small, stocky, thick-necked, short legs, rough upright mane, long tail; bay, chestnut, dun and grey-white coats; simple felt saddle cloths, no plate armour. ASHINA, the youngest of the ten: calm level gaze, long dark ash-brown hair swept back like his father's, slight moustache, deep BLUE caftan with gold trim, grey fur collar, his father's RED CLOTH SASH. Environment: Long hill crest, tall grass, open sky. Lighting: Sun disc directly behind the crest, god rays, dark figures with bright edges. Camera angle: Low long shot, 40 mm. Camera movement: Slow rise with a drift to the right. Character movement: Riders and people on foot stand together; banners stream; one horse paws the ground. Animation direction: Every banner has its own wave; small natural shifts in the crowd. Cinematic composition: The same composition as the raiders' line in 105, now warm and full of people. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Triumph with restraint.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 6.0,
+  "continuity": "Visual answer to 105",
+  "characters": [
+   "riders",
+   "horses",
+   "ashina"
+  ]
+ },
+ "507": {
+  "scene": 5,
+  "fields": {
+   "Subject": "The old she-wolf on the summit lifts her head and howls",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. The same she-wolf years later, a little more silver on the muzzle, still strong.",
+   "Environment": "Snowy rocky summit, a sea of ridges below, wind",
+   "Lighting": "First sun from behind, bright rim on the fur, breath visible",
+   "Camera angle": "Medium close, 45 mm, slightly low",
+   "Camera movement": "Almost static, a gentle arc",
+   "Character movement": "She looks over the land, closes her eyes, raises her head and howls",
+   "Animation direction": "Chest fills first, then the neck extends, ears fold back, the jaw opens slightly; the howl begins at 6.6 s; breath steams with it",
+   "Cinematic composition": "Head in the right half, open sky on the left for the voice",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Farewell and presence",
+   "Duration": "11 seconds (264 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The old she-wolf on the summit lifts her head and howls. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. The same she-wolf years later, a little more silver on the muzzle, still strong. Environment: Snowy rocky summit, a sea of ridges below, wind. Lighting: First sun from behind, bright rim on the fur, breath visible. Camera angle: Medium close, 45 mm, slightly low. Camera movement: Almost static, a gentle arc. Character movement: She looks over the land, closes her eyes, raises her head and howls. Animation direction: Chest fills first, then the neck extends, ears fold back, the jaw opens slightly; the howl begins at 6.6 s; breath steams with it. Cinematic composition: Head in the right half, open sky on the left for the voice. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Farewell and presence.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 11.0,
+  "continuity": "The howl continues without interruption over the cut to 508",
+  "characters": [
+   "wolf"
+  ]
+ },
+ "508": {
+  "scene": 5,
+  "fields": {
+   "Subject": "The she-wolf becomes a tiny figure on a summit above the endless steppe",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot.",
+   "Environment": "Snow peak, countless ridges, clouds below, the steppe up to the horizon",
+   "Lighting": "Golden sunrise fading into darkness at the end",
+   "Camera angle": "From medium close to extreme wide, 45 to 28 mm",
+   "Camera movement": "One uninterrupted accelerating flight backwards and upwards",
+   "Character movement": "She finishes the howl and stands still, looking at the world",
+   "Animation direction": "Smooth exponential pull back, no speed jumps; strong parallax between ridges",
+   "Cinematic composition": "She stays exactly on the central axis until she is a dot",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Majesty and loneliness; the end of a legend",
+   "Duration": "12 seconds (288 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: The she-wolf becomes a tiny figure on a summit above the endless steppe. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. Environment: Snow peak, countless ridges, clouds below, the steppe up to the horizon. Lighting: Golden sunrise fading into darkness at the end. Camera angle: From medium close to extreme wide, 45 to 28 mm. Camera movement: One uninterrupted accelerating flight backwards and upwards. Character movement: She finishes the howl and stands still, looking at the world. Animation direction: Smooth exponential pull back, no speed jumps; strong parallax between ridges. Cinematic composition: She stays exactly on the central axis until she is a dot. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Majesty and loneliness; the end of a legend.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 12.0,
+  "continuity": "Fades to black from about 9.6 s",
+  "characters": [
+   "wolf"
+  ]
+ },
+ "601": {
+  "scene": 6,
+  "fields": {
+   "Subject": "Title shot; the silhouette of the she-wolf on the night summit, wide starry sky for the film title added in editing",
+   "Character appearance": "THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot.",
+   "Environment": "Dark summit, stars, a faint band of light on the horizon",
+   "Lighting": "Moonless blue night with a thin rim on her back",
+   "Camera angle": "Wide low shot, 40 mm",
+   "Camera movement": "Very slow retreat",
+   "Character movement": "She stands still; only the fur and tail move in the wind",
+   "Animation direction": "Minimal; stars twinkle; no change of pose",
+   "Cinematic composition": "Small silhouette at the bottom, two thirds of clean sky for the title",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Echo after the last note",
+   "Duration": "8.5 seconds (204 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Title shot; the silhouette of the she-wolf on the night summit, wide starry sky for the film title added in editing. Character appearance: THE SHE-WOLF: a very large grey she-wolf, shoulder height about one metre, lean and long-legged, silver-grey coat with a darker charcoal saddle along the spine, paler cream muzzle, chest and legs, dense layered winter ruff, bushy low-hanging tail, small amber eyes, black nose; a real animal, never humanised, no collar, no markings, same size and coat in every shot. Environment: Dark summit, stars, a faint band of light on the horizon. Lighting: Moonless blue night with a thin rim on her back. Camera angle: Wide low shot, 40 mm. Camera movement: Very slow retreat. Character movement: She stands still; only the fur and tail move in the wind. Animation direction: Minimal; stars twinkle; no change of pose. Cinematic composition: Small silhouette at the bottom, two thirds of clean sky for the title. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Echo after the last note.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 8.5,
+  "continuity": "Title \"ASHINA / THE BIRTH OF A LEGEND\" is typeset in the edit, never generated",
+  "characters": [
+   "wolf"
+  ]
+ },
+ "602": {
+  "scene": 6,
+  "fields": {
+   "Subject": "Closing card background; almost black night sky above a barely visible ridge",
+   "Character appearance": "No characters in this shot.",
+   "Environment": "Dark ridge line, very faint stars",
+   "Lighting": "Near black, slight blue",
+   "Camera angle": "Static wide shot, 40 mm",
+   "Camera movement": "None",
+   "Character movement": "None",
+   "Animation direction": "Subtle star shimmer only",
+   "Cinematic composition": "Empty centre for the typeset note about the legend and its sources",
+   "Visual style": "Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio.",
+   "Atmosphere": "Quiet and honest",
+   "Duration": "7 seconds (168 frames at 24 fps)",
+   "Negative prompt": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood"
+  },
+  "prompt": "Subject: Closing card background; almost black night sky above a barely visible ridge. Character appearance: No characters in this shot. Environment: Dark ridge line, very faint stars. Lighting: Near black, slight blue. Camera angle: Static wide shot, 40 mm. Camera movement: None. Character movement: None. Animation direction: Subtle star shimmer only. Cinematic composition: Empty centre for the typeset note about the legend and its sources. Visual style: Hand-crafted Japanese historical anime film look built on cinematic 3D staging: hand-painted gouache backgrounds, thin dark ink contour lines of varying weight, two-tone cel shading with a soft third tone, warm rim light, natural muted steppe palette (ochre, felt grey, rust red, cold blue shadow), fine film grain, 24 fps with weighty, grounded motion. Original design, not imitating any existing film or studio. Atmosphere: Quiet and honest.",
+  "negative": "text, subtitles, watermark, logo, modern objects, horned helmets, samurai or medieval European armour, fantasy glow, neon colours, chibi proportions, oversized anime eyes, photorealistic skin, plastic 3D render, extra limbs, extra fingers, fused legs, floating paws, sliding feet, morphing face, changing costume, changing body size, flicker, jump cut inside the shot, gore, blood",
+  "seconds": 7.0,
+  "continuity": "Text is typeset in the edit",
+  "characters": []
+ }
+}
