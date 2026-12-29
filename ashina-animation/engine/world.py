@@ -5,6 +5,9 @@ from . import shaders as S
 from .noise import fbm, erode, horizon_shadow
 from .mathx import *
 CACHE = os.path.join(os.path.dirname(__file__), '..', 'assets', 'cache'); os.makedirs(CACHE, exist_ok=True)
+def save_npz(path, /, **d):
+    """Кадры рендерятся параллельно: файл кэша появляется только целиком записанным."""
+    t = f"{path}.{os.getpid()}.npz"; np.savez(t, **d); os.replace(t, path)
 N, EXT = 1536, 32000.0; CELL = EXT/(N-1)
 VALLEY = (-2600.0, -5600.0); SUMMIT_HINT = (900.0, -4300.0)
 SNOWLINE = 1150.0

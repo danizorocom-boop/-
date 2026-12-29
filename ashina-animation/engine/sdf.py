@@ -68,7 +68,31 @@ class Model:
         """Зеркально: имена костей с суффиксом L/R, x -> -x."""
         for sd, sg in (('L', 1), ('R', -1)): fn(sd, sg)
         return s
-    def mesh(s, res, kg=0.004, wk=0.022, pad=0.05, wmask=None):
+    def _seams(s, v, n, f, g, W, group):
+        """Режет треугольники точно по границе материалов: у ворота, пояса, манжет и волос ровный край вместо зубцов сетки.
+        Новые вершины дописываются в конец, исходные остаются на местах (по ним растут пряди). group(p, n) -> номер группы."""
+        F = f[(g[f] != g[f[:, :1]]).any(1)]; keep = f[(g[f] == g[f[:, :1]]).all(1)]
+        if len(F) == 0: return v, n, f, g, W
+        E = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1), axis=0); E = E[g[E[:, 0]] != g[E[:, 1]]]; a, b = E.T; lo = np.zeros(len(E)); hi = np.ones(len(E))
+        mix = lambda A, t: A[a]*(1-t[:, None])+A[b]*t[:, None]
+        for _ in range(9): t = (lo+hi)/2; q = group(mix(v, t), mix(n, t)) == g[a]; lo = np.where(q, t, lo); hi = np.where(q, hi, t)
+        t = np.clip((lo+hi)/2, .04, .96); ep = mix(v, t); en = mix(n, t); eW = mix(W, t); ix = {(i, j): k for k, (i, j) in enumerate(E.tolist())}
+        V, N, G, X, T, id_, nv = [], [], [], [], [], {}, len(v)
+        def add(key, grp, p, m, w):
+            k = (key, grp)
+            if k not in id_: id_[k] = nv+len(V); V.append(p); N.append(m); G.append(grp); X.append(w)
+            return id_[k]
+        def cut(i, j, grp): k = ix[(i, j) if i < j else (j, i)]; return add(k, grp, ep[k], en[k], eW[k])
+        for c, tri in enumerate(F.tolist()):
+            gs = [int(g[i]) for i in tri]
+            if len(set(gs)) == 2:
+                o = next(k for k in range(3) if gs.count(gs[k]) == 1); i, j, k = tri[o], tri[(o+1) % 3], tri[(o+2) % 3]; go, gr = int(g[i]), int(g[j]); T.append((i, cut(i, j, go), cut(i, k, go))); x, y = cut(i, j, gr), cut(i, k, gr); T += [(x, j, k), (x, k, y)]
+            else:
+                q = np.mean([ep[ix[tuple(sorted((tri[k], tri[(k+1) % 3])))]] for k in range(3)], 0); m = n[tri].mean(0); w = W[tri].mean(0)
+                for k in range(3): i, j, h, gg = tri[k], tri[(k+1) % 3], tri[(k+2) % 3], gs[k]; o = add(('c', c), gg, q, m, w); x, y = cut(i, j, gg), cut(i, h, gg); T += [(i, x, o), (i, o, y)]
+        N = np.array(N); N /= np.linalg.norm(N, axis=1, keepdims=True)+1e-9
+        return np.concatenate([v, V]), np.concatenate([n, N]), np.concatenate([keep, np.array(T, f.dtype)]), np.concatenate([g, np.array(G, g.dtype)]), np.concatenate([W, np.array(X, W.dtype)])
+    def mesh(s, res, kg=0.004, wk=0.022, pad=0.05, wmask=None, seams=False):
         P = np.array(s.prims, float); lo = np.full(3, 1e9); hi = -lo
         for q in P:
             if q[16] < 0: continue
@@ -82,8 +106,10 @@ class Model:
         nr = np.stack([dv(v+np.eye(3)[i]*e)[0]-dv(v-np.eye(3)[i]*e)[0] for i in range(3)], -1); nr /= np.linalg.norm(nr, axis=1, keepdims=True)+1e-9
         v = v-nr*dv(v)[0][:, None]*0.9; grp = dv(v+nr*0.0015)[1]; W = _bones(v, P, len(s.bones), wk)
         if wmask is not None: W *= wmask(v, grp, s)
+        n0 = len(v)
+        if seams: c = np.cross(v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]]); fl = (c*nr[f[:, 0]]).sum(1) < 0; f = f.copy(); f[fl] = f[fl][:, ::-1]; v, nr, f, grp, W = s._seams(v, nr, f, grp, W/(W.sum(1, keepdims=True)+1e-9), lambda p, m: dv(p+m*0.0015)[1])
         i4 = np.argsort(-W, 1)[:, :4]; w4 = np.take_along_axis(W, i4, 1); w4 /= w4.sum(1, keepdims=True)
         # грани с правильной ориентацией
         c = np.cross(v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]]); fl = (c*nr[f[:, 0]]).sum(1) < 0; f[fl] = f[fl][:, ::-1]
-        return dict(v=v.astype('f4'), n=nr.astype('f4'), f=f.astype('u4'), g=grp, bi=i4.astype('f4'), bw=w4.astype('f4'), W=W)
+        return dict(v=v.astype('f4'), n=nr.astype('f4'), f=f.astype('u4'), g=grp, bi=i4.astype('f4'), bw=w4.astype('f4'), W=W, n0=n0)
     def names(s): return {v: k for k, v in s.groups.items()}

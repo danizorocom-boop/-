@@ -4,7 +4,7 @@ from . import shaders as S
 from .sdf import Model
 from .noise import fbm
 from .mathx import *
-from .world import sstep, CACHE
+from .world import sstep, CACHE, save_npz
 
 LIMB = ['scap', 'hum', 'rad', 'mc', 'fp', 'fem', 'tib', 'mt', 'hp']
 BONES = ['pelvis', 'spine', 'chest', 'neck1', 'neck2', 'head', 'jaw', 'earL', 'earR', 'tail1', 'tail2', 'tail3']+[b+s for s in 'LR' for b in LIMB]
@@ -117,7 +117,7 @@ class Quadruped:
         f = os.path.join(CACHE, f'{kind}_{res}_v11.npz')
         if os.path.exists(f): d = dict(np.load(f)); s.names = {int(k): v for k, v in zip(d['gk'], d['gn'])}
         else:
-            m = _wolf_model() if w else _horse_model(); d = m.mesh(res, kg=.004 if w else .006, wk=.020 if w else .035, wmask=_wm(r)); s.names = m.names(); np.savez(f, **d, gk=list(s.names), gn=list(s.names.values()))
+            m = _wolf_model() if w else _horse_model(); d = m.mesh(res, kg=.004 if w else .006, wk=.020 if w else .035, wmask=_wm(r)); s.names = m.names(); save_npz(f, **d, gk=list(s.names), gn=list(s.names.values()))
         v, n, g = d['v'].astype(float), d['n'].astype(float), d['g']; mat = np.array([{'body': 1, 'jaw': 1, 'nose': 2, 'hoof': 3}[s.names[i]] for i in g], 'f4'); col = wolf_coat(v, n) if w else horse_coat(v, n, coat or 'bay')
         if w: col = np.where((g == [k for k, a in s.names.items() if a == 'jaw'][0])[:, None], np.array([.70, .68, .64]), col)
         c = R.ctx; p = R.prog('q'+kind, S.CHAR_VS, S.swap(S.CHAR_FS, *([('oa=vec4(n,uId+m)', 'oa=vec4(m==1.0?vec3(0.0,1.0,0.0):n,uId+m)')] if w else []), ('//FACE//', 'uniform float uBlink; uniform vec2 uGaze; uniform float uEyeGlow;'), ('//SURF//', WOLF_SURF if w else HORSE_SURF))); s.p = p; sp = R.prog('shch', S.SH_CHAR_VS, S.SH_FS)

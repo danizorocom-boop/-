@@ -4,7 +4,7 @@ from . import shaders as S
 from .sdf import Model
 from .noise import fbm
 from .mathx import *
-from .world import sstep, CACHE
+from .world import sstep, CACHE, save_npz
 from .quadruped import seg, ik2, about, ap, E3, Path
 
 BONES = ['hips', 'spine', 'chest', 'neck', 'head']+[b+s for s in 'LR' for b in ('ua', 'fa', 'hd', 'th', 'sh', 'ft')]
@@ -21,18 +21,18 @@ DEF = dict(H=1.74, legs=1.0, head=.118, build=1.0, sh=1.0, coat=(.45, .33, .20),
 class Human:
     def __init__(s, R, res=.0085, **kw):
         s.R = R; s.c = c = {**DEF, **kw}; s.j = j = skel(c['H'], c['legs'], c['sh']); k = c['H']/1.74; b = c['build']; hs = c['head']; res = res*max(.75, k); s.k = k
-        key = hashlib.md5(repr((sorted((a, d) for a, d in c.items() if a not in ('coat', 'trim', 'belt', 'pants', 'boot', 'skin', 'hair', 'hatc', 'furc', 'seed')), res, 13)).encode()).hexdigest()[:12]; f = os.path.join(CACHE, f'hu_{key}.npz')
+        key = hashlib.md5(repr((sorted((a, d) for a, d in c.items() if a not in ('coat', 'trim', 'belt', 'pants', 'boot', 'skin', 'hair', 'hatc', 'furc', 'seed')), res, 14)).encode()).hexdigest()[:12]; f = os.path.join(CACHE, f'hu_{key}.npz')
         hc = j['head']+np.array([0, .92*hs, .012]); s.hc = hc
         if os.path.exists(f): d = dict(np.load(f)); s.names = {int(a): e for a, e in zip(d['gk'], d['gn'])}
         else:
-            m = Model(BONES); s.build(m, j, k, b, hs, hc); d = m.mesh(res, kg=.003*k, wk=.024*k, wmask=s.wm, pad=.04); s.names = m.names(); np.savez(f, **d, gk=list(s.names), gn=list(s.names.values()))
+            m = Model(BONES); s.build(m, j, k, b, hs, hc); d = m.mesh(res, kg=.003*k, wk=.024*k, wmask=s.wm, pad=.04, seams=True); s.names = m.names(); save_npz(f, **d, gk=list(s.names), gn=list(s.names.values()))
         v, n, g = d['v'].astype(float), d['n'].astype(float), d['g']; col = np.zeros((len(v), 3)); mat = np.zeros(len(v), 'f4'); pal = dict(skin=c['skin'], coat=c['coat'], belt=c['belt'], pants=c['pants'], boot=c['boot'], trim=c['trim'], hat=c['hatc'], hair=c['hair'], fur=c['furc'])
         for i, nm in s.names.items(): q = g == i; col[q] = pal[nm]; mat[q] = MATS[nm]
         nz = fbm(v[:, 0]*14+v[:, 2]*9, v[:, 1]*11, 3, seed=c['seed']); q = mat != 1; col[q] *= (1+.16*nz[q])[:, None]
         cx = R.ctx; p = R.prog('human', S.CHAR_VS, S.swap(S.CHAR_FS, ('floor(col.w+0.5)', 'floor(mat_+0.5)'), ('oa=vec4(n,uId+m)', 'oa=vec4(dot(nln,nln)>0.0?normalize(nln):n,uId+m)'), ('//FACE//', FACE), ('//SURF//', SURF))); sp = R.prog('shch', S.SH_CHAR_VS, S.SH_FS); s.p, s.sp = p, sp
         vb = cx.buffer(np.concatenate([v, n, col, mat[:, None], d['bi'], d['bw']], 1).astype('f4').tobytes()); ib = cx.buffer(d['f'].tobytes())
         s.va = cx.vertex_array(p, [(vb, '3f 3f 4f 4f 4f', 'in_pos', 'in_nrm', 'in_col', 'in_bi', 'in_bw')], ib); s.vs = cx.vertex_array(sp, [(vb, '3f 12x 16x 4f 4f', 'in_pos', 'in_bi', 'in_bw')], ib)
-        s.tufts(v, n, g, d); s.fu = dict(uHead=(*hc, hs), uBS=k, uHem=c['hem']*c['legs']*k, uWaist=j['spine'][1], uNeckY=j['neck'][1], uTrimC=c['trim'], uVest=float(c['vest']), uOld=c['eye'], uBeard=(abs(c['beard']), c['stache'], 0.), uColl=(1.395*k, 0. if c['collar'] else .078*k*b+.012*k))
+        o = int(d['n0']); s.tufts(v[:o], n[:o], g[:o], d); s.fu = dict(uHead=(*hc, hs), uBS=k, uHem=c['hem']*c['legs']*k, uWaist=j['spine'][1], uNeckY=j['neck'][1], uTrimC=c['trim'], uVest=float(c['vest']), uOld=c['eye'], uBeard=(abs(c['beard']), c['stache'], 0.), uColl=(1.395*k, 0. if c['collar'] else .078*k*b+.012*k))
     def wm(s, v, g, m):
         W = np.ones((len(v), len(m.bones)), 'f4')
         for b, i in m.ix.items():

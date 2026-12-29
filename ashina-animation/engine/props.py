@@ -3,7 +3,7 @@ import os, numpy as np, moderngl as mgl
 from . import shaders as S
 from .noise import fbm
 from .mathx import *
-from .world import CACHE, sstep
+from .world import CACHE, sstep, save_npz
 
 class MeshB:
     """Сборщик простых сеток: вершины с цветом."""
@@ -134,7 +134,7 @@ def wolf_finial(gold=(.86, .58, .16)):
         from .sdf import Model
         m = Model(['h']); c, e = m.cap, m.ell; e('h', (0, .10, 0), (.10, .09, .12), k=.04); c('h', (0, .08, .08), (0, .06, .24), .058, .036, .05); c('h', (0, .015, .07), (0, .0, .21), .035, .022, .012, 'jaw'); c('h', (0, -.02, -.03), (0, -.16, -.04), .075, .035, .04)
         for x in (1, -1): c('h', (x*.06, .15, -.03), (x*.085, .27, -.06), .040, .008, .015, sc=(1, 1, .5)); e('h', (x*.05, .115, .085), (.016, .012, .022), k=0, cut=True); e('h', (x*.07, .06, .02), (.045, .06, .07), k=.03)
-        np.savez(f, **m.mesh(.006, kg=.004))
+        save_npz(f, **m.mesh(.006, kg=.004))
     d = np.load(f); m = MeshB(); return m.add(d['v'], d['f'], gold, d['n'])
 def anvil():
     m = MeshB(); st = (.20, .20, .22); m.lathe([(.34, 0), (.33, .5), (.31, .52), (0, .52)], [(.24, .165, .115), (.27, .185, .13), (.36, .26, .18), (.36, .26, .18)], 18, .05); m.box((0, .56, 0), (.13, .05, .11), st); m.box((0, .64, 0), (.08, .05, .07), st); m.box((0, .73, 0), (.20, .055, .095), st); m.tube([(.18, .735, 0), (.40, .755, 0)], (.055, .008), st, 10); return m
