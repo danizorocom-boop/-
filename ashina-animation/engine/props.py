@@ -147,19 +147,33 @@ def sheep():
     for x in (-.11, .11):
         for z in (-.22, .22): m.tube([(x, .35, z), (x, 0, z)], (.04, .025), (.18, .14, .12), 6)
     return m
-def bundle(seed=0):
+def bundle(seed=0, body=True):
     """Спелёнатый младенец: лежит на спине, голова к +Z, лицо вверх и чуть к ногам."""
-    m = MeshB(); rng = np.random.default_rng(seed); c = np.array([(.36, .27, .18), (.30, .13, .085), (.40, .34, .25), (.17, .21, .28), (.27, .20, .13)][seed % 5]); band = np.array([(.46, .10, .07), (.44, .36, .22), (.24, .17, .11), (.46, .36, .20), (.16, .22, .30)][seed % 5]); sk = np.array((.60, .40, .29))
-    n, k = 34, 26; u = np.linspace(0, 1, n); b = np.linspace(0, 2*np.pi, k, endpoint=False); rad = .118*np.clip(np.sin(np.pi*np.clip(u*.80+.10, 0, 1))**.55, .05, 1)*(1-.22*(1-u))*np.clip(np.sqrt(u*9), 0, 1)*np.clip(np.sqrt((1-u)*14), 0, 1); Uu, Bb = np.meshgrid(u, b, indexing='ij'); wr = 1+.016*np.sin(Uu*23+Bb*1.5+seed)+.045*fbm(Uu*5+seed, np.cos(Bb)*2+3, 3, seed=seed+5); X = np.cos(Bb)*rad[:, None]*wr*1.06; Y = np.sin(Bb)*rad[:, None]*wr*.92+.105; Z = -.30+.46*Uu; q = np.arange(n*k).reshape(n, k); q2 = np.roll(q, -1, 1); f = np.stack([q[:-1], q2[1:], q2[:-1], q[:-1], q[1:], q2[1:]], -1).reshape(-1, 3); st = (np.abs((Uu*2.2+Bb/np.pi*.5) % 1-.5) < .085)*(Uu < .92)*(Uu > .12); col = c*(.86+.30*wr[..., None]-.16)*(1-st[..., None])+band*st[..., None]; m.add(np.stack([X, Y, Z], -1).reshape(-1, 3), f, col.reshape(-1, 3))
+    m = MeshB(); rng = np.random.default_rng(seed); c = np.array([(.36, .30, .22), (.25, .17, .12), (.42, .37, .29), (.22, .21, .21), (.29, .23, .16)][seed % 5]); band = c*.62; sk = np.array((.50, .385, .315))
+    n, k = 34, 26; u = np.linspace(0, 1, n); b = np.linspace(0, 2*np.pi, k, endpoint=False); rad = .118*np.clip(np.sin(np.pi*np.clip(u*.80+.10, 0, 1))**.55, .05, 1)*(1-.22*(1-u))*np.clip(np.sqrt(u*9), 0, 1)*np.clip(np.sqrt((1-u)*14), 0, 1); Uu, Bb = np.meshgrid(u, b, indexing='ij'); wr = 1+.016*np.sin(Uu*23+Bb*1.5+seed)+.045*fbm(Uu*5+seed, np.cos(Bb)*2+3, 3, seed=seed+5); X = np.cos(Bb)*rad[:, None]*wr*1.06; Y = np.sin(Bb)*rad[:, None]*wr*.92+.105; Z = -.30+.46*Uu; q = np.arange(n*k).reshape(n, k); q2 = np.roll(q, -1, 1); f = np.stack([q[:-1], q2[1:], q2[:-1], q[:-1], q[1:], q2[1:]], -1).reshape(-1, 3); st = (np.abs((Uu*2.2+Bb/np.pi*.5) % 1-.5) < .022)*(Uu < .92)*(Uu > .12); col = c*(.86+.30*wr[..., None]-.16)*(1-st[..., None])+band*st[..., None]
+    if body: m.add(np.stack([X, Y, Z], -1).reshape(-1, 3), f, col.reshape(-1, 3))
     fn = norm(np.array([0, .80, -.60])); zz = norm(np.array([0, .60, .80])); Rf = np.stack([np.cross(fn, zz), fn, zz], -1); o = np.array([0, .150, .215]); H = MeshB(); H.lathe([(0, -.078), (.045, -.066), (.072, -.030), (.079, .008), (.070, .040), (.044, .064), (.018, .074), (0, .076)], sk, 26)
     for x in (-1, 1):
         H.tube([(x*(.030+d), .0705-.55*abs(d)-.10*abs(.030+d), -.002-.0045*(1-(d/.014)**2)) for d in np.linspace(-.014, .014, 6)], .0036, (.075, .040, .035), 5); a = np.linspace(0, 2*np.pi, 12, endpoint=False); H.add(np.array([(x*.043, .0600, -.026)]+[(x*.043+np.cos(t)*.012, .0575, -.026+np.sin(t)*.009) for t in a]), [[0, 1+(i+1) % 12, 1+i] for i in range(12)]+[[0, 1+i, 1+(i+1) % 12] for i in range(12)], (.66, .32, .25), np.tile([0, 1., 0], (13, 1)))
     H.tube([(d, .0700-.3*abs(d), -.034+.10*abs(d)) for d in np.linspace(-.011, .011, 5)], .0032, (.36, .12, .10), 5); H.tube([(0, .076, -.013), (0, .080, -.018)], .0055, sk*1.03, 8)
-    for i in range(9): x = (i-4)*.012; H.tube([(x*1.1, .040, .058-abs(x)*.5), (x*1.0+.004*(i % 2), .062, .036-abs(x)*.4)], (.008, .002), (.075, .052, .045), 5)
-    H.lathe([(.074, -.062), (.094, -.040), (.101, -.002), (.097, .030), (.086, .043), (.077, .034), (.076, .010)], c*.92, 26, .03, seed)
+    C = MeshB(); C.lathe([(.0835*np.cos(q_), .0835*np.sin(q_)) for q_ in np.linspace(.20, np.pi/2, 9)], (.060, .043, .038), 28, .03, seed); va, fa = C.arrays(); up = norm(np.array([.12*np.sin(seed*2.), -.10, 1.])); sx = norm(np.cross(up, [0, 1., 0])); Rc = np.stack([sx, up, np.cross(sx, up)], -1); H.add(va[:, :3]@Rc.T, fa, va[:, 6:9], va[:, 3:6]@Rc.T)
+    for i, q_ in enumerate(np.linspace(-1.1, 1.1, 13)): t0 = .40+.12*np.sin(i*2.3+seed); H.tube([(.083*np.sin(q_)*np.sin(e_+.35), .083*np.cos(e_), .083*np.sin(e_)*np.cos(q_)) for e_ in np.linspace(t0+.55, t0-.05*np.cos(i*1.7), 4)], (.012, .011, .007, .001), (.060, .043, .038), 5)
+    if body: H.lathe([(.074, -.062), (.094, -.040), (.101, -.002), (.097, .030), (.086, .043), (.077, .034), (.076, .010)], c*.92, 26, .03, seed)
     v = np.concatenate([H.v[i]@np.eye(3) for i in range(len(H.v))]); 
     for i in range(len(H.v)): m.v.append((np.asarray(H.v[i])@Rf.T+o)); m.n.append(np.asarray(H.n[i])@Rf.T); m.c.append(H.c[i]); m.f.append(np.asarray(H.f[i])+m.k-0); 
     m.k += H.k; return m
+def nest(col=(.30, .235, .175), n=10, dx=.178):
+    """Десять спящих младенцев под одной шкурой: головы к +Z, в ряд по дуге; под мехом — десять холмиков."""
+    m = MeshB(); r = np.random.default_rng(12); X0 = (np.arange(n)-(n-1)/2)*dx+r.normal(0, .012, n); arc = lambda x: -.13*(x/(n*dx/2))**2; dz = r.normal(0, .022, n); W = n*dx/2+.20; k, l = 230, 90
+    U, V = np.meshgrid(np.linspace(-1, 1, k), np.linspace(0, 1, l), indexing='ij'); X = U*W; rag = .035*fbm(X*9, V*0+3, 3, seed=4); hem = .05*fbm(X*4+9, V*0, 3, seed=6); L = .60+.10*fbm(X*1.6, V*0+7, 3, seed=9); Z = arc(X)+.145+rag*(V < .02)-(L+hem)*V
+    b = sum(np.exp(-((X-x-.10*V*np.sin(i*2.1))/(.082+.03*V))**2)*(.80+.2*np.sin(i*2.6)) for i, x in enumerate(X0)); prof = sstep(0, .10, V)*.35+.65*sstep(0, .3, V); prof = prof*(1-.80*sstep(.50, .98, V)); edge = sstep(1., .86, np.abs(U)); Y = .020+edge*(.075+.062*np.clip(b, 0, 1.15))*prof*(1+.10*fbm(X*7, Z*7, 3, seed=2))+edge*.016*fbm(X*16, Z*5, 3, seed=8); Y *= sstep(1.0, .93, V)*.9+.1
+    q = np.arange(k*l).reshape(k, l); f = np.stack([q[:-1, :-1], q[1:, 1:], q[:-1, 1:], q[:-1, :-1], q[1:, :-1], q[1:, 1:]], -1).reshape(-1, 3); P = np.stack([X, Y, Z], -1).reshape(-1, 3); t = 1+.40*fbm(P[:, 0]*30, P[:, 2]*7, 3, seed=5)+.22*fbm(P[:, 0]*3, P[:, 2]*3, 3, seed=6); c = np.array(col)*t[:, None]; rim = (V.ravel() < .075)[:, None]; c = np.where(rim, np.array([.50, .44, .36])*t[:, None], c)
+    if np.cross(P[f[:, 1]]-P[f[:, 0]], P[f[:, 2]]-P[f[:, 0]])[:, 1].mean() < 0: f = f[:, ::-1]
+    m.add(P, f, c)
+    xs = np.linspace(-W*.97, W*.97, 60); m.tube([(x, .055+.012*np.sin(x*17), arc(x)+.285+.015*np.sin(x*23)) for x in xs], [.074*(1+.16*np.sin(x*31)+.10*np.sin(x*53))*min(1, (W-abs(x))/.12+.25) for x in xs], (.20, .165, .135), 14)
+    for i, x in enumerate(X0):
+        a, f_ = bundle(i, False).arrays(); p, nr, cc = a[:, :3], a[:, 3:6], a[:, 6:9]; o = np.array([0, .150, .215]); w, rl = r.normal(0, .24), r.normal(0, .42); R_ = ry(w)[:3, :3]@rz(rl)[:3, :3]; k_ = .97+.05*np.sin(i*4.1); m.add((p-o)@R_.T*k_+[x, .096, arc(x)+.185+dz[i]], f_, cc, nr@R_.T)
+    return m
 
 class Cloth:
     """Прямоугольная ткань на Верле: стяги, кушаки."""

@@ -15,13 +15,13 @@ class S301(Way):
     """Осенняя долина. Волчица впереди, мальчик — в её следах. Она оборачивается."""
     id = '301'; dur = 9.; LOOK = {**AUTUMN, 'sun': (.74, .36, .44), 'grass_a': (.33, .26, .11), 'grass_b': (.44, .33, .15), 'tip': (.66, .52, .27), 'sun_col': (1.70, 1.30, .88), 'sat': 1.02}
     def setup(s):
-        r = np.random.default_rng(5); s.terrain(s.LOOK['sun'], (OX+6, OZ)); s.sky = clouds(s.R, 21, .46, 'cumulus', s.LOOK['sun']); s.add_grass((OX+6, OZ-1), n=150000, r0=9, rmax=95, h=(.14, .34), width=.0065, mask=lambda x, z: (z-OZ < 2.9) | ((r.random(np.shape(x)) < .16) & (z-OZ < 4.6))); r = np.random.default_rng(5); s.walkers([(-8, .2), (0, 0), (8, -.6), (17, -2.6), (26, -6)], dz=.05); r = np.random.default_rng(5)
+        r = np.random.default_rng(5); s.terrain(s.LOOK['sun'], (OX+6, OZ)); s.sky = clouds(s.R, 21, .46, 'cumulus', s.LOOK['sun']); s.add_grass((OX+6, OZ-1), n=150000, r0=9, rmax=95, h=(.14, .34), width=.0065, mask=lambda x, z: (z-OZ < 3.1) | ((r.random(np.shape(x)) < .40) & (z-OZ < 4.4))); r = np.random.default_rng(5); s.walkers([(-8, .2), (0, 0), (8, -.6), (17, -2.6), (26, -6)], dz=.05); r = np.random.default_rng(5)
         s.prop(rock(7), [(*s.L(x, z, -.05), a, q) for x, z, a, q in zip(r.uniform(-20, 50, 46), r.uniform(-60, -4, 46), r.random(46)*6, .15+1.1*r.random(46)**3)], snow=.0); T = [(*s.L(x, z, -.1), a, q) for x, z, a, q in zip(r.uniform(-70, 110, 60), r.uniform(-150, -55, 60), r.random(60)*6, .8+.7*r.random(60))]; s.trees(T, (.46, .26, .055), 3)
     def update(s, t):
         s.actors = []; d = 8+s.v*t; P = s.w.pose(d, t); lb = smooth(3.0, 4.0, t)*(1-smooth(5.6, 6.7, t)); P.nk1[1] += .55*lb; P.nk2[1] += .65*lb; P.hd[1] += .55*lb; P.nk1[0] += .10-.10*lb; P.hd[0] += .06*lb; P.hd[2] += .10*lb; P.ear = [.1*lb, .3*lb]; s.act(s.wf, qsolve(WOLF, P), gaze=(.1*lb, 0), blink=1. if abs(t-6.2) < .07 else .2); s.wp = P.pos
         H = s.hw.pose(d-1.35, t); H.head[0] += -.10-.12*lb; s.act(s.b, hsolve(s.b.j, H), mouth=(.1+.4*smooth(4.4, 5.2, t), .05, .9), eye=(0. if abs(t-2.2) < .07 else 1., 0, .2, 1.15)); c = s.cam(t); s.part(Particles.snow(t, c['eye'], norm(np.subtract(c['target'], c['eye'])), 70, 14., (1.5, .3), .020, (.72, .42, .10), 4, .35, .9))
     def cam(s, t):
-        x = s.v*t; u = smooth(5.2, 9., t); a = lerp(.05, -1.12, u); R_ = lerp(6.2, 7.4, ease(t/9)); c = s.L(x-.4+1.2*u, -.1-.9*u); return dict(eye=c+v3(np.sin(a)*R_, lerp(.95, 1.55, u)+shake(t, .02)[1], np.cos(a)*R_), target=c+v3(.25, lerp(.62, 1.15, u), 0), fov=lerp(33, 38, u))
+        x = s.v*t; u = smooth(5.2, 9., t); a = lerp(.05, -1.12, u); R_ = lerp(6.2, 7.4, ease(t/9)); c = s.L(x-.4+1.2*u, -.1-.9*u); return dict(eye=c+v3(np.sin(a)*R_, lerp(.95, 1.55, u)+shake(t, .02)[1], np.cos(a)*R_), target=c+v3(.25, lerp(.98, 1.32, u), 0), fov=lerp(31, 37, u))
     def shadow(s, t): return s.L(s.v*t-.2, 0, .5), 4.5
     def look(s, t): p = s.L(s.v*t, 0); return {**s.LOOK, 'dof': (6.4, 7., 5, 1.6)}
 class S302(Way):

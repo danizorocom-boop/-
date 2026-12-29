@@ -21,9 +21,9 @@ class S201(Ruin):
     def setup(s): s.ruins(); s.cr = None
     def update(s, t):
         s.actors = []; s.act(s.b, hsolve(s.b.j, s.boy(t)), eye=(0, 0, 0, 1.2)); c = s.cam(t); s.ashfall(t, c['eye'], c['target'], 900)
-        for i, (x, z) in enumerate(CAMP[:9]): s.part(Particles.smoke(t+i*2.7, (x, s.h(x, z)+.3, z), 12, 12., .75, 1.6, (.4, 3.4), (.55, 0, .12), (.42, .42, .44), .20, seed=i+40))
+        for i, (x, z) in enumerate(CAMP[:9]): s.part(Particles.smoke(t+i*2.7, (x, s.h(x, z)+.3, z), 12, 12., .75, 1.6, (.4, 3.4), (.55, 0, .12), (.42, .42, .44), .20, seed=i+40)); s.part(Particles.flames(t+i, (x+.9, s.h(x, z)+.05, z+.6), .42, 7, seed=i, col=(1.5, .42, .08))); s.part(Particles.sparks(t+i*1.3, (x+.5, s.h(x, z)+.3, z), 14, 3.2, .7, 2.2, .014, seed=i))
     def cam(s, t): y = s.h(0, 20); return cam_path(t, s.dur, ((9.5, y+8.2, 33), (.5, y+.5, 4)), ((3.6, y+2.3, 20.2), (.4, y+.55, 9.0)), (40, 36), e=soft)
-    def look(s, t): return {**s.LOOK, 'exp': lerp(.55, .98, smooth(0, 3, t))}
+    def look(s, t): return {**s.LOOK, 'exp': lerp(.55, .98, smooth(0, 3, t)), 'con': .46}
     def shadow(s, t): return (0, 1, 9), 17
 class S202(Ruin):
     """Мальчик. Слабое дыхание, пепел на ресницах."""

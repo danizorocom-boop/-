@@ -73,7 +73,7 @@ def wolf_coat(p, n):
     tl = sstep(-.60, -.66, z); tc = mid*.95; tt = sstep(.50, .40, y); c = c*(1-tl[:, None])+(tc*(1-tt[:, None])+char*tt[:, None])*tl[:, None]
     return np.clip(c*(1+.10*nz[:, None]), 0, 1)
 
-COATS = dict(bay=((.28, .165, .105), (.07, .05, .05)), dun=((.58, .46, .28), (.13, .10, .08)), grey=((.55, .55, .56), (.30, .30, .33)), black=((.10, .09, .10), (.05, .05, .06)), chest=((.45, .22, .10), (.40, .22, .11)), white=((.80, .78, .74), (.72, .70, .66)))
+COATS = dict(bay=((.28, .165, .105), (.07, .05, .05)), dun=((.58, .46, .28), (.13, .10, .08)), grey=((.55, .55, .56), (.30, .30, .33)), black=((.10, .09, .10), (.05, .05, .06)), chest=((.45, .22, .10), (.40, .22, .11)), white=((.46, .45, .43), (.40, .385, .365)))
 def horse_coat(p, n, kind):
     a, m = (np.array(c) for c in COATS[kind]); y = p[:, 1]; nz = fbm(p[:, 2]*5+p[:, 0]*3, y*5, 3, seed=9); c = a*(1+.25*nz[:, None]+.12*np.clip(-n[:, 1:2], 0, 1)); k = sstep(.62, .40, y)[:, None]*.85; c = c*(1-k)+m*k
     mz = sstep(1.42, 1.28, y)*sstep(.98, 1.08, p[:, 2]); c = c*(1-mz[:, None])+m*.8*mz[:, None]; return np.clip(c, 0, 1)

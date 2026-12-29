@@ -108,19 +108,19 @@ class Grass:
 
 def clouds(R, seed=1, cover=0.5, kind='cumulus', sun=(0.5, 0.3, 0.6), W=2048, Hh=768):
     """Запечённое небо (азимут × высота). R освещённость, G тонкие светящиеся края, A плотность."""
-    sun = norm(sun); key = hashlib.md5(repr((seed, cover, kind, np.round(sun, 2).tolist(), W, Hh, 4)).encode()).hexdigest()[:10]; f = os.path.join(CACHE, f'cl_{key}.npy')
+    sun = norm(sun); key = hashlib.md5(repr((seed, cover, kind, np.round(sun, 2).tolist(), W, Hh, 6)).encode()).hexdigest()[:10]; f = os.path.join(CACHE, f'cl_{key}.npy')
     if not os.path.exists(f):
         az = np.linspace(-np.pi, np.pi, W, endpoint=False); el = np.linspace(0, np.pi/2, Hh)**1.0; A, E = np.meshgrid(az, el)
         def dens(A, E):
             x, y, z = np.cos(E)*np.sin(A), np.sin(E), np.cos(E)*np.cos(A)
             if kind == 'streak': k = 1/(y+0.16); u, v = x*k*0.9, z*k*0.32; return fbm(u+0.5*fbm(u*0.8, v*0.8, 3, seed=seed+5), v, 6, seed=seed)*1.1+cover-0.5
-            k = 1/(y+0.24); u, v = x*k*1.25, z*k*1.25+y*2.2; w = fbm(u*0.6, v*0.6, 3, seed=seed+7); d = fbm(u+0.35*w, v+0.5*w, 7, gain=0.52, seed=seed)
+            k = 1/(y+0.24); u, v = x*k*1.18+seed*3.1, z*k*1.18-seed*1.7; w = fbm(u*0.6, v*0.6, 3, seed=seed+7); d = fbm(u+0.35*w, v+0.5*w, 7, gain=0.52, seed=seed)
             b = fbm(u*1.4, v*1.9, 5, seed=seed+20, mode='billow'); s_ = {'cumulus': 0.35, 'storm': 0.25}[kind]
             return d*1.15-s_*b*0.5+cover-0.5+(0.10*np.exp(-((E-0.16)/0.10)**2) if kind == 'cumulus' else 0)
-        d0 = dens(A, E); al = sstep(0.0, 0.16, d0); sa, se = np.arctan2(sun[0], sun[2]), np.arcsin(sun[1]); da = np.angle(np.exp(1j*(sa-A))); de = se-E+0.12; L = np.hypot(da*np.cos(E), de)+0.35
+        d0 = dens(A, E); al = sstep(0.0, 0.16, d0); sa, se = np.arctan2(sun[0], sun[2]), np.arcsin(sun[1]); da = np.sin(sa-A)*(1+.35*np.cos(sa-A)); de = se-E+0.12; L = np.hypot(da*np.cos(E), de)+0.35
         lit = 0
         for q in (0.018, 0.045, 0.09): lit = lit+np.clip(0.5+(d0-dens(A+da/L*q, E+de/L*q+q*0.5))*3.2, 0, 1)
         lit = lit/3; lit = 0.62*sstep(0.40, 0.56, lit)+0.38*lit; lit = lit*(1-0.45*sstep(0.12, 0.5, d0)); edge = al*sstep(0.30, 0.04, d0)
-        o = np.stack([lit, edge, d0*0+0.5, al], -1); t = 96; w = np.linspace(0, 1, t)[None, :, None]; o[:, -t:] = o[:, -t:]*(1-w)+o[:, :t][:, ::-1]*w
+        o = np.stack([lit, edge, d0*0+0.5, al], -1)
         np.save(f, (np.clip(o, 0, 1)*255).astype('u1'))
     o = np.load(f); t = R.ctx.texture((o.shape[1], o.shape[0]), 4, o.tobytes()); t.filter = (mgl.LINEAR, mgl.LINEAR); t.repeat_y = False; return t

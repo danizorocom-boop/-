@@ -40,17 +40,16 @@ class S401(Cave):
     def look(s, t): return {**s.LOOK, 'pl': [*s.light(t, .9, 12.), (tuple(s.f+[0, 1.6, 9.5]), 8.5, tuple(np.array((1.35, .60, .21))*flick(t)))]}
 class S402(Cave):
     """Десять младенцев у огня, под боком волчицы."""
-    id = '402'; dur = 8.5; FIRE = (2.05, .15); BP = [(-1.52, 1.50), (-1.08, 1.34), (-.62, 1.40), (-.16, 1.32), (.30, 1.44), (-1.32, 2.02), (-.86, 1.94), (-.40, 2.00), (.06, 1.94), (.52, 2.04)]
+    id = '402'; dur = 8.5; FIRE = (2.05, .15); BP = [(-1.34, 1.72), (-1.00, 1.60), (-.66, 1.66), (-.32, 1.58), (.02, 1.68), (-1.18, 2.18), (-.84, 2.12), (-.50, 2.17), (-.16, 2.11), (.18, 2.18)]
     def setup(s):
         s.den(); s.sky = clouds(s.R, 14, .3, 'streak', s.LOOK['sun']); s.wf = get(s.R, 'wolf'); s.m = get(s.R, 'man'); s.bs = []; 
-        for i, (x, z) in enumerate(s.BP): s.bs.append(s.prop(bundle(i), [(*s.P(x, z, .05), .34*np.sin(i*2.7)-.10*x, 1.02)], var=0.))
-        s.prop(pelt((.16, .12, .10), 1), [(*s.P(-.4, 1.9, -.0), 0, 2.2, 1.)], var=.1); s.prop(pelt((.22, .19, .17), 3), [(*s.P(-.45, 1.65, .02), .1, 1.45, 1.)], var=.1); s.base = [b.M.copy() for b in s.bs]
+        s.prop(pelt((.13, .10, .085), 1), [(*s.P(-.35, 2.3, .015), 0, 2.5, 1.)], var=.1); s.prop(pelt((.16, .125, .10), 5), [(*s.P(1.62, 2.05, .02), .4, 1.0, 1.)], var=.1); s.prop(rock(5, (.20, .17, .155)), [(*s.P(x, z, -.12), a, q, w) for x, z, a, q, w in ((-.9, 4.15, 1., .85, .62), (.55, 4.5, 2.4, 1.05, .85), (-2.3, 4.7, .3, .9, .95), (1.9, 4.0, 4., .55, .45), (-1.7, 3.75, 5., .32, .26))]); s.ns = s.P(-.42, 2.02, .035); s.bs = [s.prop(nest(), [(*s.ns, 0, 1.)], var=0.)]
     def update(s, t):
         s.actors = []; P = lie_wolf((CX-.10, CZ+2.92), -np.pi/2, lambda x, z: s.y0+.04, t, .36, (.06+.08*np.sin(t*.5), .26), side=-1, br=.30); q = np.sin(t*.55-.6); P.nk2[1] += .35*q; P.hd[1] += .30*q; P.ear = [.4*np.exp(-((t-2.1)/.12)**2), .4*np.exp(-((t-5.4)/.12)**2)]; s.act(s.wf, qsolve(WOLF, P), blink=1. if min(abs(t-3.), abs(t-6.6)) < .08 else .38, eye=1.1)
-        S = sit(s.m.j, s.m.k, (CX+2.15, CZ+1.55), -2.15, s.y0+.05, t, .16, True, .22); S.hand['R'] = lerp(S.hand['R'], s.f+[.05, .50, .62], smooth(.6, 2., t)*(1-smooth(3.4, 4.6, t))); S.head[1] += .35*smooth(4.4, 5.6, t); S.head[0] += .16; s.act(s.m, hsolve(s.m.j, S), eye=(1., -.1, -.4, .95), brow=(-.05, .1, 1.1), mouth=(.35, 0, 1.)); s.fire(t, .75)
-        for i, b in enumerate(s.bs): k = 1+.018*np.sin(t*2*np.pi*.55+i*1.7); c = s.P(*s.BP[i], .05); b.M = trs(c)@trs(R=rz(.03*np.sin(t*.9+i*2.2)), s=(1, k, 1))@trs(-c)
-    def cam(s, t): return cam_path(t, s.dur, ((CX-1.9, s.y0+1.65, CZ-1.35), (CX+.25, s.y0+.42, CZ+2.0)), ((CX-1.0, s.y0+1.25, CZ-.42), (CX-.42, s.y0+.42, CZ+2.2)), (38, 34), e=soft)
-    def look(s, t): return {**s.LOOK, 'zen': (.03, .05, .13), 'hor': (.07, .10, .20), 'pl': [*s.light(t, .62, 7.), ((CX-1.9, s.y0+1.3, CZ-.8), 4.6, tuple(np.array((.42, .23, .12))*flick(t, 2)))], 'dof': (3.4, 1.8, 6, 1.5), 'rim': (.9, .5, .25)}
+        S = sit(s.m.j, s.m.k, (CX+1.62, CZ+2.05), -2.25, s.y0+.05, t, .16, True, .22); S.hand['R'] = lerp(S.hand['R'], s.f+[.05, .50, .62], smooth(.6, 2., t)*(1-smooth(3.4, 4.6, t))); S.head[1] += .35*smooth(4.4, 5.6, t); S.head[0] += .16; s.act(s.m, hsolve(s.m.j, S), eye=(1., -.1, -.4, .95), brow=(-.05, .1, 1.1), mouth=(.35, 0, 1.)); s.fire(t, .75)
+        for b in s.bs: k = 1+.022*np.sin(t*2*np.pi*.42); b.M = trs(s.ns)@trs(s=(1, k, 1))@trs(-s.ns)
+    def cam(s, t): return cam_path(t, s.dur, ((CX-1.55, s.y0+1.18, CZ-.95), (CX+.10, s.y0+.44, CZ+2.2)), ((CX-.75, s.y0+1.00, CZ+.02), (CX-.38, s.y0+.36, CZ+2.4)), (36, 33), e=soft)
+    def look(s, t): return {**s.LOOK, 'zen': (.03, .05, .13), 'hor': (.07, .10, .20), 'pl': [*s.light(t, .52, 4.3), ((CX-1.9, s.y0+1.3, CZ-.8), 4.2, tuple(np.array((.34, .20, .12))*flick(t, 2)))], 'dof': (3.1, 1.3, 5, 1.6), 'rim': (.9, .5, .25)}
 class S403(Shot):
     """Тени на стене: дети выбегают из тени волчицы, становятся юношами, мужчинами."""
     id = '403'; dur = 8.; world = False; LOOK = {**CAVE, 'dof': (3.2, 1.0, 5, 1.6), 'con': .42, 'exp': 1.15}; CUT = (2.75, 5.35)
