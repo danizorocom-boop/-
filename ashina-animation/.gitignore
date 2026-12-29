@@ -1,0 +1,6 @@
+assets/cache/
+__pycache__/
+*.pyc
+renders/shots/
+renders/tmp/
+*.pt
