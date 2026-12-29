@@ -29,10 +29,10 @@ class Human:
         v, n, g = d['v'].astype(float), d['n'].astype(float), d['g']; col = np.zeros((len(v), 3)); mat = np.zeros(len(v), 'f4'); pal = dict(skin=c['skin'], coat=c['coat'], belt=c['belt'], pants=c['pants'], boot=c['boot'], trim=c['trim'], hat=c['hatc'], hair=c['hair'], fur=c['furc'])
         for i, nm in s.names.items(): q = g == i; col[q] = pal[nm]; mat[q] = MATS[nm]
         nz = fbm(v[:, 0]*14+v[:, 2]*9, v[:, 1]*11, 3, seed=c['seed']); q = mat != 1; col[q] *= (1+.16*nz[q])[:, None]
-        cx = R.ctx; p = R.prog('human', S.CHAR_VS, S.CHAR_FS.replace('//FACE//', FACE).replace('//SURF//', SURF)); sp = R.prog('shch', S.SH_CHAR_VS, S.SH_FS); s.p, s.sp = p, sp
+        cx = R.ctx; p = R.prog('human', S.CHAR_VS, S.CHAR_FS.replace('floor(col.w+0.5)', 'floor(mat_+0.5)').replace('//FACE//', FACE).replace('//SURF//', SURF)); sp = R.prog('shch', S.SH_CHAR_VS, S.SH_FS); s.p, s.sp = p, sp
         vb = cx.buffer(np.concatenate([v, n, col, mat[:, None], d['bi'], d['bw']], 1).astype('f4').tobytes()); ib = cx.buffer(d['f'].tobytes())
         s.va = cx.vertex_array(p, [(vb, '3f 3f 4f 4f 4f', 'in_pos', 'in_nrm', 'in_col', 'in_bi', 'in_bw')], ib); s.vs = cx.vertex_array(sp, [(vb, '3f 12x 16x 4f 4f', 'in_pos', 'in_bi', 'in_bw')], ib)
-        s.tufts(v, n, g, d); s.fu = dict(uHead=(*hc, hs), uBS=k, uHem=c['hem']*c['legs']*k, uWaist=j['spine'][1], uNeckY=j['neck'][1], uTrimC=c['trim'], uVest=float(c['vest']), uOld=c['eye'])
+        s.tufts(v, n, g, d); s.fu = dict(uHead=(*hc, hs), uBS=k, uHem=c['hem']*c['legs']*k, uWaist=j['spine'][1], uNeckY=j['neck'][1], uTrimC=c['trim'], uVest=float(c['vest']), uOld=c['eye'], uBeard=(abs(c['beard']), c['stache'], 0.), uColl=(1.395*k, 0. if c['collar'] else .078*k*b+.012*k))
     def wm(s, v, g, m):
         W = np.ones((len(v), len(m.bones)), 'f4')
         for b, i in m.ix.items():
@@ -79,11 +79,11 @@ class Human:
         hq = hr & cov & (U[:, 1] > -.95) & (np.abs(U[:, 0]) < .95)
         if st == 'short': add(hq, 420, lambda u: .42+.25*(u[:, 1] < .3), flow, c['hair'], .115, .42, .35)
         elif st == 'long': add(hq & (c.get('bangs', True) | (U[:, 2] < .30+.35*np.abs(U[:, 0]))), 460, lambda u: .70+.80*(u[:, 1] < .5)*(u[:, 2] < .35)-.25*(u[:, 2] > .4), flow, c['hair'], .125, .22, .20)
-        elif st == 'wild': add(hq, 480, lambda u: .70+.5*(u[:, 1] < .4), flow, c['hair'], .13, .55, .45)
+        elif st == 'wild': add(hq & (c.get('bangs', True) | (U[:, 2] < .30+.35*np.abs(U[:, 0]))), 480, lambda u: .70+.5*(u[:, 1] < .4), flow, c['hair'], .13, .55, .45)
         elif st in ('braids', 'woman', 'top'): add(hq, 300, lambda u: .40+0*u[:, 0], lambda u, m_: np.stack([np.sign(u[:, 0]+1e-6)*.9, -.4+0*u[:, 0], -.8+0*u[:, 0]], -1), c['hair'], .10, .10, .08)
         sk = (g == nm['skin']) & (n[:, 2] > -.2); hc_ = np.asarray(c['hair']) if c['beard'] >= 0 else np.array([.62, .60, .58])
-        if c['beard'] != 0: bl = abs(c['beard']); add(sk & (U[:, 1] < -.52) & (U[:, 1] > -1.05) & (U[:, 2] > -.05) & ~((U[:, 1] > -.66) & (np.abs(U[:, 0]) < .22) & (U[:, 2] > .5)), 300, lambda u: bl*(.6+.6*(np.abs(u[:, 0]) < .3)), lambda u, m_: np.stack([u[:, 0]*.3, -1+0*u[:, 0], .25+0*u[:, 0]], -1), hc_, .085, .25, .10)
-        if c['stache'] > 0: add(sk & (np.abs(U[:, 1]+.47) < .045) & (np.abs(U[:, 0]) < .24) & (U[:, 2] > .5), 70, lambda u: c['stache']*(.7+0*u[:, 0]), lambda u, m_: np.stack([np.sign(u[:, 0])*1.0, -.55+0*u[:, 0], .0*u[:, 0]], -1), hc_, .055, .18, .06)
+        if abs(c['beard']) >= .12: bl = abs(c['beard']); add(sk & (U[:, 1] < -.52) & (U[:, 1] > -1.05) & (U[:, 2] > -.05) & ~((U[:, 1] > -.66) & (np.abs(U[:, 0]) < .22) & (U[:, 2] > .5)), 300, lambda u: bl*(.6+.6*(np.abs(u[:, 0]) < .3)), lambda u, m_: np.stack([u[:, 0]*.3, -1+0*u[:, 0], .25+0*u[:, 0]], -1), hc_, .085, .25, .10)
+        if c['stache'] >= .3: add(sk & (np.abs(U[:, 1]+.47) < .045) & (np.abs(U[:, 0]) < .24) & (U[:, 2] > .5), 70, lambda u: c['stache']*(.7+0*u[:, 0]), lambda u, m_: np.stack([np.sign(u[:, 0])*1.0, -.55+0*u[:, 0], .0*u[:, 0]], -1), hc_, .055, .18, .06)
         if 'fur' in nm: add(g == nm['fur'], 900, lambda u: .26+0*u[:, 0], lambda u, m_: np.stack([u[:, 0]*.3, -.6+0*u[:, 0], 0*u[:, 0]], -1), c['furc'], .075, .8, .5)
         s.nt = 0
         if out:
@@ -95,7 +95,7 @@ class Human:
         R = s.R; R.use(s.p, uB=B, uId=idn*16., uEye=eye, uBrow=brow, uMouthP=mouth, uHairC=s.c['hair'], **s.fu, **kw); s.va.render(mgl.TRIANGLES)
         if s.nt: R.use(s.tp, uB=B, uId=idn*16., uFurK=1., uTuftMat=8., uGrav=.45, **kw); s.vt.render(mgl.TRIANGLE_STRIP, instances=s.nt)
 
-FACE = """uniform vec4 uHead; uniform vec4 uEye; uniform vec3 uBrow; uniform vec3 uMouthP; uniform vec3 uHairC; uniform float uBS; uniform float uHem; uniform float uWaist; uniform float uNeckY; uniform vec3 uTrimC; uniform float uVest; uniform float uOld;
+FACE = """uniform vec4 uHead; uniform vec4 uEye; uniform vec3 uBrow; uniform vec3 uMouthP; uniform vec3 uHairC; uniform float uBS; uniform float uHem; uniform float uWaist; uniform float uNeckY; uniform vec3 uTrimC; uniform float uVest; uniform float uOld; uniform vec3 uBeard; uniform vec2 uColl;
 float ln(vec2 p, vec2 a, vec2 b){ vec2 d=b-a; float t=clamp(dot(p-a,d)/dot(d,d),0.0,1.0); return length(p-a-d*t); }"""
 SURF = """
   if(m==1.0 && rp.y>uHead.y-1.3*uHead.w){ vec3 h=(rp-uHead.xyz)/uHead.w; float px=fwidth(h.y)+1e-4; float sg=sign(h.x); float ax=abs(h.x);
@@ -114,11 +114,19 @@ SURF = """
     float mw=0.165*uMouthP.z; float mt=clamp(h.x/mw,-1.0,1.0); float my=-0.575+uMouthP.x*0.045*(mt*mt); float mo=uMouthP.y*0.05*(1.0-mt*mt); float ml=smoothstep(0.013+px,0.004,abs(h.y-my)-mo)*smoothstep(mw+0.02,mw-0.02,abs(h.x)); float lip=smoothstep(0.012+px,0.003,abs(h.y-my+0.085+mo))*smoothstep(0.07,0.03,abs(h.x))*0.35;
     alb=mix(alb,vec3(0.24,0.10,0.09),front*max(ml*0.9,max(no,lip)));
     if(uOld>0.0){ float wr=smoothstep(0.012+px,0.003,ln(vec2(ax,h.y),vec2(0.17,-0.38),vec2(0.27,-0.60))); wr=max(wr,smoothstep(0.010+px,0.002,abs(h.y-0.36-0.02*sin(h.x*9.0)))*smoothstep(0.35,0.15,ax)); wr=max(wr,smoothstep(0.010+px,0.002,ln(vec2(ax,h.y),vec2(0.17,-0.19),vec2(0.40,-0.21)))); alb=mix(alb,alb*0.62,front*wr*uOld); }
+    float hn=texture(uNoise,vec2(atan(h.x,h.y+0.3)*0.9,0.3)).r-0.5; float side=step(-0.12,h.z);                       // нарисованная основа бороды и усов: пряди растут поверх неё
+    float sb=step(uBeard.x,0.12); float lim=-0.735-0.055*sb+(0.70-0.12*sb)*smoothstep(0.10+0.10*sb,0.66,ax)+0.05*hn; float bm=smoothstep(lim+0.020,lim-0.020,h.y)*side*step(mix(-1.02,-0.90+0.35*ax*ax,sb),h.y)*step(0.001,uBeard.x);
+    float ms=-0.462-0.55*ax*ax-0.10*ax; float mt2=0.018+0.055*min(uBeard.y,0.4); float mu=smoothstep(mt2+px,mt2-px*2.0,abs(h.y-ms)+0.10*ax)*smoothstep(0.012,0.022,ax)*smoothstep(0.27,0.24,ax)*front*step(0.001,uBeard.y); float lk=smoothstep(0.018+px,0.004,ln(vec2(ax,h.y),vec2(0.235,-0.52),vec2(0.27,-0.66)))*step(0.12,uBeard.x)*front;
+    alb=mix(alb,uHairC*(0.95+0.5*hn),max(bm,max(mu,lk))*0.94);
     ao=mix(1.0,0.72,smoothstep(-0.72,-1.0,h.y));
-  } else if(m==2.0){ float K=uBS; float y0=uNeckY-0.02*K; 
+    float he=length((h-vec3(0.0,-0.22,0.62))/vec3(0.60,0.72,0.72)); if(h.y>-0.35 && he>0.905+0.05*hn){ alb=uHairC*(0.92+0.5*hn); m=8.0; emi=vec3(0.0); nln=h; n=normalize(normalize(uCam-wp)+vec3(0.0,0.35,0.0)+0.35*n); }   // ровная линия роста волос
+  } else if(m==2.0){ float K=uBS; float y0=uNeckY-0.02*K; bool cl=uColl.y>0.0 && length(rp-vec3(0.0,uColl.x,0.0))<uColl.y;
     float fold=texture(uNoise,vec2(rp.x*2.2/K+rp.z*1.4/K,rp.y*0.55/K)).r; alb*=0.86+0.30*smoothstep(0.42,0.58,fold); 
     if(abs(rp.x)<0.21*K){ float lx=rp.x-mix(-0.02*K,0.13*K,clamp((y0-rp.y)/(y0-uWaist),0.0,1.0)); float fr=step(0.02*K,rp.z); float bnd=smoothstep(0.019*K,0.016*K,abs(lx))*fr*step(uWaist,rp.y); float sk=rp.y<uWaist?smoothstep(0.013*K,0.010*K,abs(rp.x-0.13*K))*fr:0.0; float hm=smoothstep(uHem+0.012*K,uHem+0.004*K,rp.y); alb=mix(alb,uTrimC,max(bnd,sk)); 
       float hb=smoothstep(uHem-0.045*K,uHem-0.050*K,rp.y); alb=mix(alb,uTrimC,hb); ao*=mix(0.70,1.0,smoothstep(uWaist-0.10*K,uWaist-0.04*K,rp.y)*0.0+1.0); }
+    if(cl){ alb=uTrimC; m=6.0; nln=vec3(rp.x,0.25*uBS,rp.z); n=normalize(normalize(uCam-wp)+vec3(0.0,0.35,0.0)+0.35*n); }
+  } else if(m==6.0 && uColl.y>0.0 && length(rp-vec3(0.0,uColl.x,0.0))<uColl.y*1.25){ alb=uTrimC; nln=vec3(rp.x,0.25*uBS,rp.z); n=normalize(normalize(uCam-wp)+vec3(0.0,0.35,0.0)+0.35*n);
+  } else if(m==8.0 && rp.y>uHead.y-0.75*uHead.w){ vec3 h=(rp-uHead.xyz)/uHead.w; float hn=texture(uNoise,vec2(atan(h.x,h.y+0.3)*0.9,0.3)).r-0.5; alb=uHairC*(0.95+0.5*hn); nln=h; if(length((h-vec3(0.0,-0.22,0.62))/vec3(0.60,0.72,0.72))<1.16 && h.y>-0.35) n=normalize(normalize(uCam-wp)+vec3(0.0,0.35,0.0)+0.35*n);
   } else if(m==3.0){ alb*=0.82+0.36*step(0.5,fract(rp.y*60.0/uBS+rp.x*4.0)); }
 """
 

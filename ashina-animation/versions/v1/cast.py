@@ -23,7 +23,7 @@ SONS = [
     dict(H=1.72, build=.94, coat=(.34, .33, .28), trim=(.18, .16, .13), style='top', stache=.22, belt=(.30, .20, .10), seed=22),
     dict(H=1.78, build=1.00, coat=(.18, .22, .17), trim=(.42, .33, .18), style='braids', beard=.10, belt=(.34, .24, .12), seed=23),
     dict(H=1.69, build=1.10, sh=1.06, coat=(.38, .18, .11), trim=(.20, .11, .08), style='short', beard=.24, stache=.18, belt=(.16, .13, .11), seed=24),
-    dict(H=1.82, build=.93, coat=(.24, .23, .27), trim=(.45, .43, .42), style='wild', belt=(.42, .32, .16), collar=True, furc=(.30, .27, .26), seed=25),
+    dict(H=1.82, build=.93, coat=(.24, .23, .27), trim=(.45, .43, .42), style='wild', bangs=False, belt=(.42, .32, .16), collar=True, furc=(.30, .27, .26), seed=25),
     dict(H=1.75, build=1.04, coat=(.40, .31, .18), trim=(.24, .16, .10), style='braids', hat='band', belt=(.18, .22, .30), stache=.3, seed=26),
     dict(H=1.66, build=.98, coat=(.22, .15, .12), trim=(.36, .24, .14), style='short', hat='fur', belt=(.38, .28, .14), hatc=(.24, .15, .10), seed=27),
     dict(H=1.80, build=1.08, sh=1.05, coat=(.28, .28, .30), trim=(.14, .13, .14), style='top', beard=.30, stache=.28, belt=(.30, .10, .07), seed=28),

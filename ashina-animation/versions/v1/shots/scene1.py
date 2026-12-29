@@ -121,11 +121,11 @@ class S108(Camp):
     id = '108'; dur = 7.; ruined = True; LOOK = {**COLD, 'sun': (.5, .5, -.6), 'dof': (.62, .06, 15, 2.5), 'grain': .02}
     def setup(s):
         s.ash = lambda x, z, y, n, d: camp_data(x, z, y, n, np.concatenate([d[..., :2], np.full(d[..., 2:3].shape, .9), d[..., 3:]], -1)); s.terrain(s.LOOK['sun'], (0, 11), data_fn=s.ash, near_r=200); s.sky = clouds(s.R, 12, .75, 'storm', s.LOOK['sun']); y = s.h(.0, 11); s.y = y
-        s.toy = s.prop(horse_toy(), [(0, y+.013, 11, .5, 1.1)], var=0.); s.toy.M = np.eye(4); a = trs((0, y+.013, 11))@trs(R=rz(1.42)@ry(.0))@trs((0, -y-.013, -11)); s.toy.M = a; r = np.random.default_rng(4); s.prop(rock(5, (.13, .12, .12)), [(x, s.h(x, z)-.004, z, a_, q) for x, z, a_, q in zip(r.normal(0, .35, 40), 11+r.normal(0, .35, 40)-.05, r.random(40)*6, .004+.014*r.random(40)**2)]); m = MeshB(); [m.tube([(-.05, 0, -.5), (.02, 0, .5)], .025, (.07, .06, .06), 7)]; s.prop(m, [(-.38, y+.03, 10.6, .5, 1), (.55, y+.03, 10.3, -.7, 1.2)]); s.prop(yurt_ruin(2), [s.on(-4.5, 1.5, .3)])
+        s.toy = s.prop(horse_toy(), [(0, y+.013, 11, 1.25, 1.1)], var=0.); s.toy.M = trs((-.012, y-.006, 11.02))@trs(R=rz(-.34)@rx(.16))@trs((0, -y-.013, -11)); r = np.random.default_rng(4); s.prop(rock(5, (.13, .12, .12)), [(x, s.h(x, z)-.004, z, a_, q) for x, z, a_, q in zip(r.normal(0, .35, 40), 11+r.normal(0, .35, 40)-.05, r.random(40)*6, .004+.014*r.random(40)**2)]); m = MeshB(); [m.tube([(-.05, 0, -.5), (.02, 0, .5)], .025, (.07, .06, .06), 7)]; s.prop(m, [(-.38, y+.03, 10.6, .5, 1), (.55, y+.03, 10.3, -.7, 1.2)]); s.prop(yurt_ruin(2), [s.on(-4.5, 1.5, .3)])
     def update(s, t):
         s.parts = []; s.part(Particles.snow(t, (0, s.y+.4, 11.6), (0, 0, -1), 700, 3.2, (.18, .05), .0045, (.36, .35, .35), 5, .16, .85)); e = 1-smooth(.5, 4.5, t)
         if e > .01: s.part(Particles.sparks(t, (-.1, s.y, 10.75), 26, 1.5, .5, .7, .0035, (2.2*e, .8*e, .2*e)))
     def look(s, t): e = 1-smooth(.2, 4.5, t); return {**s.LOOK, 'pl': [((-.5, s.y+.35, 10.4), .7, tuple(np.array((2.2, .75, .2))*e*flick(t)))], 'exp': lerp(.62, .95, smooth(0, 5, t))}
-    def cam(s, t): return cam_path(t, s.dur, ((.20, s.y+.17, 11.60), (0, s.y+.045, 11.0)), ((.10, s.y+.25, 11.70), (0, s.y+.05, 11.0)), (34, 32), near=.03)
+    def cam(s, t): return cam_path(t, s.dur, ((.13, s.y+.125, 11.50), (.015, s.y+.066, 11.0)), ((.05, s.y+.20, 11.62), (.005, s.y+.072, 11.0)), (31, 30), near=.03)
     def shadow(s, t): return (0, .1, 11), .8
 SHOTS = [S101, S102, S103, S104, S105, S106, S107, S108]

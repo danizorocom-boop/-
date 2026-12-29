@@ -11,7 +11,7 @@ class S601(Peak):
     def look(s, t): return {**s.LOOK, 'fade': 1-smooth(.1, 2.4, t)*(1-smooth(7.2, 8.4, t))}
     def frame(s, t):
         a = Peak.frame(s, t); h, w = a.shape[:2]; o = 1-smooth(7.0, 8.1, t)
-        if t > .8: a = over(a, line(w, h, 'ASHINA', .335, .215, 'NotoSerifDisplay-Regular', .20, smooth(.9, 3.0, t), .035*t/8), GOLDT, o, .30, .3)
+        if t > .8: a = over(a, line(w, h, 'ASHINA', .335, .215, 'NotoSerifDisplay-Regular', .20, 1., .035*t/8), GOLDT, o*smooth(.9, 2.9, t), .30, .3)
         if t > 2.2: a = over(a, line(w, h, 'THE BIRTH OF A LEGEND', .475, .040, 'NotoSerifDisplay-Regular', .34, smooth(2.3, 3.9, t), .03*t/8), CREAM, o, .15, .4)
         if t > 3.2: a = over(a, line(w, h, 'АШИНА: РОЖДЕНИЕ ЛЕГЕНДЫ', .545, .026, 'NotoSerifDisplay-Regular', .34, smooth(3.4, 4.8, t), .03*t/8), CREAM, o*.85, .1, .4)
         return a
