@@ -18,7 +18,7 @@ def render(T):
     from scipy.signal import resample_poly
     ne = load(f'{A}/horse_neigh.ogg', ch=1); w.add(lp(resample_poly(ne, 11, 10), 2600), t('P3', .9), .16, .5); w.add(lp(resample_poly(ne, 7, 6), 2200), t('P5', .7), .13, -.6); r = np.random.default_rng(3); [w.add(herdbell(.25+.4*r.random(), 1250+420*r.random(), k), t('P3', .8+r.random()*12), .8, r.random()*1.6-.8) for k in range(16)]
     bed(fire(16, 11, .9), t('P4', .5), .62, 2.2, 2.2); bed(fire(13, 12, .6), t('P5', 1.), .16, 2, 3); bed(cloth(13, 1.4, 5), t('P5', 1.5), .35, 2, 3)
-    g = t('P6', 2.6)+4.74; bed(fire(5.6, 13, .5), t('P6', 2.2), .30, 1.5, .5); d = 2.6; b.add((np.stack([bp(noise(d, 90+c), 1800, 9000) for c in (0, 1)], -1)*env(tt(d), [(0, 0), (.05, .16), (.5, .07), (d, 0)])[:, None]).astype('f4'), g+.1, .9)   # очаг погас
+    g = T.word('p6', 'Тогда'); bed(fire(5.6, 13, .5), t('P6', 2.2), .30, 1.5, .5); d = 2.6; b.add((np.stack([bp(noise(d, 90+c), 1800, 9000) for c in (0, 1)], -1)*env(tt(d), [(0, 0), (.05, .16), (.5, .07), (d, 0)])[:, None]).astype('f4'), g+.1, .9)   # очаг погас
     w.add(lp(clang(.6, 17), 3800), g+3.55, .13, .4); w.add(lp(clang(.5, 19), 3200), g+4.25, .08, -.5)
     ho = hp(load(f'{A}/wolf_howls.ogg'), 180); one = lp(fade(ho[N(13.12):N(19.3)], .2, .8), 1700); two = lp(fade(ho[N(19.72):N(25.1)], .12, .9), 2400); w.add(reverb(one, 4.2, .9, .25, seed=21, size=1.8), t('P7', .2), .34, 0); w.add(reverb(lp(resample_poly(one, 21, 20, axis=0), 1500), 4.4, .95, .15, seed=23, size=2.), t('P7', 14.6), .26); w.add(reverb(two, 4.6, .8, .5, seed=25, size=2.), t('P9', 7.9), .42)
     x = b.x+reverb(w.x, 2.6, .22, 1., seed=31)[:len(b.x)]; return hp(x, 30)
