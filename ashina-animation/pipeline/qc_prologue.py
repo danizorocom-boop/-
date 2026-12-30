@@ -33,8 +33,10 @@ def main():
     q = f'{ROOT}/renders/qc/asr_prologue.json'
     if os.path.exists(q): j = json.load(open(q)); ck('Независимое распознавание речи из готового файла', j['ratio'] >= .97, f"{j['recognised']} из {j['words']} слов")
     z = pcm(f, T.dur-2, 6); L = [20*np.log10(np.sqrt((z[i:i+12000]**2).mean())+1e-9) for i in range(0, len(z)-12000, 12000)]; ck('Стык: звук не обрывается', min(L) > -50 and max(np.abs(np.diff(L))) < 14, f'уровень по 0,25 с вокруг стыка: от {min(L):.0f} до {max(L):.0f} дБ')
-    o = []; al = []
-    for t in (3, 40, 90, 150, 210, 262): u, y = frames(f, T.dur+t, 1)[0], frames(ref, t, 1)[0]; o.append(round(float(np.abs(u-y).mean()), 2)); x1, x2 = pcm(f, T.dur+t, 1), pcm(ref, t, 1); n = min(len(x1), len(x2)); al.append(round(float(np.corrcoef(x1[:n], x2[:n])[0, 1]), 3))
-    ck('Фильм после пролога не изменён', max(o) < 2 and min(al[1:]) > .98, f'отличие кадров из 255: {o}; совпадение звука: {al} (первая проба — под хвостом ветра пролога)')
+    mas = f'{ROOT}/renders/tmp/ASHINA_{F.version}_master.mkv'; mas = mas if os.path.exists(mas) else ref; o = []; al = []; sh = []; gap = lambda x, y: float(np.abs(x-y).mean())
+    for t in (3, 40, 90, 150, 210, 262):        # эталон — мастер фильма до сжатия: иначе сравнивались бы ошибки двух разных сжатий
+        k = t*fps; m = frames(mas, (k-1.5)/fps, 3); u = frames(f, T.dur+t, 1)[0]; y = frames(ref, t, 1)[0]; e = [gap(u, q) for q in m]; o.append((round(e[1], 2), round(gap(y, m[1]), 2))); (sh.append(int(np.argmin(e))-1) if gap(m[0], m[1]) > 1 and gap(m[1], m[2]) > 1 else None)
+        x1, x2 = pcm(f, T.dur+t, 1), pcm(ref, t, 1); n = min(len(x1), len(x2)); al.append(round(float(np.corrcoef(x1[:n], x2[:n])[0, 1]), 3))
+    ck('Фильм после пролога: ни один кадр не сдвинут', len(sh) >= 2 and not any(sh), f'сдвиг в кадрах на движущихся местах: {sh}'); ck('Фильм после пролога: картинка и звук те же', max(a_-b for a_, b in o) < .6 and max(a_ for a_, _ in o) < 4 and min(al[1:]) > .98, f'отличие от мастера из 255 (этот файл, отдельный фильм): {o}; совпадение звука: {al} (первая проба — под хвостом ветра пролога)')
     n = sum(not r_[1] for r_ in R); os.makedirs(f'{ROOT}/renders/qc', exist_ok=True); open(f'{ROOT}/renders/qc/prologue.md', 'w').write(f'# QC пролога: {os.path.basename(f)}\n\n| Проверка | Итог | Значение |\n|---|---|---|\n'+''.join(f"| {a_} | {'пройдено' if b else '**НЕ ПРОЙДЕНО**'} | {c} |\n" for a_, b, c in R)); print('ИТОГ:', 'всё пройдено' if not n else f'не пройдено: {n}'); sys.exit(bool(n))
 if __name__ == '__main__': main()
