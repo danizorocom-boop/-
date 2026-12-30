@@ -4,14 +4,14 @@
 
 | | |
 |---|---|
-| **Фильм с прологом** | `renders/ASHINA_v1_prologue_1080p.mp4` — 6:28: пролог «Легенда о волчице» (2:00) и сразу за ним фильм |
+| **Фильм с прологом** | `renders/ASHINA_v1_prologue_1080p.mp4` — 6:30: пролог «Легенда о волчице» (2:02) и сразу за ним фильм, одна рассказчица |
 | Только фильм | `renders/ASHINA_v1_1080p.mp4` — 4:28, 1920×1080, 24 к/с, русский закадровый голос (рассказчица Сара) |
-| Только пролог | `renders/PROLOGUE_1080p.mp4`; сценарий, тайминг и музыка — [`versions/v1_prologue/PROLOGUE.md`](versions/v1_prologue/PROLOGUE.md) |
+| Только пролог | `renders/PROLOGUE_1080p.mp4`; все картины на одном листе — [`storyboard.jpg`](versions/v1_prologue/storyboard.jpg), по отдельности — `versions/v1_prologue/images/`; сценарий, тайминг и музыка — [`versions/v1_prologue/PROLOGUE.md`](versions/v1_prologue/PROLOGUE.md) |
 | Сценарий | [`story/script.md`](story/script.md) |
 | Shot list и раскадровка | [`versions/v1/SHOTLIST.md`](versions/v1/SHOTLIST.md), `versions/v1/storyboard/` |
 | Персонажи и места | `versions/v1/characters/`, `versions/v1/environments/` |
 | Промпты для AI-видео | `versions/v1/prompts/shots/<кадр>.md` — 36 разных, по 13 полей |
-| Отчёт о качестве | `renders/qc/report.md` |
+| Отчёты о качестве | фильм — `renders/qc/report.md`, пролог и стык — `renders/qc/prologue.md` |
 | Авторство и лицензии | [`CREDITS.md`](CREDITS.md) |
 
 > Это художественная адаптация одной из версий предания, а не доказанная история. Что взято из хроник и что придумано, написано в конце сценария.
