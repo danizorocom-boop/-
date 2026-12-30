@@ -1,4 +1,5 @@
 """ТРУППА V1 — единственный источник дизайна персонажей. Любой кадр берёт героя отсюда, поэтому внешность не меняется."""
+import numpy as np
 from engine.stage import Human, Quadruped
 SKIN, DARK = (.60, .385, .265), (.065, .050, .045); RED = (.50, .065, .045)
 CAST = dict(
@@ -39,6 +40,7 @@ def get(R, name, lod=0):
         if name == 'wolf': _c[k] = Quadruped(R, 'wolf', **({} if not lod else dict(res=.014, ntuft=9000)))
         elif name == 'wolf:close': _c[k] = Quadruped(R, 'wolf', ntuft=170000)
         elif name.startswith('horse:'): _c[k] = Quadruped(R, 'horse', coat=name[6:], **({} if not lod else dict(res=.030, ntuft=420)))
+        elif name.startswith('tot'): i = int(name[3:]); q = SONS[i]; _c[k] = Human(R, H=.74+.03*np.sin(i*2.3), legs=.80, head=.090, build=1.12, coat=tuple(np.array(q['coat'])*1.15+.03), trim=q['trim'], belt=q['belt'], skin=(.64, .42, .29), hair=q.get('hair', DARK), style='short', hem=.56, seed=q['seed'])   # те же сыновья малышами: цвет рубахи — цвет будущего кафтана
         elif name.startswith('son'): _c[k] = Human(R, **SONS[int(name[3:])], **({} if not lod else dict(res=.017)))
         else: _c[k] = Human(R, **CAST[name], **({} if not lod else dict(res=.017)))
     return _c[k]

@@ -32,7 +32,7 @@ class Human:
         cx = R.ctx; p = R.prog('human', S.CHAR_VS, S.swap(S.CHAR_FS, ('floor(col.w+0.5)', 'floor(mat_+0.5)'), ('oa=vec4(n,uId+m)', 'oa=vec4(dot(nln,nln)>0.0?normalize(nln):n,uId+m)'), ('//FACE//', FACE), ('//SURF//', SURF))); sp = R.prog('shch', S.SH_CHAR_VS, S.SH_FS); s.p, s.sp = p, sp
         vb = cx.buffer(np.concatenate([v, n, col, mat[:, None], d['bi'], d['bw']], 1).astype('f4').tobytes()); ib = cx.buffer(d['f'].tobytes())
         s.va = cx.vertex_array(p, [(vb, '3f 3f 4f 4f 4f', 'in_pos', 'in_nrm', 'in_col', 'in_bi', 'in_bw')], ib); s.vs = cx.vertex_array(sp, [(vb, '3f 12x 16x 4f 4f', 'in_pos', 'in_bi', 'in_bw')], ib)
-        o = int(d['n0']); s.tufts(v[:o], n[:o], g[:o], d); s.fu = dict(uHead=(*hc, hs), uBS=k, uHem=c['hem']*c['legs']*k, uWaist=j['spine'][1], uNeckY=j['neck'][1], uTrimC=c['trim'], uVest=float(c['vest']), uOld=c['eye'], uBeard=(abs(c['beard']), c['stache'], 0.), uColl=(1.395*k, 0. if c['collar'] else .078*k*b+.012*k))
+        o = int(d['n0']); s.cpu = (v[:o], d['bi'][:o].astype(int), d['bw'][:o]); s.tufts(v[:o], n[:o], g[:o], d); s.fu = dict(uHead=(*hc, hs), uBS=k, uHem=c['hem']*c['legs']*k, uWaist=j['spine'][1], uNeckY=j['neck'][1], uTrimC=c['trim'], uVest=float(c['vest']), uOld=c['eye'], uBeard=(abs(c['beard']), c['stache'], 0.), uColl=(1.395*k, 0. if c['collar'] else .078*k*b+.012*k))
     def wm(s, v, g, m):
         W = np.ones((len(v), len(m.bones)), 'f4')
         for b, i in m.ix.items():
@@ -89,6 +89,9 @@ class Human:
         if out:
             a = np.concatenate(out).astype('f4'); s.nt = len(a); tp = R.prog('tuft', S.TUFT_VS, S.TUFT_FS); s.tp = tp
             s.vt = R.ctx.vertex_array(tp, [(R.ctx.buffer(np.array([-1, 0, 1, 0, -1, .5, 1, .5, 0, 1], 'f4')), '2f', 'in_v'), (R.ctx.buffer(a.tobytes()), '3f 3f 3f 4f 3f 4f 4f/i', 'i_pos', 'i_nrm', 'i_dir', 'i_par', 'i_col', 'i_bi', 'i_bw')])
+    def points(s, B):
+        """Вершины тела в позе B (мировые координаты) — чтобы укрыть спящего тканью или шкурой."""
+        v, bi, bw = s.cpu; h = np.concatenate([v, np.ones((len(v), 1))], 1); return np.einsum('vk,vkij,vj->vi', bw, np.asarray(B)[bi], h)[:, :3]
     def shadow(s, B): s.R.setu(s.sp, uB=B, uShVP=s.R.U['uShVP']); s.vs.render(mgl.TRIANGLES)
     def draw(s, B, idn=2, eye=(1., 0., 0., 1.), brow=(0., 0., 1.), mouth=(0., 0., 1.), **kw):
         """eye: открытость, взгляд x, y, размер; brow: наклон, высота, толщина; mouth: улыбка, открытость, ширина"""

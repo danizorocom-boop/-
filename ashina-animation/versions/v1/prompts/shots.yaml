@@ -263,17 +263,17 @@
   mood: Mystery, arrival
   link: Dissolve from the snow of 305
 '402':
-  subject: Ten newborn sons asleep in one fur nest by the fire, sheltered by the she-wolf's body
-  who: [wolf]
-  extra: Ten sleeping infants under one large shared fur blanket, only small calm faces and dark hair visible, slightly different faces
-  env: Cave floor with furs and stones, a small fire, rough warm rock walls
-  light: Low firelight from one side, deep brown shadows
-  angle: Medium close, slightly from above, 42 mm
-  move: Slow glide along the nest
-  action: The she-wolf lies curled around them, lowers her muzzle to the nearest child; one infant moves in sleep
-  anim: Extremely calm; fire flicker is soft; breathing lifts the fur blanket
-  comp: Her body makes a protective half circle, the row of heads follows its curve
-  mood: Myth told with respect and tenderness, never comic, no anatomical detail
+  subject: Ten small sons asleep against the warm side of the she-wolf by a night fire, their father sitting behind her
+  who: [wolf, man]
+  extra: Ten sleeping toddlers about two years old, fully clothed in small felt shirts, six leaning against the wolf's flank under one large fur blanket pulled up to their chests, four curled up in front under two smaller furs; each shirt has the colour of the caftan he will wear as a grown man, the youngest wears BLUE and sleeps closest to her muzzle
+  env: Cave floor with furs and stones, a fire just outside the left edge of frame, the dark cave mouth and blue night behind
+  light: Warm low firelight from the left against cold dim moonlight behind, deep brown shadows
+  angle: Medium wide, slightly from above, 40 mm
+  move: Slow push in, one calm glide
+  action: The she-wolf lies curled behind them and turns her head over the children; the father lays his palm on her back; the children only breathe
+  anim: Extremely calm; fire flicker is soft; breathing lifts the fur blankets
+  comp: Triangle of father, wolf and children; the wolf's head closes the group on the right
+  mood: Myth told with respect and tenderness, never comic
   link: The fire stays the only light through scene four
 '403':
   subject: Shadows on a cave wall tell how the ten children grow into men

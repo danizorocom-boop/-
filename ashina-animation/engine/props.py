@@ -173,8 +173,8 @@ def bundle(seed=0, body=True):
     v = np.concatenate([H.v[i]@np.eye(3) for i in range(len(H.v))]); 
     for i in range(len(H.v)): m.v.append((np.asarray(H.v[i])@Rf.T+o)); m.n.append(np.asarray(H.n[i])@Rf.T); m.c.append(H.c[i]); m.f.append(np.asarray(H.f[i])+m.k-0); 
     m.k += H.k; return m
-def nest(col=(.30, .235, .175), n=10, dx=.178):
-    """Десять спящих младенцев под одной шкурой: головы к +Z, в ряд по дуге; под мехом — десять холмиков."""
+def nest(col=(.30, .235, .175), n=10, dx=.178, heads=True):
+    """Шкура-одеяло на n спящих: головы к +Z, в ряд по дуге; под мехом — n холмиков. heads=False — только одеяло (под ним лежат персонажи)."""
     m = MeshB(); r = np.random.default_rng(12); X0 = (np.arange(n)-(n-1)/2)*dx+r.normal(0, .012, n); arc = lambda x: -.13*(x/(n*dx/2))**2; dz = r.normal(0, .022, n); W = n*dx/2+.20; k, l = 230, 90
     U, V = np.meshgrid(np.linspace(-1, 1, k), np.linspace(0, 1, l), indexing='ij'); X = U*W; rag = .035*fbm(X*9, V*0+3, 3, seed=4); hem = .05*fbm(X*4+9, V*0, 3, seed=6); L = .60+.10*fbm(X*1.6, V*0+7, 3, seed=9); Z = arc(X)+.145+rag*(V < .02)-(L+hem)*V
     b = sum(np.exp(-((X-x-.10*V*np.sin(i*2.1))/(.082+.03*V))**2)*(.80+.2*np.sin(i*2.6)) for i, x in enumerate(X0)); prof = sstep(0, .10, V)*.35+.65*sstep(0, .3, V); prof = prof*(1-.80*sstep(.50, .98, V)); edge = sstep(1., .86, np.abs(U)); Y = .020+edge*(.075+.062*np.clip(b, 0, 1.15))*prof*(1+.10*fbm(X*7, Z*7, 3, seed=2))+edge*.016*fbm(X*16, Z*5, 3, seed=8); Y *= sstep(1.0, .93, V)*.9+.1
@@ -182,7 +182,7 @@ def nest(col=(.30, .235, .175), n=10, dx=.178):
     if np.cross(P[f[:, 1]]-P[f[:, 0]], P[f[:, 2]]-P[f[:, 0]])[:, 1].mean() < 0: f = f[:, ::-1]
     m.add(P, f, c)
     xs = np.linspace(-W*.97, W*.97, 60); m.tube([(x, .055+.012*np.sin(x*17), arc(x)+.285+.015*np.sin(x*23)) for x in xs], [.074*(1+.16*np.sin(x*31)+.10*np.sin(x*53))*min(1, (W-abs(x))/.12+.25) for x in xs], (.20, .165, .135), 14)
-    for i, x in enumerate(X0):
+    for i, x in enumerate(X0 if heads else []):
         a, f_ = bundle(i, False).arrays(); p, nr, cc = a[:, :3], a[:, 3:6], a[:, 6:9]; o = np.array([0, .150, .215]); w, rl = r.normal(0, .24), r.normal(0, .42); R_ = ry(w)[:3, :3]@rz(rl)[:3, :3]; k_ = .97+.05*np.sin(i*4.1); m.add((p-o)@R_.T*k_+[x, .096, arc(x)+.185+dz[i]], f_, cc, nr@R_.T)
     return m
 
