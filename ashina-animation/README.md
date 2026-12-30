@@ -29,7 +29,7 @@ python -m pipeline.build --version v1_prologue     # озвучка (если е
 python -m pipeline.prologue --still 45,104         # быстрый просмотр кадров
 python -m adapters.illustration --id P4 --seed 3   # переписать одну картину локальной моделью
 ```
-- **Поменять картину:** промпт в `versions/v1_prologue/prompts/<id>.md`, готовый PNG (16:9) положить в `versions/v1_prologue/images/<id>.png`. Переход сам подстроится под новую картину.
+- **Поменять картину:** промпт в `versions/v1_prologue/prompts/<id>.md`, готовый PNG (16:9) положить в `versions/v1_prologue/images/<id>.png`. Переход сам подстроится под новую картину. Как написаны нынешние картины (зёрна, правки) — `versions/v1_prologue/prompts/recipe.yaml`. Если меняете P8, пересчитайте тень над волчицей: `python -m pipeline.prologue_veil --at <центр x,y> --size <ширина,высота>`.
 - **Поменять хронометраж:** `versions/v1_prologue/timeline.yaml`; музыка и голос привязаны к нему.
 - **Поменять текст:** `story/prologue.yaml`, затем `python -m pipeline.voice --version v1_prologue --force` (тратит лимит ElevenLabs).
 
