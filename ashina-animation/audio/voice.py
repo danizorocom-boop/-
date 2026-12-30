@@ -1,9 +1,9 @@
 """Дикторская дорожка: разрез по паузам, лёгкое замедление (varispeed: −1 полутон), тёплая обработка, дыхание зала."""
-import json, os, numpy as np
+import json, os, re, numpy as np
 from .dsp import *
 from pipeline.render import ROOT
-def parts(x, n):
-    """Делит реплику на n фраз по самым длинным паузам."""
+def parts(x, n, at=None):
+    """Делит реплику на n фраз: по паузам у концов предложений (at — ожидаемые секунды), а без них — по самым длинным паузам."""
     k = N(.01); e = np.sqrt(np.add.reduceat(x**2, np.arange(0, len(x), k))/k); q = e < max(e.max()*.03, 1e-4); runs = []; i = 0
     while i < len(q):
         if q[i]:
@@ -12,7 +12,15 @@ def parts(x, n):
             if i > 3 and j < len(q)-3: runs.append((j-i, i, j))
             i = j
         else: i += 1
+    if at and len(runs) >= n-1: return np.split(x, sorted((min(runs, key=lambda r: abs((r[1]+r[2])/2*k/SR-q)))[1]*k+(min(runs, key=lambda r: abs((r[1]+r[2])/2*k/SR-q))[0]*k)//2 for q in at))
     cut = sorted((a+b)//2*k for _, a, b in sorted(runs, reverse=True)[:n-1]); return np.split(x, cut)
+def ends(T, text, n):
+    """Где внутри реплики кончаются предложения, с — по таймкодам записи."""
+    S = re.split(r'(?<=[.!?…])\s+', text); p = f'{ROOT}/assets/voice/{T.voice}/narration_alignment.json'
+    if n < 2 or len(S) != n or not os.path.exists(p): return None
+    a = json.load(open(p))['alignment']; c = ''.join(a['characters']); i = c.index(text); st_, en = a['character_start_times_seconds'], a['character_end_times_seconds']; o, j = [], i
+    for q in S[:-1]: j = c.index(q, j)+len(q); o.append((en[j-2]+st_[j+1])/2-st_[i]+.03)
+    return o
 def trim(x):
     e = np.abs(x) > np.abs(x).max()*.012; i = np.flatnonzero(e); return x[max(0, i[0]-N(.03)):i[-1]+N(.12)]
 def cues(T):
@@ -23,7 +31,7 @@ def cues(T):
     cache, o = {}, []
     for c in T.narration():
         i = c['line']
-        if i not in cache: x = load(f'{ROOT}/assets/voice/{T.voice}/{L[i]["file"]}', ch=1); cache[i] = parts(x, npart.get(i, 1))
+        if i not in cache: x = load(f'{ROOT}/assets/voice/{T.voice}/{L[i]["file"]}', ch=1); cache[i] = parts(x, npart.get(i, 1), ends(T, L[i]['text'], npart.get(i, 1)))
         x = trim(cache[i][c['part'] or 0]); from scipy.signal import resample_poly; y = resample_poly(x, int(1000*T.slow), 1000).astype('f4'); o.append((c['t'], y, i+('' if c['part'] is None else 'abc'[c['part']]), len(y)/SR))
     return o
 def render(T):

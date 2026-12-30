@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Фильм с прологом** | `renders/ASHINA_v1_prologue_1080p.mp4` — 6:28: пролог «Легенда о волчице» (2:00) и сразу за ним фильм |
-| Только фильм | `renders/ASHINA_v1_1080p.mp4` — 4:28, 1920×1080, 24 к/с, русский закадровый голос |
+| Только фильм | `renders/ASHINA_v1_1080p.mp4` — 4:28, 1920×1080, 24 к/с, русский закадровый голос (рассказчица Сара) |
 | Только пролог | `renders/PROLOGUE_1080p.mp4`; сценарий, тайминг и музыка — [`versions/v1_prologue/PROLOGUE.md`](versions/v1_prologue/PROLOGUE.md) |
 | Сценарий | [`story/script.md`](story/script.md) |
 | Shot list и раскадровка | [`versions/v1/SHOTLIST.md`](versions/v1/SHOTLIST.md), `versions/v1/storyboard/` |
@@ -33,6 +33,19 @@ python -m adapters.illustration --id P4 --seed 3   # переписать одн
 - **Поменять хронометраж:** `versions/v1_prologue/timeline.yaml`; музыка и голос привязаны к нему.
 - **Поменять текст:** `story/prologue.yaml`, затем `python -m pipeline.voice --version v1_prologue --force` (тратит лимит ElevenLabs).
 
+## Голос рассказчика
+И пролог, и фильм читает одна рассказчица, Сара. Другие записи лежат рядом; голос выбирает строка `voice:` в монтажном листе версии.
+
+| Запись | Папка в `assets/voice/` |
+|---|---|
+| Пролог: Сара (стоит), Лили, Матильда, мужской голос | `v1_prologue_sarah`, `v1_prologue_lily`, `v1_prologue_matilda`, `v1_prologue` |
+| Фильм: Сара (стоит), мужской голос | `v1_sarah`, `v1` |
+
+После смены голоса картинку пересчитывать не нужно:
+```bash
+python -m audio.mix --version v1 && python -m pipeline.edit --audio     # новый звук в готовый фильм
+```
+
 ## Команды
 ```bash
 pip install -r requirements.txt
@@ -55,7 +68,7 @@ python -m pipeline.render --shot 203 --still 2,6 --w 960 --h 540   # быстр�
 | 6. Ключевые кадры и анимация | `versions/v1/shots/scene*.py`, `engine/` |
 | 7. Промпты | `versions/v1/prompts/` (`pipeline.prompts`) |
 | 8. Генерация видео | `adapters/video.py` (платно) или `pipeline.farm` (локально) |
-| 9. Озвучка | `adapters/voice.py`, `pipeline.voice` → `assets/voice/v1/` |
+| 9. Озвучка | `adapters/voice.py`, `pipeline.voice` → `assets/voice/v1_sarah/` (рассказчица), `assets/voice/v1/` (первая, мужская запись) |
 | 10. Музыка | `audio/score.py`, `audio/instruments.py` |
 | 11. Звуковой дизайн | `audio/sfx.py`, шаги берутся из анимации (`pipeline.motion`) |
 | 12. Монтаж | `pipeline/edit.py` |
@@ -78,7 +91,7 @@ python -m pipeline.render --shot 203 --still 2,6 --w 960 --h 540   # быстр�
 
 1. Создать `versions/v2/` со своими `timeline.yaml`, `shots/`, `cast.py`, `looks.py`, `prompts/`, `mix.yaml`.
 2. Если картинка целиком из генератора — хватит `timeline.yaml`, `prompts/`, `mix.yaml`, короткого класса с длительностью на каждый кадр и клипов в `assets/clips/v2/`.
-3. Голос: скопировать `assets/voice/v1` или записать новый: `python -m pipeline.voice --version v2`.
+3. Голос: скопировать `assets/voice/v1_sarah` или записать новый: `python -m pipeline.voice --version v2`.
 4. `python -m pipeline.build --version v2`. V1 при этом не меняется.
 
 V2 не начата — это сделано намеренно.

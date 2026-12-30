@@ -11,7 +11,7 @@ target: [115, 125]
 # in: dissolve:<секунды наплыва>. matte — чем открывается картина: mist (сначала светлое, как из тумана), ember (от огня к темноте),
 # ink (сначала тени, как тушь по сырому), frost (холодом от краёв), night (через полную темноту).
 # veil: картина целиком видна не сразу — тень с области снимается между двумя словами рассказчика.
-# voice: папка записи в assets/voice, голос ElevenLabs и замедление в полутонах. Готовы: v1_prologue_sarah, v1_prologue_lily, v1_prologue_matilda (женские, -0.5) и v1_prologue (мужской, как в фильме, -1).
+# voice: папка записи в assets/voice, голос ElevenLabs и замедление в полутонах. Готовы: v1_prologue_sarah, v1_prologue_lily, v1_prologue_matilda (женские, -0.5) и v1_prologue (мужской, -1).
 shots:
   - {id: P1, scene: "Древний мир", in: cut, dur: 13.2, matte: night, open: 4.2, title: "Земля без края: степь, реки, горы до горизонта"}
   - {id: P2, scene: "Природа", in: 'dissolve:2.6', dur: 15.4, matte: mist, title: "Река из-подо льда, тайга, снега"}
