@@ -4,7 +4,9 @@
 
 | | |
 |---|---|
-| **Готовый фильм** | `renders/ASHINA_v1_1080p.mp4` — 4:28, 1920×1080, 24 к/с, русский закадровый голос |
+| **Фильм с прологом** | `renders/ASHINA_v1_prologue_1080p.mp4` — 6:28: пролог «Легенда о волчице» (2:00) и сразу за ним фильм |
+| Только фильм | `renders/ASHINA_v1_1080p.mp4` — 4:28, 1920×1080, 24 к/с, русский закадровый голос |
+| Только пролог | `renders/PROLOGUE_1080p.mp4`; сценарий, тайминг и музыка — [`versions/v1_prologue/PROLOGUE.md`](versions/v1_prologue/PROLOGUE.md) |
 | Сценарий | [`story/script.md`](story/script.md) |
 | Shot list и раскадровка | [`versions/v1/SHOTLIST.md`](versions/v1/SHOTLIST.md), `versions/v1/storyboard/` |
 | Персонажи и места | `versions/v1/characters/`, `versions/v1/environments/` |
@@ -18,6 +20,18 @@
 Все 36 кадров V1 анимированы собственным 3D-движком проекта (`engine/`). У волчицы, людей и лошадей есть скелет и походка с планировщиком шагов: стопа фиксируется на земле, поэтому лапы не скользят (измерено, см. отчёт). Картинка дорисовывается под анимацию: контур, ступенчатые тени, гуашевый фон.
 
 **AI-видеогенератор в V1 не использован.** Доступный ElevenLabs Flows (Veo, Seedance) отвечает `paid_plan_required`: нужен тариф Pro. Промпты и адаптер готовы, кадры можно заменять по одному.
+
+## Пролог «Легенда о волчице»
+Девять неподвижных иллюстраций под рассказчика; в самих картинах не движется ничего, меняется только свет перехода. Фильм при этом не тронут: пролог живёт отдельно в `versions/v1_prologue/`, а склейка идёт встык с кадром 001.
+
+```bash
+python -m pipeline.build --version v1_prologue     # озвучка (если её нет) → звук → пролог → склейка с фильмом → контроль
+python -m pipeline.prologue --still 45,104         # быстрый просмотр кадров
+python -m adapters.illustration --id P4 --seed 3   # переписать одну картину локальной моделью
+```
+- **Поменять картину:** промпт в `versions/v1_prologue/prompts/<id>.md`, готовый PNG (16:9) положить в `versions/v1_prologue/images/<id>.png`. Переход сам подстроится под новую картину.
+- **Поменять хронометраж:** `versions/v1_prologue/timeline.yaml`; музыка и голос привязаны к нему.
+- **Поменять текст:** `story/prologue.yaml`, затем `python -m pipeline.voice --version v1_prologue --force` (тратит лимит ElevenLabs).
 
 ## Команды
 ```bash

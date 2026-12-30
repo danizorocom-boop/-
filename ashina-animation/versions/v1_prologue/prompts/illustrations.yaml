@@ -1,0 +1,58 @@
+P1:
+  ru: "Пустой древний мир с высоты орлиного полёта. Степь, извилистая река, предгорья и цепь за цепью гор, которые тают у горизонта. Ни дыма, ни тропы, ни человека."
+  shot: "Extreme wide aerial view from a high ridge, eye level of a soaring eagle"
+  subject: "An immense uninhabited ancient land before people. A pale steppe plain rolls out from the foreground cliff, a braided silver river winds across it for many miles, then dark foothills, then range behind range of colossal snow-capped mountains dissolving into haze until the last one can hardly be told from the sky. Wild untouched grassland, every line of the land is soft and natural"
+  comp: "Dark rocky ledge with dry feather grass along the bottom edge, the river leads the eye from lower left to the distant range on the right, the sky takes the upper half with huge slow clouds and slanting bands of light over the plain. The land is completely empty and silent"
+  light: "First light under heavy cloud, cold land and one far strip of pale gold along the horizon"
+P2:
+  ru: "Весна у холодной реки: лёд ещё лежит у берегов, тёмная вода уходит в травы, кедровая тайга поднимается по склонам до снегов."
+  shot: "Wide low view from the river bank, looking up the valley"
+  subject: "A wild mountain valley in early spring. A cold dark river breaks out from under melting shelf ice and broken ice floes and runs over grey boulders into yellow sedge meadows; dense dark green cedar and larch taiga climbs the slopes on both sides up to bare rock and deep snow"
+  comp: "Broken ice and wet boulders in the near foreground, the river as a diagonal into depth, one ancient storm-broken cedar standing alone at right, mist lying between the forest tiers, a stern snow massif closing the valley. No people, no buildings"
+  light: "Overcast morning, soft grey light, a single pale gleam on the water"
+P3:
+  ru: "Кочевье на рассвете. Десяток юрт в широкой долине, дымы, табун у воды, овцы, люди снимают войлок с решётки: дом собирается в дорогу."
+  shot: "Wide view from a low hill above the camp"
+  subject: "A nomad encampment at dawn in a broad steppe valley. About a dozen low domed felt yurts with thin blue smoke, a herd of small horses drinking at a stream, sheep scattered on the slope; in the middle distance a family is taking grey felt covers off the wooden lattice of one yurt and loading a pack camel for the journey"
+  comp: "Two riders seen from behind on the grassy foreground hill at left, small and calm, looking over the camp; yurts scattered in the middle ground, the endless plain and blue mountains beyond, a wide sky"
+  light: "Early golden dawn from the right, long shadows, light mist over the stream"
+  who: people
+P4:
+  ru: "Внутри юрты ночью. У очага старик с двухструнным инструментом, рядом дети, мать с младенцем, старуха прядёт. Свет только от огня."
+  shot: "Interior view inside a yurt, at the eye level of people sitting on the floor"
+  subject: "Night inside a felt yurt. Beside a small open hearth an old Mongolian man with a thin white beard plays a traditional morin khuur, a tall wooden horse-head fiddle with a square box body held upright between his knees and played with a bow, and sings with closed eyes. Three small children sit on the felt floor and listen, their faces lit by the fire; a young mother holds a sleeping baby; an old woman spins grey wool with a hand spindle"
+  comp: "The fire in the centre, a ring of faces around it, everyone sits low on felt rugs, the wooden lattice wall, hanging bridles and woven bands sinking into deep brown shadow; the open smoke hole above shows a few stars"
+  light: "Firelight only, warm ochre on faces and hands, everything else falling into deep umber darkness"
+  who: people
+P5:
+  ru: "Сход разных племён у озера. Пять разных лагерей, люди в разных одеждах и шапках, кони, верблюды; на первом плане скала с древними знаками и рисунками зверей."
+  shot: "High distant panoramic view from a hillside, all people are small in the landscape"
+  subject: "A great seasonal gathering of many different steppe tribes on the shore of one mountain lake. Hundreds of tiny figures move between several separate camps along the water: white felt yurts of the steppe people with herds of horses, dark tents of the mountain people with two-humped camels, conical birch-bark tents of the forest people with reindeer; tall poles with plain black horsetails stand over each camp, thin smoke rises everywhere"
+  comp: "In the near right foreground a big weathered dark boulder covered with ancient pecked petroglyphs: small simple silhouettes of ibex, deer and riders, circles and crosses; beyond it the slope falls to the curved shore full of camps; the calm grey lake and a wall of mountains close the view"
+  light: "Hazy late afternoon, soft ochre sunlight broken by large cloud shadows"
+  who: people
+P6:
+  ru: "Лютая зима. Редкая вереница людей идёт сквозь метель мимо занесённых юрт и погасшего костра; на гребне холма — тёмные всадники с копьями."
+  shot: "Wide view across a snowbound steppe in a blizzard"
+  subject: "A deadly winter on the steppe. A line of exhausted people, women, old men and children wrapped in felt and sheepskin, trudges bent against the wind through deep snow, leading one thin horse with a loaded sledge; a mother covers her child with her coat; they are passing collapsed yurts half buried in snow. In front lies an abandoned hearth that went out long ago: cold black ash and charred sticks covered with fresh snow, dead and dark"
+  comp: "The dead black hearth and a broken wooden yurt lattice stick out of the snow in the near foreground; the bent walking figures in the middle; far on the ridge behind them a row of dark motionless riders with long spears, barely visible through the driven snow. No blood, no fighting"
+  light: "Dim blue-grey winter dusk, no sun, wind-driven snow veils, the only warm note is a dull red cloth on one figure"
+  who: people
+P7:
+  ru: "Волчья стая на перевале выше границы леса. Звери стоят и идут след в след по снежному гребню, внизу бескрайняя тайга и горы."
+  shot: "Wide view along a snowy mountain ridge above the tree line"
+  subject: "A pack of seven real grey wolves on a high snowy ridge above the last trees. They walk one behind another in single file up the ridge, all in the same direction, leaving one narrow line of tracks; the leading wolf has stopped on the highest rock and looks out over the land"
+  comp: "The ridge runs as a strong diagonal from lower left to upper right, the wolves dark against the pale snow, one twisted dead larch at the edge; far below an endless dark green taiga with low cloud, then jagged mountains"
+  light: "Cold blue twilight just after sunset, a last dull rose strip behind the peaks"
+P8:
+  ru: "Одинокая волчица, маленькая и спокойная, стоит на каменном уступе перед огромной древней горой. Луна за облаком, снег, тишина. Она смотрит не на нас, а вдаль."
+  shot: "Monumental very wide view, the animal small in an enormous landscape"
+  subject: "One single {wolf}. She stands completely still on a bare snowy rock ledge, in side view, head raised, looking into the distance toward a colossal ancient mountain wall of bare rock and snow that fills the whole background and rises beyond the clouds"
+  comp: "The she-wolf is small, about one eighth of the picture height, on a dark rock ledge in the lower left third, a clear silver silhouette with moonlight along her back; a wide abyss of blue mist lies between her and the gigantic mountain, where a tiny black cave mouth can just be seen high in the rock; huge silent empty space around her"
+  light: "Night, a pale moon behind thin cloud, silver-blue moonlight, deep blue-black shadows"
+P9:
+  ru: "Титульная картина. Древняя каменная стела с выбитым силуэтом волчицы в заснеженной степи на рассвете; тёмное чистое небо сверху — место для названия."
+  shot: "Low wide frontal view"
+  subject: "An ancient lonely standing stone on a snowy burial mound in the open steppe, weathered and covered with lichen, with a simple pecked rock carving of a walking wolf on its face; a line of smaller stones leads away from it toward very distant low mountains"
+  comp: "The stone stands small in the lower centre of the picture, the horizon is very low, the whole upper two thirds is an empty dark calm sky with soft clouds, left free for a title. No people, no animals"
+  light: "The minute before sunrise, a narrow ember-orange glow along the horizon behind the stone, the rest of the sky dark slate blue"

@@ -139,7 +139,7 @@ def compose(T):
     for j, (a_, c) in enumerate(((k, 'D5'), (k+3.2, 'Bb'), (k+5.6, 'F'), (k+8., 'D5'))): pad('ooh', a_, a_+(2.6 if j < 3 else 5), CH[c][1:], 52); pad('vc', a_, a_+(2.6 if j < 3 else 5), CH[c][:2], 58); [O.n('harp', a_+m*.3, 2, CH[c][n_]+12, 40) for m, n_ in enumerate((0, 1, 2, 3))]
     O.x('ooh', [(k-.2, 20), (k+2, 64), (k+9, 56), (k+13, 0)]); hit('boom', k+8., .55, .9, 0, 105)
     return O, dry, far
-def render(T, work):
+def render(T, work, compose=compose):
     O, dry, far = compose(T); gm = O.render(T.dur, work)[:len(dry.x)]; m = np.zeros_like(dry.x); m[:len(gm)] += gm
     k = np.sqrt((m[np.abs(m).max(-1) > .003]**2).mean()); m *= .085/k; m = peak(m, 260, -1.5, .8); m = peak(m, 2600, -1.2, .7)
     w = reverb(m, 2.9, .30, 1., seed=11)+reverb(far.x*.42, 3.4, .34, .85, seed=12, size=1.5)[:len(m)+N(4.4)][:0].sum()*0; f = reverb(far.x*.42, 3.4, .34, .85, seed=12, size=1.5); n = len(m); return dict(orch=w[:n], solo=f[:n], drone=hp(dry.x, 28)*.40)

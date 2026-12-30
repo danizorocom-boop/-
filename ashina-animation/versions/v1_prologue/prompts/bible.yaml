@@ -1,0 +1,16 @@
+# Единый стиль всех девяти иллюстраций пролога. Блок style дословно входит в каждый промпт: так картины держатся одной рукой.
+# Промпты на английском: генераторы изображений понимают его точнее. Русское описание каждой картины — в illustrations.yaml.
+style: >-
+  Museum-quality realist oil painting, a plate from an expensive illustrated historical chronicle, in the tradition of nineteenth-century academic landscape and history painting.
+  Visible confident brushwork and fine canvas grain, deep believable space with layered aerial perspective, meticulous natural detail, solemn and quiet mood.
+  One muted natural palette for the whole series: umber, ochre, felt grey, slate grey, bone white, dark moss green, cold blue-grey shadows. Low natural light, soft contrast, deep warm blacks, slightly darkened edges.
+  A still, monumental, carefully balanced wide composition. No text anywhere in the picture.
+people: >-
+  Early medieval Inner Asian steppe nomads with real, varied Central Asian and Mongolian faces: long felt and wool robes crossed over the chest and tied with leather belts, heavy sheepskin coats,
+  tall pointed felt hats with ear flaps and wide fur-lined hats, soft leather boots, long black braids; only undyed wool white, brown, grey and dull madder red. Low domed felt yurts, small sturdy steppe horses
+wolf: >-
+  a real grey she-wolf: lean, long-legged, silver-grey coat with a darker charcoal saddle along the spine, pale muzzle and legs, thick winter ruff, amber eyes; an animal, never humanised
+negative: >-
+  cartoon, anime, comic, children's book, 3d render, video game art, modern photograph, HDR, neon or saturated colours, lens flare, fantasy glow, magic, dragons, horned helmets, european plate armour, samurai,
+  castles, stone cities, minarets, roads, power lines, modern objects, modern faces and haircuts, text, letters, signature, watermark, frame, border, extra limbs, extra legs, fused fingers, deformed animals, duplicated figures
+output: "16:9, 1920×1080 или больше, PNG. Файл кладётся в versions/v1_prologue/images/<id>.png и сразу попадает в сборку."

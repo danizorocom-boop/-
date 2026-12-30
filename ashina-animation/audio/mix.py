@@ -1,5 +1,5 @@
 """Сведение: python -m audio.mix → renders/audio/<v>/{mix,voice,music,sfx}.wav + report.json. Стемы нужны и для V2, и для локализации."""
-import argparse, json, os, pickle, sys, time, yaml, numpy as np
+import argparse, importlib, json, os, pickle, sys, time, yaml, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 from scipy.signal import resample_poly
@@ -8,10 +8,7 @@ from pipeline.render import ROOT
 from pipeline.timeline import Timeline
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean())+1e-7)
 def job(a):
-    k, v = a; T = Timeline(v)
-    if k == 'voice': from . import voice; return k, voice.render(T)
-    if k == 'sfx': from . import sfx; return k, sfx.render(T)
-    from . import score; return k, score.render(T, f'{ROOT}/renders/tmp/score')
+    k, v, m = a; T = Timeline(v); f = importlib.import_module('audio.'+m.get(k, k)).render; return k, f(T, f'{ROOT}/renders/tmp/score_{v}') if k == 'score' else f(T)
 def ride(x, T, target, k=1., lo=-14., hi=24.):
     """Плавная рука звукорежиссёра: приводит каждый кадр к целевому уровню, переходы 0,5 с."""
     g = np.zeros(len(x), 'f4'); G = [np.clip((target[s['id']]-db(x[N(s['t0']):N(s['t1'])]))*k, lo, hi) for s in T.shots]; tt_, vv = [0], [G[0]]
@@ -24,11 +21,11 @@ def limit(x, ceil):
     e = np.interp(np.arange(n), np.arange(len(gg))*32, o[:len(gg)]); return x*np.minimum(e, g)[:, None]
 def main():
     a = argparse.ArgumentParser(); a.add_argument('--version', default='v1'); a.add_argument('--jobs', type=int, default=2); a.add_argument('--reuse', default='', help='score,sfx,voice — взять готовые стемы из renders/tmp/stems'); A = a.parse_args(); t0 = time.time(); T = Timeline(A.version); M = yaml.safe_load(open(f'{ROOT}/versions/{A.version}/mix.yaml')); out = f'{ROOT}/renders/audio/{A.version}'; os.makedirs(out, exist_ok=True)
-    st_ = f'{ROOT}/renders/tmp/stems'; os.makedirs(st_, exist_ok=True); keep = [k for k in A.reuse.split(',') if k and os.path.exists(f'{st_}/{k}.pkl')]; R = {k: pickle.load(open(f'{st_}/{k}.pkl', 'rb')) for k in keep}; todo = [(k, A.version) for k in ('score', 'sfx', 'voice') if k not in keep]
+    st_ = f'{ROOT}/renders/tmp/stems'+('' if A.version == 'v1' else '_'+A.version); os.makedirs(st_, exist_ok=True); keep = [k for k in A.reuse.split(',') if k and os.path.exists(f'{st_}/{k}.pkl')]; R = {k: pickle.load(open(f'{st_}/{k}.pkl', 'rb')) for k in keep}; todo = [(k, A.version, M.get('modules', {})) for k in ('score', 'sfx', 'voice') if k not in keep]
     if todo:
         with ProcessPoolExecutor(A.jobs) as p: new = dict(p.map(job, todo))
         [pickle.dump(v, open(f'{st_}/{k}.pkl', 'wb'), 4) for k, v in new.items()]; R.update(new)
-    n = N(T.dur); (vo, cues), S = R['voice'], R['score']; fit = lambda x: np.concatenate([x, np.zeros((max(0, n-len(x)), 2), 'f4')])[:n].astype('f4'); vo = fit(vo)*10**(M['voice_db']/20); orch, g1 = ride(fit(S['orch']), T, M['orch']); fx, g2 = ride(fit(R['sfx']), T, M['sfx']); solo = fit(S['solo'])*10**(M['solo_db']/20); dr = fit(S['drone'])
+    tl = M.get('tail', 0); n = N(T.dur+tl); (vo, cues), S = R['voice'], R['score']; fit = lambda x: np.concatenate([x, np.zeros((max(0, n-len(x)), 2), 'f4')])[:n].astype('f4'); vo = fit(vo)*10**(M['voice_db']/20); orch, g1 = ride(fit(S['orch']), T, M['orch']); fx, g2 = ride(fit(R['sfx']), T, M['sfx']); solo = fit(S['solo'])*10**(M['solo_db']/20); dr = fit(S['drone'])
     e = np.abs(vo).max(-1); e = maximum_filter1d(e[::48], 301); e = uniform_filter1d((e > .02).astype(float), 320); du = np.interp(np.arange(n), np.arange(len(e))*48, e)
     for k, x in (('orch', orch), ('solo', solo), ('sfx', fx), ('drone', dr)): x *= (10**(M['duck'][k]*du/20))[:, None].astype('f4')
     mus = orch+solo+dr; mus = comp(mus, -13, 1.8, .03, .30); bg = mus+fx
@@ -38,7 +35,7 @@ def main():
         i, j = N(c['t0']), min(n, N(c['t1'])); act = np.abs(vo[i:j]).max(-1) > .01; g = 0.
         for _ in range(4): s_ = db(q(vo[i:j])[act])-db(q(rest[i:j]+mid[i:j]*10**(g/20))[act]); g = float(np.clip(g-max(0, M['speech_snr_db']-s_), M['mid_duck_max'], 0))
         a_, r_ = N(.35), N(.7); x0, x1 = max(0, i-a_), min(n, j+r_); w = np.ones(x1-x0); w[:i-x0] = .5-.5*np.cos(np.linspace(0, np.pi, i-x0)); w[j-x0:] = .5+.5*np.cos(np.linspace(0, np.pi, x1-j)); gm[x0:x1] = np.minimum(gm[x0:x1], g*w); c['mid_duck_db'] = round(g, 1)
-    bg = rest*(10**(gm*.35/20))[:, None]+mid*(10**(gm/20))[:, None]; mix = bg+vo; end = env(np.arange(n)/SR, [(0, 1), (T.dur-1.6, 1), (T.dur-.05, 0), (T.dur, 0)])[:, None]; mix = hp(mix, 25)*end
+    bg = rest*(10**(gm*.35/20))[:, None]+mid*(10**(gm/20))[:, None]; mix = bg+vo; end = env(np.arange(n)/SR, [(0, 1), (T.dur-1.6, 1), (T.dur+tl-.05, 0), (T.dur+tl, 0)])[:, None]; mix = hp(mix, 25)*end
     for _ in range(3): L = lufs(mix); mix = limit(mix*10**((M['target_lufs']-L)/20), M['ceiling_db'])
     k = 10**((M['target_lufs']-L)/20)
     rep = dict(lufs=round(lufs(mix), 2), true_peak_db=round(float(20*np.log10(np.abs(resample_poly(mix, 4, 1, axis=0)).max())), 2), dur=T.dur, cues=[])
