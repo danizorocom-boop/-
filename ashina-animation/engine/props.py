@@ -192,7 +192,7 @@ class Cloth:
         s.R, s.nx, s.ny = R, nx, ny; s.w, s.h = w, h; s.anchor = anchor; u, v = np.meshgrid(np.linspace(0, 1, nx), np.linspace(0, 1, ny), indexing='ij'); s.u, s.v = u, v; s.rest = np.stack([u*w, -v*h*(1-taper*u)-taper*u*h*.5, 0*u], -1); s.x = None; q = np.arange(nx*ny).reshape(nx, ny); f = np.stack([q[:-1, :-1], q[:-1, 1:], q[1:, 1:], q[:-1, :-1], q[1:, 1:], q[1:, :-1]], -1).reshape(-1, 3)
         c = np.tile(np.asarray(col, float), (nx, ny, 1)); s.f = R.ctx.buffer(f.astype('u4').tobytes()); s.nf = f.size
         if trim is not None: e = (v < .07) | (v > .93) | (u > .955); c[e] = trim
-        s.c = np.concatenate([c, np.full((nx, ny, 1), .99)], -1); s.p = R.prog('cloth', S.CLOTH_VS, S.PROP_FS); s.vb = R.ctx.buffer(reserve=nx*ny*40, dynamic=True); s.va = R.ctx.vertex_array(s.p, [(s.vb, '3f 3f 4f', 'in_pos', 'in_nrm', 'in_col')], s.f); s.mass = mass
+        s.c = np.concatenate([c, np.full((nx, ny, 1), .99)], -1); s.p = R.prog('cloth', S.CLOTH_VS, S.swap(S.PROP_FS, ('c+=uRim*(alb*0.6+0.25)', 'c+=uRim*alb*0.55'))); s.vb = R.ctx.buffer(reserve=nx*ny*40, dynamic=True); s.va = R.ctx.vertex_array(s.p, [(s.vb, '3f 3f 4f', 'in_pos', 'in_nrm', 'in_col')], s.f); s.mass = mass
     def step(s, anchor_pts, wind, dt, t, iters=14, ground=None, gust=.6):
         A = np.asarray(anchor_pts, float)                     # (ny,3) — закреплённая кромка u=0
         if s.x is None: d = norm(np.asarray(wind, float)+[0, -.3, 0]); s.x = A[None]+d[None, None]*(s.u[..., None]*s.w); s.x += .02*np.random.default_rng(1).normal(size=s.x.shape); s.o = s.x.copy()
