@@ -33,7 +33,7 @@ class Player:
     def still(s, x, t):
         """Картина x в момент t от её начала: сама картина постоянна, меняются только снятие тени (veil) и титр."""
         a = s.im[x['id']]; d = x['x']; key = [x['id']]
-        if 'veil' in d and s.veil is not None: q = float(ss((t-d['veil'][0])/(d['veil'][1]-d['veil'][0]))); key.append(q); a = a*(1-s.veil*(1-q)) if q < 1 else a
+        if 'veil' in d and s.veil is not None: q = float(ss((t-d['veil'][0])/(d['veil'][1]-d['veil'][0]))**1.9); key.append(q); a = a*(1-s.veil*(1-q)) if q < 1 else a
         if x['id'] == 'P9':
             o = float(ss((t-.35)/2.2)*(1-ss((t-(x['n']/s.T.fps-2.4))/1.6))); key.append(o)
             if o > 0:
