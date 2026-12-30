@@ -32,6 +32,7 @@ python -m adapters.illustration --id P4 --seed 3   # переписать одн
 - **Поменять картину:** промпт в `versions/v1_prologue/prompts/<id>.md`, готовый PNG (16:9) положить в `versions/v1_prologue/images/<id>.png`. Переход сам подстроится под новую картину. Как написаны нынешние картины (зёрна, правки) — `versions/v1_prologue/prompts/recipe.yaml`. Если меняете P8, пересчитайте тень над волчицей: `python -m pipeline.prologue_veil --at <центр x,y> --size <ширина,высота>`.
 - **Поменять хронометраж:** `versions/v1_prologue/timeline.yaml`; музыка и голос привязаны к нему.
 - **Поменять текст:** `story/prologue.yaml`, затем `python -m pipeline.voice --version v1_prologue --force` (тратит лимит ElevenLabs).
+- **Вставить в игру или на сайт:** папка `web/legend/` (3,2 МБ: картины, звук, субтитры, плеер). Скопируйте её рядом со страницей под именем `legend`, подключите `legend.data.js` и `legend.js`, по нажатию кнопки вызовите `Legend.play({end(){…}})`. Пример — `web/legend/demo.html`, пересборка — `python -m pipeline.web_legend`.
 
 ## Голос рассказчика
 И пролог, и фильм читает одна рассказчица, Сара. Другие записи лежат рядом; голос выбирает строка `voice:` в монтажном листе версии.
