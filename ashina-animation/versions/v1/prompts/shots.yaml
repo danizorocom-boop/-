@@ -278,12 +278,12 @@
 '403':
   subject: Shadows on a cave wall tell how the ten children grow into men
   who: []
-  extra: Only shadows - a she-wolf, running children, then youths with sticks and bows, then ten standing men
+  extra: Only shadows - a standing she-wolf with two pointed ears and a hanging tail, a file of walking children, then youths, then grown men
   env: A rough cave wall lit by fire, faint ochre drawings of animals
   light: A flickering fire below the frame throws large soft-edged shadows
   angle: Wide frontal view of the wall, 36 mm
   move: Slow drift sideways with a slight push in
-  action: Children run out of the wolf's shadow; a flare of the fire turns them into youths; another flare into men
+  action: Children walk out of the wolf's shadow one after another, each small at her forelegs and growing to full size as he leaves her; a flare of the fire turns them into youths; another flare into men
   anim: Shadows keep natural perspective growth; the change of age happens inside each flare, about 2.7 s and 5.3 s
   comp: The wall as a stage; the wolf's shadow remains on the left as the anchor
   mood: Fairy-tale theatre, wonder

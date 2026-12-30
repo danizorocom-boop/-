@@ -57,18 +57,19 @@ class S402(Cave):
     id = '402'; dur = 8.5; FIRE = (1.62, 1.25); Z6 = 2.33
     SIX = [(.83, 0), (.65, 2), (.47, 4), (.09, 8), (-.08, 6), (-.25, 9)]                      # x, кто; десятый (Ашина) — под самой её мордой
     FOUR = [(.50, 1.93, 3.02, 3), (-.20, 1.95, 3.20, 1), (.36, 1.63, 3.12, 7), (-.34, 1.66, 3.28, 5)]   # x, z, разворот, кто
+    TILT = {0: -1.1, 2: .95, 4: 1.25, 8: -1.2, 6: .9, 9: 1.15}                                # к кому привалилась голова: попарно друг к другу
     def setup(s):
         s.den(); s.sky = clouds(s.R, 14, .3, 'streak', s.LOOK['sun']); s.wf = get(s.R, 'wolf'); s.m = get(s.R, 'man'); s.fur = []; Y = s.y0+.035
         s.prop(pelt((.13, .10, .085), 1), [(*s.P(.05, 2.1, .012), 0, 1.75, 1.)], var=.1); s.prop(rock(5, (.20, .17, .155)), [(*s.P(x, z, -.12), a, q, w) for x, z, a, q, w in ((-1.55, 4.3, 1., .85, .62), (1.35, 4.5, 2.4, 1.05, .85), (-2.9, 4.7, .3, .9, .95), (2.3, 4.0, 4., .55, .45))])
         s.kids = [(get(s.R, f'tot{i}'), lambda t, x=x, i=i: s.lean(i, x, t)) for x, i in s.SIX]+[(get(s.R, f'tot{i}'), lambda t, i=i, q=(x, z, a): lie_child(get(s.R, f'tot{i}').j, get(s.R, f'tot{i}').k, (CX+q[0], CZ+q[1]), q[2], s.y0+.06, t+i*1.37, .34, .95)) for x, z, a, i in s.FOUR]
         W = [b.points(hsolve(b.j, f(0.))) for b, f in s.kids]; z6 = CZ+s.Z6
-        s.fur.append((s.prop(drape(np.concatenate(W[:6]), lambda X: z6+.085+.012*np.sin(X*26), Y, (.27, .205, .165), 0, .24), [(0, 0, 0, 0, 1.)], var=0.), np.eye(3)))
+        s.fur.append((s.prop(drape(np.concatenate(W[:6]), lambda X: z6+.105+.012*np.sin(X*26)-.045*sstep(-.14, -.24, X-CX), Y, (.27, .205, .165), 0, .24), [(0, 0, 0, 0, 1.)], var=0.), np.eye(3)))
         for k, (n, c) in enumerate(((0, (.215, .205, .20)), (1, (.30, .24, .18)))):                    # по шкуре на двоих
             a = s.FOUR[n][2]-np.pi/2; R_ = ry(a)[:3, :3]; q = [np.array([CX+s.FOUR[m][0], 0, CZ+s.FOUR[m][1]])@R_ for m in (n, n+2)]; q.sort(key=lambda v: v[0]); s.fur.append((s.prop(drape(np.concatenate([W[6+n], W[8+n]])@R_, lambda X, q=q: np.interp(X, [q[0][0], q[1][0]], [q[0][2], q[1][2]])+.10, Y, c, 3+k, .16), [(0, 0, 0, 0, 1.)], var=0.), R_))
     def lean(s, i, x, t):
         """Полулёжа на спине, плечи и голова на боку волчицы, лицо к огню и зрителю."""
-        b = get(s.R, f'tot{i}'); j, k = b.j, b.k; e = .52+.09*np.sin(i*2.9); c, q = np.cos(e), np.sin(e); w = .20*np.sin(i*1.9+.4); R_ = ry(w)[:3, :3]@np.array([[-1, 0, 0], [0, q, c], [0, c, -q]]); hy = j['hips'][1]; P = HPose((0, 0, 0), 0.); P.R = R_; hp = np.array([CX+x, s.y0+.125, CZ+s.Z6+.02*np.sin(i*3.1)]); P.pos = hp-R_@v3(0, hy, 0); br = np.sin(t*2*np.pi*.34+i*1.37)
-        P.spine = [.10+.014*br, 0, 0]; P.chest = [.10+.022*br, 0, 0]; d = 1 if np.sin(i*4.3) > 0 else -1; P.neck = [.16, .10*d, 0]; P.head = [.12+.05*np.sin(i), .26*d, .30*d]
+        b = get(s.R, f'tot{i}'); j, k = b.j, b.k; e = .50+.13*np.sin(i*2.9); c, q = np.cos(e), np.sin(e); w = .20*np.sin(i*1.9+.4); R_ = ry(w)[:3, :3]@np.array([[-1, 0, 0], [0, q, c], [0, c, -q]]); hy = j['hips'][1]; P = HPose((0, 0, 0), 0.); P.R = R_; hp = np.array([CX+x, s.y0+.125, CZ+s.Z6+.02*np.sin(i*3.1)]); P.pos = hp-R_@v3(0, hy, 0); br = np.sin(t*2*np.pi*.34+i*1.37)
+        P.spine = [.10+.014*br, 0, 0]; P.chest = [.10+.022*br, 0, 0]; d = s.TILT[i]; P.neck = [.20, .10*d, .26*d]; P.head = [.20+.06*np.sin(i), .22*d, .34*d+.012*br]
         for f, u in (('L', 1), ('R', -1)): P.local[f] = dict(p=(u*.050, hy-.30*c, .30*q-.02), pole=(u*.3, .6, 1), rot=(.6, 0, 0)); P.hand[f] = hp+ry(w)[:3, :3]@v3(-u*.035, .155, .055+.02*u)
         return P
     def update(s, t):
@@ -79,7 +80,7 @@ class S402(Cave):
     def cam(s, t): return cam_path(t, s.dur, ((CX-.80, s.y0+1.20, CZ-.42), (CX+.06, s.y0+.40, CZ+2.42)), ((CX-.24, s.y0+1.12, CZ-.10), (CX+.06, s.y0+.37, CZ+2.42)), (35, 31), e=soft)
     def look(s, t): return {**s.LOOK, 'zen': (.012, .016, .035), 'hor': (.03, .04, .075), 'pl': [*s.light(t, 3.7, .85), ((CX-1.9, s.y0+1.3, CZ-.8), 1.2, tuple(np.array((.62, .40, .27))*flick(t, 2)))], 'dof': (2.9, 1.2, 5, 1.6), 'rim': (.050, .066, .115), 'sun_col': (0., 0., 0.), 'exp': 1.22}
 class S403(Shot):
-    """Тени на стене: дети выбегают из тени волчицы, становятся юношами, мужчинами."""
+    """Тени на стене: сыновья один за другим вырастают из тени волчицы — дети, юноши, мужчины."""
     id = '403'; dur = 8.; world = False; LOOK = {**CAVE, 'dof': (3.2, 1.0, 5, 1.6), 'con': .42, 'exp': 1.15}; CUT = (2.75, 5.35)
     def setup(s):
         n, m_ = 120, 60; X, Y = np.meshgrid(np.linspace(-9, 9, n), np.linspace(-1.5, 6.5, m_), indexing='ij'); Z = .05*fbm(X*.9, Y*.9, 4, seed=3)+.018*fbm(X*5, Y*5, 3, seed=4)-.02; q = np.arange(n*m_).reshape(n, m_); f = np.stack([q[:-1, :-1], q[1:, :-1], q[1:, 1:], q[:-1, :-1], q[1:, 1:], q[:-1, 1:]], -1).reshape(-1, 3); m = MeshB(); c = np.array([.40, .335, .30])*(1+.35*fbm(X.ravel()*.5, Y.ravel()*1.3, 4, seed=5)+.18*fbm(X.ravel()*4, Y.ravel()*4, 3, seed=6))[:, None]; m.add(np.stack([X, Y, Z], -1).reshape(-1, 3), f, c); s.prop(m, [(0, 0, 0, 0, 1.)], var=0.); s.prop(firewood(), [(.4, -1.08, 3.0, 0, 1.0)])
@@ -87,18 +88,18 @@ class S403(Shot):
         s.poles = s.prop(pole(2.5), [(0, -99, 0, 0, 1.)], var=0.)
     def update(s, t):
         s.actors = []; q = flick(t); sc = 1.52*(1+.012*(q-1)*4); dark = dict(uLit=0., uAmbSky=(.030, .013, .009), uAmbGnd=(.030, .013, .009), uSunCol=(0, 0, 0), uPLC=[[0, 0, 0]]*4, uRim=(0, 0, 0)); T = lambda x, z, k=1.: np.array([[sc*k, 0, 0, x], [0, sc*k, 0, .02+.03*(q-1)], [0, 0, .004, z], [0, 0, 0, 1.]])@np.eye(4)
-        P = s.w.pose(1.0, t, settle=1.); P.yaw = np.pi/2; P.nk1[0] -= .12+.05*np.sin(t*.7); P.hd[0] += .08; P.nk1[1] = .1*np.sin(t*.6); P.tail[0][1] = .2*np.sin(t*.9); B = qsolve(WOLF, P); s.act(s.wf, np.einsum('ij,bjk->bik', T(-3.3-1.0*sc*1.3, .13, 1.32), B), eye=0., blink=1., **dark)
-        i = s.st; S = s.sets[i]; W2 = s.W2[i]; it = []; t0 = (0, s.CUT[0], s.CUT[1])[i]; gap = (.62, .80, .92)[i]; lead = (.8, 3.3, 3.5)[i]
+        P = Pose((0, 0, 0), np.pi/2); P.breath = .010*np.sin(t*2.1); P.feet = {f: dict(p=ry(P.yaw)@v3(.092 if f[1] == 'L' else -.092, 0, z), yaw=P.yaw) for f, z in (('FL', .36), ('FR', .28), ('HL', -.52), ('HR', -.40))}; P.nk1[0] += .20+.05*np.sin(t*.7); P.nk2[0] += .10; P.hd[0] -= .16; P.nk2[1] = .20; P.hd[1] = .34+.12*np.sin(t*.6); P.hd[2] = .10; P.tail[0][0] -= .30; P.tail[0][1] = .2*np.sin(t*.9); B = qsolve(WOLF, P); s.act(s.wf, np.einsum('ij,bjk->bik', T(-2.95, .13, 1.24), B), eye=0., blink=1., **dark)
+        i = s.st; S = s.sets[i]; W2 = s.W2[i]; it = []; t0 = (0, s.CUT[0], s.CUT[1])[i]; gap = (.62, .72, .80)[i]; lead = (.8, 3.3, 3.5)[i]
         for n, (a, w) in enumerate(zip(S, W2)):
             u = lead+s.V[i]*(t-t0)-gap*n; x = u
-            if x < -2.2 or x > 4.6: continue
+            X = -2.2+1.52*x; gr = .3+.7*smooth(-2.3, -1.3, X)                                             # тень ребёнка вырастает из тени волчицы
+            if X < -2.3 or x > 4.6: continue
             H = w.pose(20+x, t, arms=1.5 if i == 0 else 1.1); H.pos[0] = x; 
             for f in 'LR': H.feet[f]['p'] = H.feet[f]['p']-[20-20, 0, 0]
             h = get(s.R, a, 1); hop = (.10*abs(np.sin(t*5.2+n*1.7)) if i == 0 else 0.)
             if i == 0 and n % 3 == 1: H.arm['L'] = [2.6+.3*np.sin(t*6+n), .3, .4]
-            if i > 0 and n % 2 == 0: H.arm['R'] = [.75, .05, 1.35]
             for f in 'LR': H.feet[f]['p'][1] += hop*0
-            Bh = hsolve(h.j, H); Bh = np.einsum('ij,bjk->bik', T(-2.2, .10+.003*n), Bh); s.act(h, Bh, eye=(0, 0, 0, 1.), **dark)
+            Bh = hsolve(h.j, H); Bh = np.einsum('ij,bjk->bik', trs((X, .02, 0))@trs(s=(gr, gr, 1))@trs((-X, -.02, 0))@T(-2.2, .10+.003*n), Bh); s.act(h, Bh, eye=(0, 0, 0, 1.), **dark)
         s.part(Particles.flames(t, (.4, -1.02, 3.0), 1.6)); s.part(Particles.sparks(t, (.4, -.6, 3.0), 60, 2.6, 1.3, .9, .008))
     def cam(s, t): u = t/s.dur; return dict(eye=(-.9+1.3*soft(u), 1.45, 6.6-.5*u), target=(-.7+1.4*soft(u), 1.42, 0), fov=40)
     def look(s, t): q = flick(t); z = sum(np.exp(-((t-c)/.22)**2) for c in s.CUT); return {**s.LOOK, 'pl': [((.4+.06*np.sin(t*7), -.35, 3.0), 9.5, tuple(np.array((3.2, 1.45, .50))*q*(1+.9*z)))]}
