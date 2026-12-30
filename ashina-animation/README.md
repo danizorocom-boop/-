@@ -25,6 +25,7 @@ pip install -r requirements.txt
 python -m pipeline.build                       # весь фильм; готовое пропускается
 python -m pipeline.farm --shots 203 --force    # пересчитать один кадр
 python -m pipeline.build --from audio          # только звук, монтаж, контроль
+python -m pipeline.edit --master --size 300 --out renders/tmp/big.mp4   # тот же фильм с меньшим сжатием
 python -m pipeline.render --shot 203 --still 2,6 --w 960 --h 540   # быстрый просмотр
 ```
 Без видеокарты полный рендер идёт около полутора часов на 4 ядрах.
