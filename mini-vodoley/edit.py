@@ -39,8 +39,8 @@ for s in TL:
 (H / 'renders/list.ffconcat').write_text('\n'.join(L) + f"\nfile '{q}'\n")
 fc = (f'[0:v]fps={FPS},scale={W}:{HH}:flags=lanczos,unsharp=5:5:0.7:5:5:0,vignette=PI/9[v];'
       f'[1:v]format=rgba,fade=in:st=0.25:d=0.3:alpha=1,fade=out:st=3.5:d=0.4:alpha=1[t];'
-      f"[v][t]overlay=enable='lt(t,3.95)':shortest=0:eof_action=pass,noise=alls=5:allf=t,fps=24,format=yuv420p[o]")
+      f"[v][t]overlay=enable='lt(t,3.95)':shortest=0:eof_action=pass,noise=alls=2:allf=t,fps=24,format=yuv420p[o]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', H / 'renders/list.ffconcat', '-loop', '1', '-framerate', str(FPS), '-t', '4', '-i', H / 'renders/title.png', '-i', H / 'renders/mix.wav',
-                '-filter_complex', fc, '-map', '[o]', '-map', '2:a', '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'veryfast' if step > 1 else 'slow', '-crf', '18',
+                '-filter_complex', fc, '-map', '[o]', '-map', '2:a', '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'veryfast' if step > 1 else 'slow', '-crf', '19', '-maxrate', '14M', '-bufsize', '28M',
                 '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
 print('готово', out, round(total, 2), 'с')

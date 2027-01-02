@@ -462,8 +462,8 @@ def hair_dad(s):
 
     def pm(a):
         d = np.abs(np.arctan2(np.sin(a), np.cos(a)))
-        return .80 + .10 * np.sin(a + .6) + .62 * smoothstep(.55, 1.2, d) + .35 * smoothstep(1.8, 2.4, d)
-    shell_hair(s.hr, s.hc, pm, col, s.head, n=11000, thick=.07, locks=22, lockamp=.12, wig=.06, r=.0042, crown=(-.16, .0), vol=lambda a, p: .10 * np.exp(-((p - .55) / .4) ** 2) * (1 + np.cos(a - .5)) / 2)
+        return .84 + .05 * np.sin(a + .6) + (.66 + .10 * np.sin(a)) * smoothstep(.55, 1.15, d) + .42 * smoothstep(1.7, 2.3, d)
+    shell_hair(s.hr, s.hc, pm, col, s.head, n=11000, thick=.07, locks=22, lockamp=.12, wig=.06, r=.0042, crown=(-.06, .02), vol=lambda a, p: .09 * np.exp(-((p - .55) / .4) ** 2) * (1 + np.cos(a - .5)) / 2)
     f, C = s.face, s.hc
     for sd in (-1, 1):  # усы
         a = f.at(sd * .01, C[2] - .155, .03); b = f.at(sd * .19, C[2] - .20, .035)
