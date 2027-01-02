@@ -1,52 +1,46 @@
-"""Монтаж: кадры + титр + звук -> mp4. python edit.py <папка кадров> <выход.mp4> [шаг]"""
-import ast, json, pathlib, subprocess, sys
-import numpy as np
+"""Монтаж: кадры + титр + звук -> mp4. python edit.py <папка кадров> <выход.mp4> [шаг кадров в черновике]"""
+import json, pathlib, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import music
 H = pathlib.Path(__file__).parent
 DUR = json.loads((H / 'voice/durations.json').read_text())
 src = (H / 'shots.py').read_text()          # хронометраж берётся из shots.py, без запуска Blender
-i = src.index('TL = {'); TL = eval(src[i + 5:src.index('\n}\n', i) + 2], {'DUR': DUR})
+i = src.index('TL = {')
+TL = eval(src[i + 5:src.index('\n}\n', i) + 2], {'DUR': DUR})
 FPS, W, HH = 12, 1080, 1920
-frames = pathlib.Path(sys.argv[1]); out = sys.argv[2]; step = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+frames = pathlib.Path(sys.argv[1]).resolve()
+out = sys.argv[2]
+step = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 n = {s: round(d * FPS) for s, (d, _) in TL.items()}
 starts, t = {}, 0.
-for s in TL: starts[s] = t; t += n[s] / FPS
+for s in TL:
+    starts[s] = t
+    t += n[s] / FPS
 total = t
 music.build(TL, starts, total)
+
+# титр, как у серии: имя героя и тема выпуска
 F = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
+im = Image.new('RGBA', (W, HH), (0, 0, 0, 0))
+d = ImageDraw.Draw(im)
+for s, k, y, c in (('МИНИ ВОДОЛЕЙ', 106, 1530, '#fff3a8'), ('сын в аренду', 70, 1640, '#ffffff')):
+    d.text((W / 2, y), s, font=ImageFont.truetype(F, k), fill=c, anchor='mm')
+sh = Image.new('RGBA', im.size, (40, 8, 20, 0))
+sh.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(14)).point(lambda v: min(255, int(v * 1.3))))
+Image.alpha_composite(sh, im).save(H / 'renders/title.png')
 
-
-def title(a):
-    """титр, как у серии: имя героя и тема выпуска"""
-    im = Image.new('RGBA', (W, HH), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    for s, k, y, c in (('МИНИ ВОДОЛЕЙ', 122, 1520, '#fff3a8'), ('сын в аренду', 74, 1650, '#ffffff')):
-        f = ImageFont.truetype(F, k)
-        d.text((W / 2, y), s, font=f, fill=c, anchor='mm', stroke_width=0)
-    al = im.getchannel('A')
-    sh = Image.new('RGBA', im.size, (40, 8, 20, 0)); sh.putalpha(al.filter(ImageFilter.GaussianBlur(14)).point(lambda v: min(255, int(v * 1.3))))
-    im = Image.alpha_composite(sh, im)
-    im.putalpha(im.getchannel('A').point(lambda v: int(v * a)))
-    return im
-
-
-rg = np.random.default_rng(1)
-p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(FPS), '-i', '-', '-i', str(H / 'renders/mix.wav'),
-                      '-vf', 'fps=24', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
-k = 0
-yy, xx = np.mgrid[0:HH, 0:W]
-vig = (1 - .20 * np.clip(np.hypot((xx / W - .5) * 1.1, (yy / HH - .5) * 1.15) - .32, 0, 1) / .5)[..., None].astype(np.float32)
+L = ['ffconcat version 1.0']
 for s in TL:
     for i in range(n[s]):
-        im = Image.open(frames / s / f'{i - i % step:04d}.png').convert('RGB').resize((W, HH), Image.LANCZOS)
-        im = im.filter(ImageFilter.UnsharpMask(2.2, 55, 2))
-        t = k / FPS
-        a = min(max((t - .25) / .3, 0), 1) * min(max((3.9 - t) / .4, 0), 1)
-        if a > 0: im.paste(title(a), (0, 0), title(a))
-        g = np.repeat(np.repeat(rg.normal(0, 2.6, (HH // 2, W // 2, 1)), 2, 0), 2, 1).astype(np.float32)
-        x = np.asarray(im, np.float32) * vig + g
-        p.stdin.write(np.clip(x, 0, 255).astype(np.uint8).tobytes())
-        k += 1
-p.stdin.close(); p.wait()
-print('готово', out, round(total, 1), 'с')
+        q = frames / s / f'{i - i % step:04d}.png'
+        if step > 1 and not q.exists(): q = max((frames / s).glob('*.png'))  # черновик: держим последний кадр
+        if not q.exists(): sys.exit(f'нет кадра {q}')
+        L += [f"file '{q}'", f'duration {1 / FPS:.6f}']
+(H / 'renders/list.ffconcat').write_text('\n'.join(L) + f"\nfile '{q}'\n")
+fc = (f'[0:v]fps={FPS},scale={W}:{HH}:flags=lanczos,unsharp=5:5:0.7:5:5:0,vignette=PI/9[v];'
+      f'[1:v]format=rgba,fade=in:st=0.25:d=0.3:alpha=1,fade=out:st=3.5:d=0.4:alpha=1[t];'
+      f"[v][t]overlay=enable='lt(t,3.95)':shortest=0:eof_action=pass,noise=alls=5:allf=t,fps=24,format=yuv420p[o]")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', H / 'renders/list.ffconcat', '-loop', '1', '-framerate', str(FPS), '-t', '4', '-i', H / 'renders/title.png', '-i', H / 'renders/mix.wav',
+                '-filter_complex', fc, '-map', '[o]', '-map', '2:a', '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'veryfast' if step > 1 else 'slow', '-crf', '18',
+                '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
+print('готово', out, round(total, 2), 'с')
